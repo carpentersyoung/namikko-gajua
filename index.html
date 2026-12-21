@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>나미꼬 가즈아! — 날씨 · 바람/파고</title>
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b2a45">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="나미꼬 가즈아!">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --navy:#0b2a45;
+    --navy-2:#123a5e;
+    --navy-soft:#1d4e79;
+    --sand:#f4ead6;
+    --paper:#fbf6ea;
+    --ink:#14212e;
+    --ink-soft:#4c5a66;
+    --orange:#e85d1a;
+    --orange-soft:#fbe3d3;
+    --line:#ddd0b4;
+    --card:#fffdf6;
+    --wind-weak:#178a4c;
+    --wind-go:#b45309;
+    --wind-caution:#ea580c;
+    --wind-strong:#d92b1f;
+    --wave-ok:#1d4e79;
+    --wave-mid:#e07b00;
+    --wave-strong:#c81e12;
+    --rain:#15181c;
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --navy:#071c30;
+      --navy-2:#0b2a45;
+      --navy-soft:#7fb0d9;
+      --sand:#10283f;
+      --paper:#0a2036;
+      --ink:#eef3f7;
+      --ink-soft:#a9bccb;
+      --orange:#ff7a33;
+      --orange-soft:#3a2417;
+      --line:#24425f;
+      --card:#0e2a44;
+      --wave-ok:#9cc4e6;
+      --rain:#e8edf1;
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 56px}
+
+  /* ---------- 머리 ---------- */
+  header.hero{
+    background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 78%);
+    color:#f7f1e0;
+    margin:0 -16px;
+    padding:34px 22px 26px;
+    border-radius:0 0 28px 28px;
+  }
+  .hero .date{font-size:14px;font-weight:600;color:#f0b27a;letter-spacing:.02em}
+  .hero h1{font-size:40px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:6px 0 4px}
+  .hero .sub{font-size:18px;font-weight:600;color:#cfe0ee}
+  .hero .where{margin-top:14px;font-size:15px;color:#e9dfc8}
+  .hero .where strong{color:#fff;font-size:17px}
+
+  /* ---------- 선택 영역 ---------- */
+  .picker{padding:20px 2px 4px}
+  .picker h2{font-size:15px;font-weight:800;color:var(--navy-soft);margin:14px 0 8px;display:flex;align-items:center;gap:6px}
+  .picker h2:first-child{margin-top:0}
+  .star{color:var(--orange);font-size:16px;line-height:1}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips.scroll{
+    flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    margin:0 -16px;padding-left:16px;padding-right:16px;
+  }
+  .chips.scroll::-webkit-scrollbar{display:none}
+  .chip{
+    appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+    font:inherit;font-size:16px;font-weight:700;
+    min-height:44px;padding:9px 18px;border-radius:999px;cursor:pointer;
+    white-space:nowrap;flex:0 0 auto;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .chip:active{transform:scale(.98)}
+  .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#f7f1e0}
+  .chip.fav[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+  .chip .soon{font-size:12px;font-weight:700;color:var(--orange);margin-left:5px}
+  .chip:disabled{opacity:.55;cursor:default}
+
+  .notice{
+    display:none;margin-top:16px;padding:13px 16px;border-radius:14px;
+    background:var(--orange-soft);color:var(--ink);font-size:15px;font-weight:600;
+  }
+  .notice.show{display:block}
+
+  /* ---------- 오늘 하루 요약 ---------- */
+  .summary-box{
+    margin-top:18px;padding:20px 20px 18px;border-radius:var(--radius);
+    background:linear-gradient(150deg,var(--sand),var(--card));
+    border:1.5px solid var(--line);
+    box-shadow:0 8px 22px rgba(11,42,69,.10);
+  }
+  .summary-box .sum-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+  .summary-box .sum-icon{
+    width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--orange);color:#fff;font-size:18px;font-weight:800;
+  }
+  .summary-box h2{font-size:20px;font-weight:800;letter-spacing:-.01em;color:var(--navy-soft)}
+  @media (prefers-color-scheme: dark){.summary-box h2{color:#dcebf7}}
+  .summary-box .sum-main{font-size:19px;font-weight:800;line-height:1.45;margin-bottom:8px}
+  .summary-box ul{list-style:none}
+  .summary-box li{
+    font-size:15.5px;font-weight:600;color:var(--ink-soft);
+    padding:5px 0 5px 18px;position:relative;line-height:1.5;
+  }
+  .summary-box li::before{
+    content:"";position:absolute;left:2px;top:14px;width:7px;height:7px;
+    border-radius:50%;background:var(--orange);
+  }
+  .summary-box li b{color:var(--ink);font-variant-numeric:tabular-nums}
+  /* 출항 체크 */
+  .depart-check{
+    display:flex;align-items:center;gap:12px;margin:12px 0 10px;
+    padding:14px 16px;border-radius:14px;border:1.5px solid;
+  }
+  .depart-check .dc-icon{
+    width:42px;height:42px;border-radius:50%;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;font-weight:900;color:#fff;
+  }
+  .depart-check .dc-label{font-size:21px;font-weight:900;letter-spacing:-.01em;line-height:1.25}
+  .depart-check .dc-detail{font-size:14.5px;font-weight:600;line-height:1.45;margin-top:2px}
+  .depart-check.level-0{background:rgba(23,138,76,.13);border-color:#178a4c;color:#0d5c31}
+  .depart-check.level-0 .dc-icon{background:#178a4c}
+  .depart-check.level-1{background:rgba(234,179,8,.18);border-color:#d97706;color:#92400e}
+  .depart-check.level-1 .dc-icon{background:#d97706}
+  .depart-check.level-2{background:rgba(234,88,12,.16);border-color:#ea580c;color:#9a3412}
+  .depart-check.level-2 .dc-icon{background:#ea580c}
+  .depart-check.level-3{background:rgba(214,40,40,.12);border-color:#d62828;color:#9e1b1b}
+  .depart-check.level-3 .dc-icon{background:#d62828}
+  @media (prefers-color-scheme: dark){
+    .depart-check.level-0{background:rgba(34,197,94,.16);border-color:#22c55e;color:#bbf7d0}
+    .depart-check.level-0 .dc-icon{background:#16a34a}
+    .depart-check.level-1{background:rgba(234,179,8,.18);border-color:#eab308;color:#fde68a}
+    .depart-check.level-1 .dc-icon{background:#ca8a04}
+    .depart-check.level-2{background:rgba(234,88,12,.20);border-color:#f97316;color:#fed7aa}
+    .depart-check.level-2 .dc-icon{background:#ea580c}
+    .depart-check.level-3{background:rgba(230,70,70,.16);border-color:#e64646;color:#ffc9c9}
+    .depart-check.level-3 .dc-icon{background:#c92a2a}
+  }
+  .chip .kind-tag{
+    display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;
+    font-size:11.5px;font-weight:800;vertical-align:2px;
+    background:var(--sand);color:var(--ink-soft);
+  }
+  .chip[aria-pressed="true"] .kind-tag{background:var(--orange);color:#fff}
+  .day-chips{scroll-padding-left:16px}
+  .notice b{color:var(--orange)}
+
+  /* ---------- 섹션 공통 ---------- */
+  section{margin-top:34px}
+  .sec-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-head h2{font-size:26px;font-weight:800;letter-spacing:-.01em;color:var(--navy-soft)}
+  @media (prefers-color-scheme: dark){.sec-head h2{color:#dcebf7}}
+  .badge{
+    font-size:12.5px;font-weight:800;color:#fff;background:var(--orange);
+    padding:3px 10px;border-radius:999px;
+  }
+  .sec-desc{font-size:15px;color:var(--ink-soft);margin-bottom:16px}
+
+  /* ---------- 배 몰림 캡처 ---------- */
+  figure.shot{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;margin-bottom:20px;
+  }
+  figure.shot img{display:block;width:100%;height:auto}
+  figure.shot figcaption{padding:14px 16px 16px}
+  .shot-day{font-size:20px;font-weight:800}
+  .shot-day .dow{font-size:15px;font-weight:700;color:var(--ink-soft);margin-left:6px}
+  .shot-meta{font-size:13.5px;color:var(--ink-soft);margin-top:3px}
+
+  /* ---------- 표 ---------- */
+  .tide-card{
+    background:var(--navy);color:#f7f1e0;border-radius:var(--radius);
+    padding:22px 20px 18px;
+  }
+  .tide-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .tide-top .place{font-size:19px;font-weight:800}
+  .tide-top .mul{font-size:15px;font-weight:700;color:#f0b27a}
+  .tide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+  .tide-cell{background:rgba(247,241,224,.08);border:1px solid rgba(247,241,224,.16);border-radius:14px;padding:14px 6px;text-align:center}
+  .tide-cell .kind{font-size:15px;font-weight:800;letter-spacing:.06em}
+  .tide-cell.low .kind{color:#9cc4e6}
+  .tide-cell.high .kind{color:#ffb27a}
+  .tide-cell .time{font-size:28px;font-weight:800;line-height:1.2;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .tide-cell .height{font-size:16px;font-weight:700;color:#e9dfc8;font-variant-numeric:tabular-nums}
+  .tide-svg{display:block;width:100%;height:auto;margin-top:16px}
+  .tide-note{font-size:14.5px;color:#cfe0ee;margin-top:10px}
+  .tide-note b{color:#fff}
+
+  /* ---------- 날씨 ---------- */
+  .day-chips{margin-bottom:14px}
+  .wx-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .wx-head,.wx-row{display:grid;grid-template-columns:52px 1fr 1fr;align-items:stretch}
+  .wx-head{background:var(--sand);border-bottom:1.5px solid var(--line)}
+  .wx-head div{padding:12px 8px;font-size:14.5px;font-weight:800;text-align:center;line-height:1.35}
+  .wx-head .src-kr{color:var(--navy-soft)}
+  .wx-head .src-ov{color:var(--orange)}
+  .wx-head small{display:block;font-size:11.5px;font-weight:600;color:var(--ink-soft)}
+  .wx-row{border-bottom:1px solid var(--line)}
+  .wx-row:last-child{border-bottom:none}
+  .wx-time{
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;
+    background:var(--sand);color:var(--navy-soft);
+  }
+  @media (prefers-color-scheme: dark){.wx-time{color:#dcebf7}}
+  .wx-cell{padding:10px 6px 11px;text-align:center;border-left:1px solid var(--line)}
+  .wx-sky{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--rain)}
+  .wx-sky svg{flex:0 0 auto}
+  .wx-temp{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .wx-skyname{font-size:13px;font-weight:700;color:var(--ink-soft)}
+  .wx-nums{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 12px;margin-top:5px;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+  .wx-nums .lab{font-size:11.5px;font-weight:700;color:var(--ink-soft);margin-right:3px}
+  .wind-weak{color:var(--wind-weak)} .wind-go{color:var(--wind-go)} .wind-caution{color:var(--wind-caution)} .wind-strong{color:var(--wind-strong)}
+  .wave-ok{color:var(--wave-ok)} .wave-mid{color:var(--wave-mid)} .wave-strong{color:var(--wave-strong)}
+
+  .legend{
+    margin-top:14px;background:var(--sand);border-radius:14px;padding:14px 16px;
+    font-size:14px;line-height:1.9;
+  }
+  .legend b{font-weight:800}
+  .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 3px 0 10px;vertical-align:-1px}
+  .dot:first-of-type{margin-left:6px}
+
+
+  /* ---------- 기준 표 화면 (2026.12.21 표수정본1) ---------- */
+  .fc-tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px}
+  .fc-tab{appearance:none;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink-soft);font:inherit;font-size:15px;font-weight:800;min-height:48px;padding:10px 2px;cursor:pointer;white-space:nowrap}
+  .fc-tab:last-child{border-right:0}
+  .fc-tab[aria-selected="true"]{background:var(--navy);color:#f7f1e0}
+  .fc-panel[hidden]{display:none}
+  .fc-status{font-size:13.5px;color:var(--ink-soft);margin:0 2px 10px;line-height:1.55}
+  .fc-table{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .fc-date{display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:var(--navy);color:#f7f1e0;padding:10px 14px;white-space:nowrap}
+  .fc-date b{font-size:16px}
+  .fc-date span{font-size:13.5px;font-weight:700;color:#cfe0ee}
+  .fc-head,.fc-row{display:grid;grid-template-columns:38px 52px 68px 34px 38px 1fr;align-items:center;column-gap:2px}
+  .fc-head{background:var(--sand);border-bottom:1.5px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink-soft);text-align:center}
+  .fc-head div{padding:8px 1px;white-space:nowrap}
+  .fc-row{border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;text-align:center}
+  .fc-row:last-child{border-bottom:0}
+  .fc-row>div{padding:9px 1px;white-space:nowrap;overflow:hidden}
+  .fc-time{font-size:15px;font-weight:800;color:var(--navy-soft);background:var(--sand);align-self:stretch;display:flex;align-items:center;justify-content:center}
+  .fc-dir{font-size:13.5px;font-weight:700}
+  .fc-arrow{display:inline-block;font-size:17px;line-height:1;color:var(--navy-soft)}
+  .fc-wind{font-size:14.5px;font-weight:800}
+  .fc-wind small{font-size:12px;font-weight:700;color:var(--ink-soft)}
+  .fc-sky svg{width:26px;height:26px;vertical-align:middle}
+  .fc-temp{font-size:16px;font-weight:800}
+  .fc-wave{font-size:13.5px;font-weight:700;line-height:1.35;text-align:right}
+  .fc-row>div.fc-wave{padding-right:12px}
+  .fc-head div:last-child{padding-right:12px;text-align:right}
+  .wx-sky svg{width:26px;height:26px}
+  .app-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .app-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;padding:8px 4px;border-radius:14px;background:#0b2a45;color:#fff;font-weight:800;font-size:14px;line-height:1.25;text-decoration:none;text-align:center}
+  .app-btn small{font-weight:600;font-size:11px;color:#cfe0ee}
+  .app-btn .app-ico{font-size:18px;line-height:1}
+  .donate-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .donate-btn{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 6px;border:1px solid #d8c9a3;border-radius:12px;background:#fff8e6;color:#5a4310;font-weight:800;font-size:13px;cursor:pointer}
+  .donate-btn svg{width:22px;height:22px;flex:0 0 auto}
+  .donate-msg{min-height:18px;margin:6px 0 0;text-align:center;font-size:12px;font-weight:700;color:#8a6d1f}
+  .install-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:48px;margin-top:8px;padding:10px;border:1.5px solid var(--orange);border-radius:12px;background:var(--navy);color:#f7f1e0;font-weight:800;font-size:15px;cursor:pointer}
+  .install-btn svg{width:22px;height:22px;flex:0 0 auto}
+  .install-msg{min-height:18px;margin:6px 0 0;text-align:center;font-size:13px;font-weight:700;color:var(--ink-soft)}
+  .fc-wave small{display:block;font-size:11.5px;color:var(--ink-soft);font-weight:700}
+  .fc-empty{padding:22px 16px;text-align:center;color:var(--ink-soft);font-weight:700;line-height:1.6}
+
+  /* 좌우 스와이프 캐러셀 */
+  .carousel-nav{display:flex;align-items:center;gap:8px;margin:10px 0}
+  .car-btn{flex:0 0 48px;width:48px;height:48px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--navy);font-size:26px;font-weight:900;cursor:pointer}
+  .car-btn:disabled{opacity:.35;cursor:default}
+  .car-tabs{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px}
+  .car-tabs::-webkit-scrollbar{display:none}
+  .car-tab{flex:0 0 auto;min-height:48px;padding:10px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink-soft);font:inherit;font-size:15px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .car-tab[aria-selected="true"]{background:var(--navy);color:#f7f1e0;border-color:var(--navy)}
+  .car-viewport{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+  .car-viewport::-webkit-scrollbar{display:none}
+  .car-page{flex:0 0 100%;min-width:100%;scroll-snap-align:start;scroll-snap-stop:always}
+  .car-page.shot{margin-bottom:0}
+  #boatTabs .car-tab{flex:1;padding:10px 2px;font-size:14px}
+  .car-dots{display:flex;justify-content:center;gap:8px;margin:10px 0 4px}
+  .car-dot{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+  .car-dot[aria-current="true"]{background:var(--navy);transform:scale(1.25)}
+  .fc-day-page{padding-right:0}
+  #fcCarousel{display:block;overflow:hidden}
+  #fcCarousel .fc-day-page{display:none;min-width:0}
+  #fcCarousel .fc-day-page.active{display:block}
+  .fc-day-page .fc-table{margin-bottom:0}
+  .fc-note{font-size:13px;color:var(--ink-soft);line-height:1.6;margin-top:10px}
+  @media (min-width:560px){.fc-head,.fc-row{grid-template-columns:64px 84px 110px 56px 64px 1fr}.fc-dir,.fc-wave{font-size:15px}.fc-wind{font-size:16px}}
+
+  .ys-tabs{display:flex;gap:6px;margin:0 0 10px}
+  .ys-tab{font-family:inherit;flex:1;min-height:44px;border:1.5px solid var(--line,#d8e2ec);border-radius:10px;background:#fff;font-weight:800;font-size:14px;cursor:pointer;color:var(--ink)}
+  .ys-tab[aria-selected="true"]{background:var(--navy);color:#f7f1e0;border-color:var(--navy)}
+  .ys-view{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-radius:14px}
+  .ys-view::-webkit-scrollbar{display:none}
+  .ys-card{flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;padding:2px}
+  .ys-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 8px}
+  .ys-title{font-weight:900;font-size:16px}
+  .ys-date{font-size:13px;color:var(--ink-soft);font-weight:700}
+  .ys-times{display:flex;gap:6px}
+  .ys-time{min-width:64px;min-height:40px;border:1.5px solid var(--orange);border-radius:999px;background:#fff;font-weight:900;font-size:14px;cursor:pointer;color:var(--ink)}
+  .ys-time[aria-pressed="true"]{background:var(--orange);color:#fff}
+  .ys-slot{aspect-ratio:4/3;border:2px dashed #b9c9d8;border-radius:14px;background:#eef4fa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px;box-sizing:border-box}
+  .ys-slot b{font-size:18px}
+  .ys-slot span{font-size:13px;color:var(--ink-soft);font-weight:700;line-height:1.5}
+  .ys-img{width:100%;border-radius:14px;display:block}
+  .ys-dots{display:flex;justify-content:center;gap:7px;margin-top:10px}
+  .ys-dot{width:10px;height:10px;border-radius:50%;border:0;background:#c3d2e0;cursor:pointer;padding:0}
+  .ys-dot[aria-current="true"]{background:var(--orange)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="date" id="heroDate"></div>
+    <h1>나미꼬 가즈아!</h1>
+    <div class="sub">날씨 · 바람/파고</div>
+    <div class="where">지금 보는 곳 <strong id="heroPlace">영목항·대천항</strong></div>
+  </header>
+
+  <div class="mode-bar" role="group" aria-label="공식 앱 바로가기">
+    <div class="app-btns"><a class="app-btn" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=kr.co.avad.marineinfo;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dkr.co.avad.marineinfo;end" data-app-pkg="kr.co.avad.marineinfo" data-app-ios="1167870452"><span class="app-ico" aria-hidden="true">🛥</span>해로드<small>전자해도·조석</small></a><a class="app-btn" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=kr.gmtc.e_navandroidapp;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dkr.gmtc.e_navandroidapp;end" data-app-pkg="kr.gmtc.e_navandroidapp" data-app-ios="1593360255"><span class="app-ico" aria-hidden="true">🧭</span>바다내비<small>해양안전</small></a><a class="app-btn" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=kr.gmtc.suhyup.eyemobile;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dkr.gmtc.suhyup.eyemobile;end" data-app-pkg="kr.gmtc.suhyup.eyemobile" data-app-ios="1338696784"><span class="app-ico" aria-hidden="true">🐟</span>수협<br>조업정보알리미<small>유선배 위치</small></a></div>
+    <p style="margin:8px 2px 0;font-size:12.5px;color:var(--ink-soft)">해도·유선배 위치는 공식 앱에서 확인하세요. 앱이 없으면 Google Play로 연결됩니다.</p>
+  </div>
+
+  <!-- 오늘 하루 요약 -->
+  <section class="summary-box" aria-labelledby="sumTitle" style="margin-top:18px">
+    <div class="sum-head">
+      <div class="sum-icon" aria-hidden="true">✓</div>
+      <h2 id="sumTitle">오늘 하루 요약</h2>
+    </div>
+    <p class="sum-main" id="sumMain">오늘 예보를 불러오는 중입니다.</p>
+    <div class="depart-check level-0" id="departCheck" role="status" aria-label="출항 체크">
+      <div class="dc-icon" id="departIcon" aria-hidden="true">✓</div>
+      <div>
+        <div class="dc-label" id="departLabel">가즈아!</div>
+        <div class="dc-detail" id="departDetail">풍속 기준을 불러오는 중입니다. 기상청 특보·실제 파고 확인 필수</div>
+      </div>
+    </div>
+    <ul>
+      <li id="sumWx"></li>
+    </ul>
+  </section>
+
+
+  <!-- 최근 3일 유선배 위치 -->
+  <section aria-labelledby="secYuseon">
+    <div class="sec-head"><h2 id="secYuseon">최근 3일 유선배 위치</h2><span class="badge">좌우로 밀어 보기</span></div>
+    <p class="sec-desc">출처: 수협 조업정보알리미 (AIS + V-PASS). 캡처가 들어오면 날짜·시간별로 바로 표시됩니다.</p>
+    <div class="ys-tabs" id="ysTabs" role="tablist" aria-label="유선배 위치 날짜"></div>
+    <div class="ys-view" id="ysView" aria-label="유선배 위치 카드"></div>
+    <div class="ys-dots" id="ysDots"></div>
+    <p class="fc-note">실제 캡처 자동 재게시·외부 공개는 약관 확인 전까지 보류합니다. 지금은 자리 배치와 내부 확인용입니다.</p>
+  </section>
+
+  <!-- 날씨·바람/파고 -->
+  <section aria-labelledby="secWx">
+    <div class="sec-head">
+      <h2 id="secWx">날씨 · 바람/파고</h2>
+      <span class="badge">v1.1</span>
+    </div>
+    <div class="fc-tabs" role="tablist" aria-label="날씨 바람 파고">
+      <button type="button" class="fc-tab" role="tab" data-fc-tab="wx" aria-selected="false">날씨</button>
+      <button type="button" class="fc-tab" role="tab" data-fc-tab="wind" aria-selected="true">바람/파고</button>
+    </div>
+
+    <div class="fc-panel" data-fc-panel="table">
+      <p class="fc-status" id="fcStatus">영목항 앞바다(36.3996, 126.4267) 예보를 불러오는 중입니다…</p>
+      <div id="fcTables"></div>
+      <p class="fc-note"><b>풍속 범례(평균풍속·돌풍 중 큰 값):</b> <span class="wind-weak">● 3m/s 미만 가즈아!</span> · <span class="wind-go">● 3~5.9m/s 그래도 가즈아!</span> · <span class="wind-caution">● 6~6.9m/s 매우 주의</span> · <span class="wind-strong">● 7m/s 이상 다음에 가즈아!</span> · 파고 1.5m 이상이면 배지 최소 매우 주의로 상향<br>기상청 특보·실제 파고 확인 필수</p>
+      <p class="fc-note">출처: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> 모델 예보와 Open-Meteo Marine, 3시간 간격입니다. 기상청 발표가 아니므로 출항 전 기상청 특보를 확인하세요. 광고는 없습니다.</p>
+    </div>
+
+  </section>
+
+  <!-- 공식 앱 바로가기 -->
+  <section aria-labelledby="secApps">
+    <div class="sec-head"><h2 id="secApps">공식 앱 바로가기</h2></div>
+    <p class="sec-desc">해도·유선배 위치는 공식 앱에서 확인하세요.</p>
+    <div class="app-btns"><a class="app-btn" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=kr.co.avad.marineinfo;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dkr.co.avad.marineinfo;end" data-app-pkg="kr.co.avad.marineinfo" data-app-ios="1167870452"><span class="app-ico" aria-hidden="true">🛥</span>해로드<small>전자해도·조석</small></a><a class="app-btn" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=kr.gmtc.e_navandroidapp;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dkr.gmtc.e_navandroidapp;end" data-app-pkg="kr.gmtc.e_navandroidapp" data-app-ios="1593360255"><span class="app-ico" aria-hidden="true">🧭</span>바다내비<small>해양안전</small></a><a class="app-btn" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=kr.gmtc.suhyup.eyemobile;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dkr.gmtc.suhyup.eyemobile;end" data-app-pkg="kr.gmtc.suhyup.eyemobile" data-app-ios="1338696784"><span class="app-ico" aria-hidden="true">🐟</span>수협<br>조업정보알리미<small>유선배 위치</small></a></div>
+    <p class="fc-note">앱이 없으면 Google Play 설치 화면으로 연결됩니다.</p>
+  </section>
+
+  <!-- 후원 -->
+  <section aria-labelledby="secDonate">
+    <div class="sec-head"><h2 id="secDonate">후원</h2></div>
+    <div class="donate-btns">
+      <button type="button" class="donate-btn" data-donate><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M12 6.7c2.8 2 4.2 4.6 4.2 7.3a4.2 4.2 0 1 1-8.4 0c0-2.7 1.4-5.3 4.2-7.3Z" fill="currentColor" stroke="none" opacity=".85"/></svg><span>옛다 봉돌 · 1,000원</span></button>
+      <button type="button" class="donate-btn" data-donate><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="1.8"/><path d="M6.3 6.3 15 15"/><path d="M15 15c2.2.2 3.8 1.4 4.6 3.4M15 15c.2 2.2 1.4 3.8 3.4 4.6M15 15l4.8-.6M15 15l-.6 4.8"/><path d="M9 9l2.2-2.2M11.5 11.5l2.2-2.2"/></svg><span>옛다 채비 · 3,000원</span></button>
+    </div>
+    <p class="donate-msg" id="donateMsg" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- 홈 화면 설치 -->
+  <section aria-labelledby="secInstall" id="installSection">
+    <div class="sec-head"><h2 id="secInstall">홈 화면에 설치</h2><span class="badge">앱처럼 열기</span></div>
+    <button type="button" class="install-btn" id="installBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg><span>홈 화면에 설치</span></button>
+    <p class="install-msg" id="installMsg" role="status" aria-live="polite"></p>
+  </section>
+
+  <footer>
+    나미꼬 가즈아! v1.1<br>
+    날씨·바람·파고는 Open-Meteo 모델 예보입니다(기상청 발표 아님). 출항 전에는 기상청 특보를 꼭 확인하세요.
+  </footer>
+
+</div>
+
+<script>
+function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
+  var view=document.getElementById(viewId); if(!view) return;
+  var tabs=[].slice.call(document.querySelectorAll('#'+tabsId+' .car-tab'));
+  var dotsBox=document.getElementById(dotsId);
+  var prev=document.getElementById(prevId), next=document.getElementById(nextId);
+  var count=view.children.length, current=0, timer=null;
+  if(dotsBox){ dotsBox.innerHTML=''; for(var i=0;i<count;i++){ var d=document.createElement('button'); d.type='button'; d.className='car-dot'; d.setAttribute('aria-label',(i+1)+'번째로 이동'); (function(idx){d.addEventListener('click',function(){go(idx);});})(i); dotsBox.appendChild(d);} }
+  var dots=dotsBox?[].slice.call(dotsBox.children):[];
+  function paint(){ tabs.forEach(function(t,i){t.setAttribute('aria-selected', i===current?'true':'false'); if(i===current&&t.parentElement){var box=t.parentElement;box.scrollLeft=(t.offsetLeft-box.offsetLeft)-(box.clientWidth-t.offsetWidth)/2;}}); dots.forEach(function(d,i){d.setAttribute('aria-current', i===current?'true':'false');}); if(prev)prev.disabled=current<=0; if(next)next.disabled=current>=count-1; }
+  function go(i){ current=Math.max(0,Math.min(count-1,i)); if(single){ [].forEach.call(view.children,function(c,j){c.classList.toggle('active',j===current);}); } else { view.scrollTo({left:current*view.clientWidth,behavior:'smooth'}); } paint(); }
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){go(i);});});
+  if(prev)prev.addEventListener('click',function(){go(current-1);});
+  if(next)next.addEventListener('click',function(){go(current+1);});
+  if(single){ var tx=0,ty=0; view.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true}); view.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty; if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5) go(current+(dx<0?1:-1));},{passive:true}); }
+  view.addEventListener('scroll',function(){ if(single) return; clearTimeout(timer); timer=setTimeout(function(){ var i=Math.round(view.scrollLeft/Math.max(1,view.clientWidth)); if(i!==current){current=Math.max(0,Math.min(count-1,i)); paint();} },80); },{passive:true});
+  current=Math.max(0,Math.min(count-1,initial||0));
+  var userMoved=false;
+  view.addEventListener('pointerdown',function(){userMoved=true;},{passive:true});
+  view.addEventListener('wheel',function(){userMoved=true;},{passive:true});
+  function placeInitial(){ if(userMoved) return; if(single){ [].forEach.call(view.children,function(c,j){c.classList.toggle('active',j===current);}); } else { view.scrollLeft=current*view.clientWidth; } paint(); }
+  placeInitial();
+  requestAnimationFrame(placeInitial);
+  setTimeout(placeInitial,120);
+  setTimeout(placeInitial,400);
+}
+</script>
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 날씨·바람/파고 ---------- */
+  var FC_LAT = 36.3996, FC_LNG = 126.4267; /* 영목항 앞바다 기준 좌표 */
+  var SKY = {
+    sun:  { name:"맑음", svg:'<svg viewBox="0 0 34 34" aria-hidden="true"><g stroke="#f5b301" stroke-width="2.6" stroke-linecap="round"><line x1="17" y1="2" x2="17" y2="6"/><line x1="17" y1="28" x2="17" y2="32"/><line x1="2" y1="17" x2="6" y2="17"/><line x1="28" y1="17" x2="32" y2="17"/><line x1="6.4" y1="6.4" x2="9.2" y2="9.2"/><line x1="24.8" y1="24.8" x2="27.6" y2="27.6"/><line x1="27.6" y1="6.4" x2="24.8" y2="9.2"/><line x1="9.2" y1="24.8" x2="6.4" y2="27.6"/></g><circle cx="17" cy="17" r="7" fill="#f5b301"/></svg>' },
+    cloud:{ name:"흐림", svg:'<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M10 26h15a6 6 0 0 0 0-12 9 9 0 0 0-17.4 1.6A5.5 5.5 0 0 0 10 26z" fill="#8a939c"/></svg>' },
+    rain: { name:"비",   svg:'<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M10 22h15a6 6 0 0 0 0-12 9 9 0 0 0-17.4 1.6A5.5 5.5 0 0 0 10 22z" fill="#3c4652"/><g stroke="#1d6fd1" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="26" x2="10.5" y2="30"/><line x1="18" y1="26" x2="16.5" y2="30"/><line x1="24" y1="26" x2="22.5" y2="30"/></g></svg>' },
+    snow: { name:"눈",   svg:'<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M10 22h15a6 6 0 0 0 0-12 9 9 0 0 0-17.4 1.6A5.5 5.5 0 0 0 10 22z" fill="#8a939c"/><g fill="#1d6fd1"><circle cx="12" cy="28" r="1.8"/><circle cx="18" cy="28" r="1.8"/><circle cx="24" cy="28" r="1.8"/></g></svg>' }
+  };
+  function skyOf(code){
+    if (code === 0 || code === 1) return SKY.sun;
+    if (code === 2 || code === 3 || code === 45 || code === 48) return SKY.cloud;
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return SKY.snow;
+    return SKY.rain;
+  }
+  var COMPASS = ["북","북동","동","남동","남","남서","서","북서"];
+  function compass(deg){ return deg == null ? "-" : COMPASS[Math.round(((deg % 360) + 360) % 360 / 45) % 8]; }
+  function arrow(deg){
+    if (deg == null) return "-";
+    var to = (deg + 180) % 360; /* 불어오는 방위 -> 진행 방향 */
+    return '<span class="fc-arrow" style="transform:rotate(' + to + 'deg)">↑</span>';
+  }
+  function num(v, digits){ return v == null || isNaN(v) ? "-" : Number(v).toFixed(digits); }
+  function windClass(v){ return v == null ? "" : (v < 3 ? "wind-weak" : (v < 6 ? "wind-go" : (v < 7 ? "wind-caution" : "wind-strong"))); }
+  function waveClass(v){ return v == null ? "" : (v <= 1.0 ? "wave-ok" : (v < 1.5 ? "wave-mid" : "wave-strong")); }
+
+  /* 탭 전환: 날씨와 바람/파고는 같은 6열 표를 씁니다 */
+  var fcTabs = document.querySelectorAll("[data-fc-tab]");
+  function setFcTab(name){
+    fcTabs.forEach(function(b){ b.setAttribute("aria-selected", b.getAttribute("data-fc-tab") === name ? "true" : "false"); });
+    document.querySelectorAll("[data-fc-panel]").forEach(function(panel){
+      var key = panel.getAttribute("data-fc-panel");
+      panel.hidden = !((key === "table" && (name === "wx" || name === "wind")) || key === name);
+    });
+  }
+  fcTabs.forEach(function(b){ b.addEventListener("click", function(){ setFcTab(b.getAttribute("data-fc-tab")); }); });
+
+  var fcStatus = document.getElementById("fcStatus");
+  var fcTables = document.getElementById("fcTables");
+  var sumTitle = document.getElementById("sumTitle");
+  var sumMain = document.getElementById("sumMain");
+  var sumWx = document.getElementById("sumWx");
+
+  function updateSummaryFromRows(rows){
+    if (!rows.length || !sumTitle) return;
+    var maxWind = 0, maxWave = 0, rainy = false;
+    rows.forEach(function(r){
+      var eff = Math.max(r.wind == null ? 0 : r.wind, r.gust == null ? 0 : r.gust);
+      if (r.wind != null || r.gust != null) maxWind = Math.max(maxWind, eff);
+      if (r.wave != null) maxWave = Math.max(maxWave, r.wave);
+      if (r.sky === SKY.rain) rainy = true;
+    });
+    sumTitle.textContent = "오늘 하루 요약";
+    var verdict;
+    if (maxWind >= 7 || maxWave >= 1.7) verdict = "바람이 강해 다음 출조를 기약하는 편이 좋은 날씨입니다.";
+    else if (rainy || maxWind >= 6 || maxWave >= 1.3) verdict = "바람이 강해 매우 주의해야 하는 날씨입니다.";
+    else if (maxWind < 3 && maxWave <= 0.9) verdict = "낚시하기 매우 좋은 날씨입니다.";
+    else verdict = "낚시하기 무난한 날씨입니다.";
+    sumMain.textContent = "오늘은 " + verdict;
+    sumWx.innerHTML = "바람은 최대 <b>" + maxWind.toFixed(1) + "m/s</b>(평균풍속·돌풍 중 큰 값), 파고는 최대 <b>" + maxWave.toFixed(1) + "m</b>로 예보됩니다. (Open-Meteo 기준)";
+    var dc = document.getElementById("departCheck");
+    var dcIcon = document.getElementById("departIcon");
+    var dcLabel = document.getElementById("departLabel");
+    var dcDetail = document.getElementById("departDetail");
+    if (!dc) return;
+    var windLevel = maxWind < 3 ? 0 : (maxWind < 6 ? 1 : (maxWind < 7 ? 2 : 3));
+    /* 파고 안전 상향: 바람이 약해도 파고 1.5m 이상이면 최소 '매우 주의'(2단계) */
+    var wavePromoted = maxWave >= 1.5 && windLevel < 2;
+    if (wavePromoted) windLevel = 2;
+    var windLabels = ["가즈아!", "그래도 가즈아!", "매우 주의", "다음에 가즈아!"];
+    var windIcons = ["✓", "✓", "!", "!"];
+    dc.className = "depart-check level-" + windLevel;
+    dcIcon.textContent = windIcons[windLevel];
+    dcLabel.textContent = windLabels[windLevel];
+    dcDetail.textContent = "바람 최대 " + maxWind.toFixed(1) + "m/s(평균풍속·돌풍 중 큰 값), 파고 최대 " + maxWave.toFixed(1) + "m입니다." + (wavePromoted ? " 파고 1.5m 이상이라 배지를 매우 주의로 상향했습니다." : "") + " 기상청 특보·실제 파고 확인 필수";
+  }
+
+  function renderForecast(wx, marine){
+    var wh = wx.hourly || {}, mh = marine.hourly || {};
+    var marineByTime = {};
+    (mh.time || []).forEach(function(time, i){
+      marineByTime[time] = { wave: mh.wave_height && mh.wave_height[i], waveDir: mh.wave_direction && mh.wave_direction[i], period: mh.wave_period && mh.wave_period[i] };
+    });
+    var byDate = {}, order = [];
+    (wh.time || []).forEach(function(time, i){
+      var date = time.slice(0, 10), hour = Number(time.slice(11, 13));
+      if (!byDate[date]) { byDate[date] = { temps: [], rows: [] }; order.push(date); }
+      var temp = wh.temperature_2m && wh.temperature_2m[i];
+      if (temp != null) byDate[date].temps.push(temp);
+      if (hour % 3 !== 0) return;
+      var m = marineByTime[time] || {};
+      byDate[date].rows.push({
+        hour: hour, temp: temp, sky: skyOf(wh.weather_code && wh.weather_code[i]),
+        wind: wh.wind_speed_10m && wh.wind_speed_10m[i],
+        gust: wh.wind_gusts_10m && wh.wind_gusts_10m[i],
+        windDir: wh.wind_direction_10m && wh.wind_direction_10m[i],
+        wave: m.wave, waveDir: m.waveDir, period: m.period
+      });
+    });
+    var dow = ["일요일","월요일","화요일","수요일","목요일","금요일","토요일"];
+    var todayKey = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Seoul" });
+    var relLabel = function(date){
+      var diff = Math.round((new Date(date + "T00:00:00") - new Date(todayKey + "T00:00:00")) / 86400000);
+      return diff === 0 ? "오늘" : diff === -1 ? "어제" : diff === -2 ? "그제" : diff === -3 ? "3일 전" : (diff > 0 ? diff + "일 후" : Math.abs(diff) + "일 전");
+    };
+    var validDates = order.filter(function(date){ return byDate[date].rows.length; });
+    var html = '<div class="carousel-nav" aria-label="날씨 날짜 이동">'
+      + '<button type="button" class="car-btn" id="fcPrev" aria-label="이전 날짜">&lt;</button>'
+      + '<div class="car-tabs" id="fcTabs" role="tablist" aria-label="날씨 날짜">'
+      + validDates.map(function(date, i){
+          var pp = date.split("-").map(Number);
+          return '<button type="button" class="car-tab" role="tab" data-fc-day="' + i + '" aria-selected="' + (date === todayKey) + '">' + relLabel(date) + ' ' + pp[1] + '/' + pp[2] + '</button>';
+        }).join("")
+      + '</div><button type="button" class="car-btn" id="fcNext" aria-label="다음 날짜">&gt;</button></div>'
+      + '<div class="car-viewport" id="fcCarousel" aria-label="날씨 바람 파고 11일 표">';
+    order.forEach(function(date){
+      var d = byDate[date];
+      if (!d.rows.length) return;
+      var parts = date.split("-").map(Number);
+      var label = parts[1] + "월 " + parts[2] + "일 " + dow[new Date(parts[0], parts[1] - 1, parts[2]).getDay()] + (date === todayKey ? " · 오늘" : "");
+      var min = d.temps.length ? Math.round(Math.min.apply(null, d.temps)) : "-";
+      var max = d.temps.length ? Math.round(Math.max.apply(null, d.temps)) : "-";
+      html += '<div class="car-page fc-day-page"><div class="fc-table">'
+        + '<div class="fc-date"><b>' + label + '</b><span>최저 ' + min + '° · 최고 ' + max + '°</span></div>'
+        + '<div class="fc-head"><div>시간</div><div>풍향</div><div>평균풍속(돌풍)</div><div>날씨</div><div>기온</div><div>파향/파고/주기</div></div>';
+      d.rows.forEach(function(r){
+        html += '<div class="fc-row">'
+          + '<div class="fc-time">' + r.hour + '시</div>'
+          + '<div class="fc-dir">' + arrow(r.windDir) + ' ' + compass(r.windDir) + '</div>'
+          + '<div class="fc-wind ' + windClass(Math.max(r.wind == null ? 0 : r.wind, r.gust == null ? 0 : r.gust)) + '">' + num(r.wind, 1) + ' <small>(' + num(r.gust, 1) + ')</small></div>'
+          + '<div class="fc-sky" title="' + r.sky.name + '">' + r.sky.svg + '</div>'
+          + '<div class="fc-temp">' + (r.temp == null ? "-" : Math.round(r.temp) + "°") + '</div>'
+          + '<div class="fc-wave ' + waveClass(r.wave) + '">' + arrow(r.waveDir) + ' ' + compass(r.waveDir) + ' ' + num(r.wave, 1) + 'm<small>' + num(r.period, 1) + '초</small></div>'
+          + '</div>';
+      });
+      html += '</div></div>';
+      if (date === todayKey) updateSummaryFromRows(d.rows);
+    });
+    html += '</div><div class="car-dots" id="fcDots" aria-label="날씨 날짜 위치"></div>';
+    fcTables.innerHTML = validDates.length ? html : '<div class="fc-table"><div class="fc-empty">예보 자료가 없습니다.</div></div>';
+    setupCarousel("fcCarousel", "fcTabs", "fcPrev", "fcNext", "fcDots", Math.max(0, validDates.indexOf(todayKey)), true);
+    fcStatus.textContent = "영목항 앞바다 · 과거 3일 + 오늘 + 예보 7일(총 11일) · 1일씩 좌우 스와이프 · 3시간 간격 · 풍속 단위 m/s";
+  }
+
+  var wxUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + FC_LAT + "&longitude=" + FC_LNG
+    + "&hourly=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m"
+    + "&wind_speed_unit=ms&timezone=Asia%2FSeoul&past_days=3&forecast_days=8";
+  var marineUrl = "https://marine-api.open-meteo.com/v1/marine?latitude=" + FC_LAT + "&longitude=" + FC_LNG
+    + "&hourly=wave_height,wave_direction,wave_period&timezone=Asia%2FSeoul&past_days=3&forecast_days=8";
+  Promise.all([
+    fetch(wxUrl).then(function(r){ if (!r.ok) throw new Error("wx " + r.status); return r.json(); }),
+    fetch(marineUrl).then(function(r){ if (!r.ok) throw new Error("marine " + r.status); return r.json(); })
+  ]).then(function(res){ renderForecast(res[0], res[1]); })
+    .catch(function(){
+      fcStatus.textContent = "예보를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.";
+      fcTables.innerHTML = '<div class="fc-table"><div class="fc-empty">예보 연결 실패<br>다시 열면 재시도합니다.</div></div>';
+      if (sumMain) sumMain.textContent = "예보를 불러오지 못해 오늘 요약을 확정하지 않습니다.";
+    });
+})();
+</script>
+
+
+<style>
+  #installBanner{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;
+    background:#0b2a45;color:#f7f1e0;border:1.5px solid #e85d1a;border-radius:18px;padding:16px 18px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);display:none;max-width:736px;margin:0 auto}
+  #installBanner.show{display:block}
+  #installBanner p{font-size:17px;font-weight:700;line-height:1.45;margin:0 0 12px}
+  #installBanner .row{display:flex;gap:10px}
+  #installBanner button{flex:1;border:0;border-radius:12px;padding:13px 10px;font-size:16px;font-weight:800;cursor:pointer}
+  #installYes{background:#e85d1a;color:#fff}
+  #installNo{background:rgba(255,255,255,.14);color:#f7f1e0}
+</style>
+<div id="installBanner" role="dialog" aria-label="앱 설치 확인">
+  <p>바탕 화면에 바로가기를 추가할까요?<br><span style="font-size:14px;font-weight:600;color:#cfe0ee">‘나미꼬 가즈아!’를 앱처럼 바로 열 수 있습니다.</span></p>
+  <div class="row">
+    <button id="installYes" type="button">추가하기</button>
+    <button id="installNo" type="button">나중에</button>
+  </div>
+</div>
+<script>
+(function(){
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+  }
+  var banner = document.getElementById("installBanner");
+  var deferred = null;
+  function isInstalled(){
+    return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  }
+  var installBtn = document.getElementById("installBtn");
+  var installMsg = document.getElementById("installMsg");
+  var installSection = document.getElementById("installSection");
+  function isIOS(){
+    return /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+  if (isInstalled()) { if (installSection) installSection.hidden = true; return; }
+  if (installBtn) installBtn.addEventListener("click", function(){
+    if (deferred) {
+      deferred.prompt();
+      deferred.userChoice.then(function(choice){
+        if (installMsg) installMsg.textContent = choice && choice.outcome === "accepted" ? "설치를 시작했습니다." : "설치를 취소했습니다. 언제든 다시 누르세요.";
+        deferred = null;
+      });
+      return;
+    }
+    if (installMsg) installMsg.textContent = isIOS()
+      ? "아이폰은 공유(□↑) → 홈 화면에 추가를 눌러 주세요."
+      : "브라우저 메뉴(⋮) → 앱 설치 또는 홈 화면에 추가를 눌러 주세요.";
+  });
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferred = e;
+    if (isInstalled()) return;
+    try { if (sessionStorage.getItem("namikko-install-dismissed")) return; } catch(_){}
+    banner.classList.add("show");
+  });
+  document.getElementById("installYes").addEventListener("click", function(){
+    banner.classList.remove("show");
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred = null; });
+  });
+  document.getElementById("installNo").addEventListener("click", function(){
+    banner.classList.remove("show");
+    try { sessionStorage.setItem("namikko-install-dismissed","1"); } catch(_){}
+  });
+  window.addEventListener("appinstalled", function(){
+    banner.classList.remove("show");
+    deferred = null;
+    if (installSection) installSection.hidden = true;
+  });
+})();
+</script>
+
+
+<script>
+(function(){var el=document.getElementById("heroDate");if(!el)return;var now=new Date();var parts=new Intl.DateTimeFormat("ko-KR",{timeZone:"Asia/Seoul",year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(now);el.textContent=parts;})();
+</script>
+<script>
+document.querySelectorAll("[data-donate]").forEach(function(b){b.addEventListener("click",function(){document.getElementById("donateMsg").textContent="준비 중입니다";});});
+</script>
+
+<script>
+(function(){
+  // 유선배 캐러셀: 오늘 최신/어제/그제/3일 전 x 10:00/14:00
+  var labels=["오늘 최신","어제","그제","3일 전"];
+  var view=document.getElementById("ysView"), tabsBox=document.getElementById("ysTabs"), dotsBox=document.getElementById("ysDots");
+  if(view&&tabsBox&&dotsBox){
+    function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+    function md(d){return (d.getMonth()+1)+"월 "+d.getDate()+"일";}
+    var today=new Date(); today.setHours(0,0,0,0);
+    labels.forEach(function(label,i){
+      var d=new Date(today.getTime()-i*86400000), dateStr=ymd(d);
+      var tab=document.createElement("button"); tab.type="button"; tab.className="ys-tab"; tab.setAttribute("role","tab");
+      tab.setAttribute("aria-selected", i===0?"true":"false"); tab.textContent=label;
+      tab.addEventListener("click",function(){view.scrollTo({left:i*view.clientWidth,behavior:"smooth"});});
+      tabsBox.appendChild(tab);
+      var dot=document.createElement("button"); dot.type="button"; dot.className="ys-dot";
+      dot.setAttribute("aria-label",label+"로 이동"); dot.setAttribute("aria-current", i===0?"true":"false");
+      dot.addEventListener("click",function(){view.scrollTo({left:i*view.clientWidth,behavior:"smooth"});});
+      dotsBox.appendChild(dot);
+      var card=document.createElement("div"); card.className="ys-card";
+      card.innerHTML='<div class="ys-head"><div><span class="ys-title"></span> <span class="ys-date"></span></div>'
+        +'<div class="ys-times" role="group" aria-label="캡처 시간">'
+        +'<button type="button" class="ys-time" data-t="1000" aria-pressed="true">10:00</button>'
+        +'<button type="button" class="ys-time" data-t="1400" aria-pressed="false">14:00</button></div></div>'
+        +'<div class="ys-body"></div>';
+      card.querySelector(".ys-title").textContent=label;
+      card.querySelector(".ys-date").textContent=md(d)+" ("+dateStr+")";
+      var body=card.querySelector(".ys-body");
+      function show(t){
+        body.innerHTML='<div class="ys-slot"><b>캡처 대기</b><span>'+dateStr+' '+t.slice(0,2)+':'+t.slice(2)
+          +' 유선배 위치 캡처가 아직 없습니다.<br>captures/'+dateStr+'_'+t+'.png 파일을 넣으면 자동으로 표시됩니다.</span></div>';
+        var candidates=["captures/"+dateStr+"_"+t+".png", dateStr+"_"+t+".png", "captures/"+dateStr+".png", dateStr+".png"];
+        (function tryNext(k){
+          if(k>=candidates.length) return;
+          var img=new Image();
+          img.onload=function(){ img.className="ys-img"; img.alt=label+" "+dateStr+" "+t.slice(0,2)+":"+t.slice(2)+" 유선배 위치 (수협 조업정보알리미)"; body.innerHTML=""; body.appendChild(img); };
+          img.onerror=function(){ tryNext(k+1); };
+          img.src=candidates[k];
+        })(0);
+      }
+      card.querySelectorAll(".ys-time").forEach(function(btn){
+        btn.addEventListener("click",function(){
+          card.querySelectorAll(".ys-time").forEach(function(b){b.setAttribute("aria-pressed", b===btn?"true":"false");});
+          show(btn.getAttribute("data-t"));
+        });
+      });
+      show("1000");
+      view.appendChild(card);
+    });
+    var timer=null;
+    view.addEventListener("scroll",function(){
+      clearTimeout(timer);
+      timer=setTimeout(function(){
+        var i=Math.max(0,Math.min(3,Math.round(view.scrollLeft/Math.max(1,view.clientWidth))));
+        tabsBox.querySelectorAll(".ys-tab").forEach(function(t,j){t.setAttribute("aria-selected", j===i?"true":"false");});
+        dotsBox.querySelectorAll(".ys-dot").forEach(function(t,j){t.setAttribute("aria-current", j===i?"true":"false");});
+      },80);
+    },{passive:true});
+  }
+  // 공식 앱 바로가기: 안드로이드는 intent(MAIN/LAUNCHER) 1탭 실행, 아이폰은 App Store, 그 외는 Play 웹
+  var ua=navigator.userAgent||"";
+  var isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var isAndroid=/Android/.test(ua);
+  document.querySelectorAll("a[data-app-pkg]").forEach(function(a){
+    if(isIOS){ a.href="https://apps.apple.com/kr/app/id"+a.getAttribute("data-app-ios"); }
+    else if(!isAndroid){ a.href="https://play.google.com/store/apps/details?id="+a.getAttribute("data-app-pkg"); }
+  });
+  // 홈 화면 추가 안내: 브라우저별 메뉴 이름
+  var msg=document.getElementById("installMsg");
+  if(msg&&!msg.textContent){
+    if(isIOS) msg.textContent="아이폰 사파리: 공유(□↑) → 홈 화면에 추가를 눌러 주세요.";
+    else if(/SamsungBrowser/.test(ua)) msg.textContent="삼성 인터넷: 아래 메뉴(≡) → 홈 화면에 추가를 눌러 주세요.";
+    else if(/Whale/.test(ua)) msg.textContent="네이버 웨일: 메뉴 → 홈 화면에 추가를 눌러 주세요.";
+    else if(isAndroid) msg.textContent="크롬: 메뉴(⋮) → 앱 설치 또는 홈 화면에 추가를 눌러 주세요.";
+  }
+})();
+</script>
+</body>
+</html>
