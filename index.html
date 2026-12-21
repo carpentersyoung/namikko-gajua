@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.10/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root{
     --navy:#0b2a45;
@@ -480,7 +480,7 @@
   <section aria-labelledby="secWx">
     <div class="sec-head">
       <h2 id="secWx">날씨 · 바람/파고</h2>
-      <span class="badge">v1.3.9</span>
+      <span class="badge">v1.3.10</span>
     </div>
     
     <p class="fc-overseas-label">해외 모델 전환 (기본: 유럽)</p>
@@ -520,7 +520,7 @@
     <p class="install-msg" id="installMsg" role="status" aria-live="polite"></p>
   </section>
 
-  <footer>나미꼬 가즈아! v1.3.9 · 출항 전 기상청 특보를 확인하세요.</footer>
+  <footer>나미꼬 가즈아! v1.3.10 · 출항 전 기상청 특보를 확인하세요.</footer>
 
 </div>
 
@@ -767,7 +767,7 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
      아래 한 줄만 채우면 즉시 연동된다. 중계 응답 형식(JSON):
      {"hourly":{"time":["2026-12-21T09:00",...],"wind_speed_10m":[...],"wind_gusts_10m":[...]}}
      비어 있으면 기상청 열은 '연동 준비 중'으로 표시한다(가짜 수치 없음). */
-  var KMA_PROXY_URL = "";
+  var KMA_PROXY_URL = "https://namikko-kma-relay.carpentersyoung.workers.dev";
   function fetchKmaProxy(){
     if (!KMA_PROXY_URL) return Promise.resolve(null);
     var sep = KMA_PROXY_URL.indexOf("?") >= 0 ? "&" : "?";
