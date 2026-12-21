@@ -254,8 +254,8 @@
 
 
   /* ---------- 기준 표 화면 (2026.12.21 표수정본1) ---------- */
-  .fc-tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px}
-  .fc-tab{appearance:none;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink-soft);font:inherit;font-size:15px;font-weight:800;min-height:48px;padding:10px 2px;cursor:pointer;white-space:nowrap}
+  .fc-compare .fc-head,.fc-compare .fc-row{grid-template-columns:44px 1fr 1fr 58px}.fc-compare .fc-model-cell{font-size:17px}.fc-overseas-label{font-size:13px;font-weight:800;color:var(--ink-soft);margin:0 0 6px}.fc-model-cell{font-size:14.5px;font-weight:800;line-height:1.25}.fc-model-cell small{display:block;font-size:11.5px;font-weight:700;color:var(--ink-soft)}.fc-model-cell.none{color:var(--ink-soft);font-size:12.5px}.fc-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px}
+  .fc-tab{appearance:none;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink-soft);font:inherit;font-size:13.5px;font-weight:800;min-height:40px;padding:8px 2px;cursor:pointer;white-space:nowrap}
   .fc-tab:last-child{border-right:0}
   .fc-tab[aria-selected="true"]{background:var(--navy);color:#f7f1e0}
   .fc-panel[hidden]{display:none}
@@ -338,6 +338,55 @@
   .ys-dots{display:flex;justify-content:center;gap:7px;margin-top:10px}
   .ys-dot{width:10px;height:10px;border-radius:50%;border:0;background:#c3d2e0;cursor:pointer;padding:0}
   .ys-dot[aria-current="true"]{background:var(--orange)}
+
+  /* v1.3 타이포 슬림화: 본문 12~14px, 보조 11px, Bold는 핵심 숫자·배지·제목만 */
+  body{font-size:14px;font-weight:400}
+  .hero .date{font-size:12.5px;font-weight:500}
+  .hero h1{font-size:28px;font-weight:700}
+  .hero .sub{font-size:14px;font-weight:500}
+  .hero .where{font-size:13px;font-weight:400}
+  .hero .where strong{font-size:14px;font-weight:600}
+  .chip{font-size:14px;font-weight:500}
+  .notice{font-size:13.5px;font-weight:400}
+  .summary-box h2{font-size:16px;font-weight:700}
+  .summary-box .sum-main{font-size:15px;font-weight:600}
+  .summary-box li{font-size:13.5px;font-weight:400}
+  .summary-box li b{font-weight:700}
+  .depart-check .dc-label{font-size:18px;font-weight:800}
+  .depart-check .dc-detail{font-size:12.5px;font-weight:400}
+  .depart-warn{display:none;margin:0 0 10px;padding:8px 12px;border-radius:10px;background:rgba(234,88,12,.14);border:1px solid #ea580c;color:#9a3412;font-size:12.5px;font-weight:600}
+  .depart-warn.show{display:block}
+  @media (prefers-color-scheme: dark){.depart-warn{color:#fed7aa}}
+  .sec-head h2{font-size:18px;font-weight:700}
+  .badge{font-size:11px;font-weight:700}
+  .sec-desc{font-size:13.5px;font-weight:400}
+  .shot-day{font-size:16px;font-weight:700}
+  .shot-meta{font-size:12px}
+  .fc-overseas-label{font-size:12px;font-weight:500}
+  .fc-tab{font-size:12.5px;font-weight:500}
+  .fc-tab[aria-selected="true"]{font-weight:700}
+  .fc-status{font-size:12.5px}
+  .fc-date b{font-size:14px;font-weight:700}
+  .fc-date span{font-size:11px;font-weight:400}
+  .fc-head{font-size:11px;font-weight:600}
+  .fc-time{font-size:13px;font-weight:600}
+  .fc-model-cell{font-size:14px;font-weight:700}
+  .fc-model-cell small{font-size:11px;font-weight:400}
+  .fc-model-cell.none{font-size:11.5px;font-weight:500}
+  .fc-wave{font-size:13px;font-weight:600}
+  .fc-wave small{font-size:11px;font-weight:400}
+  .fc-note{font-size:12px;font-weight:400}
+  .fc-note b{font-weight:700}
+  .app-btn{font-size:13px;font-weight:600}
+  .app-btn small{font-size:11px;font-weight:400}
+  .donate-btn,.install-btn{font-size:13px;font-weight:600}
+  .car-tab{font-size:13px;font-weight:500}
+  .car-tab[aria-selected="true"]{font-weight:700}
+  .ys-tab{font-size:13px;font-weight:500}
+  .ys-title{font-size:14px;font-weight:700}
+  .ys-date,.ys-slot span{font-size:12px;font-weight:400}
+  .ys-time{font-size:13px;font-weight:600}
+  .ys-slot b{font-size:15px;font-weight:700}
 </style>
 </head>
 <body>
@@ -369,6 +418,7 @@
         <div class="dc-detail" id="departDetail">풍속 기준을 불러오는 중입니다. 기상청 특보·실제 파고 확인 필수</div>
       </div>
     </div>
+    <p class="depart-warn" id="departWarn" role="alert"></p>
     <ul>
       <li id="sumWx"></li>
     </ul>
@@ -389,18 +439,22 @@
   <section aria-labelledby="secWx">
     <div class="sec-head">
       <h2 id="secWx">날씨 · 바람/파고</h2>
-      <span class="badge">v1.1</span>
+      <span class="badge">v1.3.1</span>
     </div>
-    <div class="fc-tabs" role="tablist" aria-label="날씨 바람 파고">
-      <button type="button" class="fc-tab" role="tab" data-fc-tab="wx" aria-selected="false">날씨</button>
-      <button type="button" class="fc-tab" role="tab" data-fc-tab="wind" aria-selected="true">바람/파고</button>
+    <p class="fc-note">물때와날씨(기상청) vs 윈디(유럽·미국·일본)를 한 화면에서 비교</p>
+    <p class="fc-overseas-label">해외 모델 전환 (기본: 유럽)</p>
+    <div class="fc-tabs" role="tablist" aria-label="해외 모델 전환">
+      <button type="button" class="fc-tab" role="tab" data-overseas-tab="ecmwf_ifs025" aria-selected="true">유럽</button>
+      <button type="button" class="fc-tab" role="tab" data-overseas-tab="ncep_gfs_seamless" aria-selected="false">미국</button>
+      <button type="button" class="fc-tab" role="tab" data-overseas-tab="jma_seamless" aria-selected="false">일본</button>
     </div>
+    <p class="fc-note" id="modelNote">국내 기상청(KMA) vs 해외 유럽(ECMWF) 2열 비교입니다. 시간대별 평균풍속(돌풍)이며, 미국(GFS)·일본(JMA)은 위 작은 전환 버튼으로 바꿉니다.</p>
 
     <div class="fc-panel" data-fc-panel="table">
       <p class="fc-status" id="fcStatus">영목항 앞바다(36.3996, 126.4267) 예보를 불러오는 중입니다…</p>
       <div id="fcTables"></div>
       <p class="fc-note"><b>풍속 범례(평균풍속·돌풍 중 큰 값):</b> <span class="wind-weak">● 3m/s 미만 가즈아!</span> · <span class="wind-go">● 3~5.9m/s 그래도 가즈아!</span> · <span class="wind-caution">● 6~6.9m/s 매우 주의</span> · <span class="wind-strong">● 7m/s 이상 다음에 가즈아!</span> · 파고 1.5m 이상이면 배지 최소 매우 주의로 상향<br>기상청 특보·실제 파고 확인 필수</p>
-      <p class="fc-note">출처: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> 모델 예보와 Open-Meteo Marine, 3시간 간격입니다. 기상청 발표가 아니므로 출항 전 기상청 특보를 확인하세요. 광고는 없습니다.</p>
+      <p class="fc-note">출처: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> 4모델(kma_seamless·ecmwf_ifs025·ncep_gfs_seamless·jma_seamless)과 Open-Meteo Marine, 3시간 간격입니다. 기상청 값은 공식 API 중계(KMA_PROXY_URL) 연결 전까지 ‘연동 준비 중’으로 표시합니다(가짜 수치 없음). 맨 위 배지는 오늘 시간대별 모델 평균풍속의 대표값 기준이며, 한 모델이라도 6.0m/s 이상으로 튀면 경고 1줄을 띄웁니다. 일본 모델은 돌풍 값이 없어 평균풍속만 표시합니다. 기상청 발표가 아니므로 출항 전 기상청 특보를 확인하세요. 광고는 없습니다.</p>
     </div>
 
   </section>
@@ -431,7 +485,7 @@
   </section>
 
   <footer>
-    나미꼬 가즈아! v1.1<br>
+    나미꼬 가즈아! v1.3.1<br>
     날씨·바람·파고는 Open-Meteo 모델 예보입니다(기상청 발표 아님). 출항 전에는 기상청 특보를 꼭 확인하세요.
   </footer>
 
@@ -493,78 +547,118 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
   function windClass(v){ return v == null ? "" : (v < 3 ? "wind-weak" : (v < 6 ? "wind-go" : (v < 7 ? "wind-caution" : "wind-strong"))); }
   function waveClass(v){ return v == null ? "" : (v <= 1.0 ? "wave-ok" : (v < 1.5 ? "wave-mid" : "wave-strong")); }
 
-  /* 탭 전환: 날씨와 바람/파고는 같은 6열 표를 씁니다 */
-  var fcTabs = document.querySelectorAll("[data-fc-tab]");
-  function setFcTab(name){
-    fcTabs.forEach(function(b){ b.setAttribute("aria-selected", b.getAttribute("data-fc-tab") === name ? "true" : "false"); });
-    document.querySelectorAll("[data-fc-panel]").forEach(function(panel){
-      var key = panel.getAttribute("data-fc-panel");
-      panel.hidden = !((key === "table" && (name === "wx" || name === "wind")) || key === name);
-    });
-  }
-  fcTabs.forEach(function(b){ b.addEventListener("click", function(){ setFcTab(b.getAttribute("data-fc-tab")); }); });
-
+  var MODELS = [
+    { id:"kma_seamless", label:"기상청", short:"KMA" },
+    { id:"ecmwf_ifs025", label:"유럽", short:"ECMWF" },
+    { id:"ncep_gfs_seamless", label:"미국", short:"GFS" },
+    { id:"jma_seamless", label:"일본", short:"JMA" }
+  ];
+  var overseasMode = "ecmwf_ifs025", lastWx = null, lastMarine = null, currentDayIdx = null;
   var fcStatus = document.getElementById("fcStatus");
   var fcTables = document.getElementById("fcTables");
   var sumTitle = document.getElementById("sumTitle");
   var sumMain = document.getElementById("sumMain");
   var sumWx = document.getElementById("sumWx");
+  var modelNote = document.getElementById("modelNote");
+  document.querySelectorAll("[data-overseas-tab]").forEach(function(b){
+    b.addEventListener("click", function(){
+      overseasMode = b.getAttribute("data-overseas-tab");
+      document.querySelectorAll("[data-overseas-tab]").forEach(function(x){ x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+      var om = MODELS.filter(function(m){return m.id===overseasMode;})[0];
+      if (modelNote) modelNote.textContent = "국내 기상청(KMA) vs 해외 " + om.label + "(" + om.short + ") 2열 비교입니다. 시간대별 평균풍속(돌풍)이며, 다른 해외 모델은 위 작은 전환 버튼으로 바꿉니다.";
+      if (lastWx && lastMarine) renderForecast(lastWx, lastMarine);
+    });
+  });
 
   function updateSummaryFromRows(rows){
     if (!rows.length || !sumTitle) return;
-    var maxWind = 0, maxWave = 0, rainy = false;
+    /* v1.3 배지 기준: 오늘 시간대별로 값 있는 모델들의 평균풍속(wind_speed) 평균을 구하고,
+       그중 가장 큰 시간대 값을 오늘 대표 평균 풍속으로 쓴다. 돌풍은 배지가 아니라 경고 줄에서 본다. */
+    var repAvg = null, maxWave = 0, rainy = false, outlier = null;
     rows.forEach(function(r){
-      var eff = Math.max(r.wind == null ? 0 : r.wind, r.gust == null ? 0 : r.gust);
-      if (r.wind != null || r.gust != null) maxWind = Math.max(maxWind, eff);
+      var winds = [];
+      MODELS.forEach(function(m){
+        var d = r.models[m.id]; if (!d) return;
+        if (d.wind != null) winds.push(d.wind);
+        /* 경고는 돌풍이 아니라 모델 평균풍속 기준: 돌풍 6m/s는 흔해 매일 뜨면 경고가 무뎌진다 */
+        var eff = d.wind;
+        if (eff != null && eff >= 6.0 && (!outlier || eff > outlier.eff))
+          outlier = { label: m.label, short: m.short, eff: eff };
+        if (d.sky === SKY.rain) rainy = true;
+      });
+      if (winds.length) {
+        var avg = winds.reduce(function(a, b){ return a + b; }, 0) / winds.length;
+        if (repAvg == null || avg > repAvg) repAvg = avg;
+      }
       if (r.wave != null) maxWave = Math.max(maxWave, r.wave);
-      if (r.sky === SKY.rain) rainy = true;
     });
+    if (repAvg == null) return;
     sumTitle.textContent = "오늘 하루 요약";
     var verdict;
-    if (maxWind >= 7 || maxWave >= 1.7) verdict = "바람이 강해 다음 출조를 기약하는 편이 좋은 날씨입니다.";
-    else if (rainy || maxWind >= 6 || maxWave >= 1.3) verdict = "바람이 강해 매우 주의해야 하는 날씨입니다.";
-    else if (maxWind < 3 && maxWave <= 0.9) verdict = "낚시하기 매우 좋은 날씨입니다.";
+    if (repAvg >= 7 || maxWave >= 1.7) verdict = "바람이 강해 다음 출조를 기약하는 편이 좋은 날씨입니다.";
+    else if (rainy || repAvg >= 6 || maxWave >= 1.3) verdict = "바람이 강해 매우 주의해야 하는 날씨입니다.";
+    else if (repAvg < 3 && maxWave <= 0.9) verdict = "낚시하기 매우 좋은 날씨입니다.";
     else verdict = "낚시하기 무난한 날씨입니다.";
     sumMain.textContent = "오늘은 " + verdict;
-    sumWx.innerHTML = "바람은 최대 <b>" + maxWind.toFixed(1) + "m/s</b>(평균풍속·돌풍 중 큰 값), 파고는 최대 <b>" + maxWave.toFixed(1) + "m</b>로 예보됩니다. (Open-Meteo 기준)";
-    var dc = document.getElementById("departCheck");
-    var dcIcon = document.getElementById("departIcon");
-    var dcLabel = document.getElementById("departLabel");
-    var dcDetail = document.getElementById("departDetail");
+    sumWx.innerHTML = "모델 평균 풍속은 오늘 대표 <b>" + repAvg.toFixed(1) + "m/s</b>, 파고는 최대 <b>" + maxWave.toFixed(1) + "m</b>로 예보됩니다. (Open-Meteo 기준)";
+    var dc = document.getElementById("departCheck"), dcIcon = document.getElementById("departIcon"),
+        dcLabel = document.getElementById("departLabel"), dcDetail = document.getElementById("departDetail"),
+        dcWarn = document.getElementById("departWarn");
     if (!dc) return;
-    var windLevel = maxWind < 3 ? 0 : (maxWind < 6 ? 1 : (maxWind < 7 ? 2 : 3));
-    /* 파고 안전 상향: 바람이 약해도 파고 1.5m 이상이면 최소 '매우 주의'(2단계) */
+    var windLevel = repAvg < 3 ? 0 : (repAvg < 6 ? 1 : (repAvg < 7 ? 2 : 3));
     var wavePromoted = maxWave >= 1.5 && windLevel < 2;
     if (wavePromoted) windLevel = 2;
     var windLabels = ["가즈아!", "그래도 가즈아!", "매우 주의", "다음에 가즈아!"];
-    var windIcons = ["✓", "✓", "!", "!"];
     dc.className = "depart-check level-" + windLevel;
-    dcIcon.textContent = windIcons[windLevel];
+    dcIcon.textContent = windLevel < 2 ? "✓" : "!";
     dcLabel.textContent = windLabels[windLevel];
-    dcDetail.textContent = "바람 최대 " + maxWind.toFixed(1) + "m/s(평균풍속·돌풍 중 큰 값), 파고 최대 " + maxWave.toFixed(1) + "m입니다." + (wavePromoted ? " 파고 1.5m 이상이라 배지를 매우 주의로 상향했습니다." : "") + " 기상청 특보·실제 파고 확인 필수";
+    dcDetail.textContent = "모델 평균 풍속 대표 " + repAvg.toFixed(1) + "m/s, 파고 최대 " + maxWave.toFixed(1) + "m입니다." + (wavePromoted ? " 파고 1.5m 이상이라 배지를 매우 주의로 상향했습니다." : "") + " 기상청 특보·실제 파고 확인 필수";
+    if (dcWarn) {
+      if (outlier) {
+        dcWarn.textContent = "⚠ " + outlier.label + "(" + outlier.short + ") " + outlier.eff.toFixed(1) + "m/s — 한 모델만 크게 튀니 확인하세요";
+        dcWarn.className = "depart-warn show";
+      } else {
+        dcWarn.textContent = "";
+        dcWarn.className = "depart-warn";
+      }
+    }
+  }
+
+  function modelCell(d, modelId){
+    if (!d || (d.wind == null && d.gust == null))
+      return modelId === "kma_seamless"
+        ? '<div class="fc-model-cell none">연동<br>준비 중</div>'
+        : '<div class="fc-model-cell none">자료<br>없음</div>';
+    var eff = Math.max(d.wind||0, d.gust||0);
+    return '<div class="fc-model-cell ' + windClass(eff) + '">● ' + num(d.wind,1) + '<small>(' + num(d.gust,1) + ')</small></div>';
   }
 
   function renderForecast(wx, marine){
+    lastWx = wx; lastMarine = marine;
     var wh = wx.hourly || {}, mh = marine.hourly || {};
     var marineByTime = {};
     (mh.time || []).forEach(function(time, i){
       marineByTime[time] = { wave: mh.wave_height && mh.wave_height[i], waveDir: mh.wave_direction && mh.wave_direction[i], period: mh.wave_period && mh.wave_period[i] };
     });
+    function val(name, model, i){ var a = wh[name + "_" + model]; return a ? a[i] : null; }
     var byDate = {}, order = [];
     (wh.time || []).forEach(function(time, i){
       var date = time.slice(0, 10), hour = Number(time.slice(11, 13));
       if (!byDate[date]) { byDate[date] = { temps: [], rows: [] }; order.push(date); }
-      var temp = wh.temperature_2m && wh.temperature_2m[i];
-      if (temp != null) byDate[date].temps.push(temp);
+      MODELS.forEach(function(m){ var t = val("temperature_2m", m.id, i); if (t != null && m.id === "ecmwf_ifs025") byDate[date].temps.push(t); });
       if (hour % 3 !== 0) return;
-      var m = marineByTime[time] || {};
-      byDate[date].rows.push({
-        hour: hour, temp: temp, sky: skyOf(wh.weather_code && wh.weather_code[i]),
-        wind: wh.wind_speed_10m && wh.wind_speed_10m[i],
-        gust: wh.wind_gusts_10m && wh.wind_gusts_10m[i],
-        windDir: wh.wind_direction_10m && wh.wind_direction_10m[i],
-        wave: m.wave, waveDir: m.waveDir, period: m.period
+      var models = {};
+      MODELS.forEach(function(m){
+        models[m.id] = {
+          temp: val("temperature_2m", m.id, i),
+          sky: skyOf(val("weather_code", m.id, i)),
+          wind: val("wind_speed_10m", m.id, i),
+          gust: val("wind_gusts_10m", m.id, i),
+          windDir: val("wind_direction_10m", m.id, i)
+        };
       });
+      var mm = marineByTime[time] || {};
+      byDate[date].rows.push({ hour: hour, models: models, wave: mm.wave, waveDir: mm.waveDir, period: mm.period });
     });
     var dow = ["일요일","월요일","화요일","수요일","목요일","금요일","토요일"];
     var todayKey = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Seoul" });
@@ -589,18 +683,15 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
       var label = parts[1] + "월 " + parts[2] + "일 " + dow[new Date(parts[0], parts[1] - 1, parts[2]).getDay()] + (date === todayKey ? " · 오늘" : "");
       var min = d.temps.length ? Math.round(Math.min.apply(null, d.temps)) : "-";
       var max = d.temps.length ? Math.round(Math.max.apply(null, d.temps)) : "-";
-      html += '<div class="car-page fc-day-page"><div class="fc-table">'
-        + '<div class="fc-date"><b>' + label + '</b><span>최저 ' + min + '° · 최고 ' + max + '°</span></div>'
-        + '<div class="fc-head"><div>시간</div><div>풍향</div><div>평균풍속(돌풍)</div><div>날씨</div><div>기온</div><div>파향/파고/주기</div></div>';
+      var om = MODELS.filter(function(m){return m.id===overseasMode;})[0];
+      html += '<div class="car-page fc-day-page"><div class="fc-table fc-compare">'
+        + '<div class="fc-date"><b>' + label + '</b><span>평균풍속(돌풍) m/s</span></div>'
+        + '<div class="fc-head"><div>시간</div><div>국내 기상청<br>KMA</div><div>해외 ' + om.label + '<br>' + om.short + '</div><div>파고</div></div>';
       d.rows.forEach(function(r){
-        html += '<div class="fc-row">'
-          + '<div class="fc-time">' + r.hour + '시</div>'
-          + '<div class="fc-dir">' + arrow(r.windDir) + ' ' + compass(r.windDir) + '</div>'
-          + '<div class="fc-wind ' + windClass(Math.max(r.wind == null ? 0 : r.wind, r.gust == null ? 0 : r.gust)) + '">' + num(r.wind, 1) + ' <small>(' + num(r.gust, 1) + ')</small></div>'
-          + '<div class="fc-sky" title="' + r.sky.name + '">' + r.sky.svg + '</div>'
-          + '<div class="fc-temp">' + (r.temp == null ? "-" : Math.round(r.temp) + "°") + '</div>'
-          + '<div class="fc-wave ' + waveClass(r.wave) + '">' + arrow(r.waveDir) + ' ' + compass(r.waveDir) + ' ' + num(r.wave, 1) + 'm<small>' + num(r.period, 1) + '초</small></div>'
-          + '</div>';
+        html += '<div class="fc-row"><div class="fc-time">' + r.hour + '시</div>'
+          + modelCell(r.models["kma_seamless"], "kma_seamless")
+          + modelCell(r.models[overseasMode], overseasMode)
+          + '<div class="fc-wave ' + waveClass(r.wave) + '">' + num(r.wave,1) + 'm<small>' + num(r.period,1) + '초</small></div></div>';
       });
       html += '</div></div>';
       if (date === todayKey) updateSummaryFromRows(d.rows);
@@ -608,18 +699,55 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
     html += '</div><div class="car-dots" id="fcDots" aria-label="날씨 날짜 위치"></div>';
     fcTables.innerHTML = validDates.length ? html : '<div class="fc-table"><div class="fc-empty">예보 자료가 없습니다.</div></div>';
     setupCarousel("fcCarousel", "fcTabs", "fcPrev", "fcNext", "fcDots", Math.max(0, validDates.indexOf(todayKey)), true);
-    fcStatus.textContent = "영목항 앞바다 · 과거 3일 + 오늘 + 예보 7일(총 11일) · 1일씩 좌우 스와이프 · 3시간 간격 · 풍속 단위 m/s";
+    fcStatus.textContent = "영목항 앞바다 · 과거 3일 + 오늘 + 예보 7일(총 11일) · 1일씩 좌우 스와이프 · 3시간 간격 · 풍속 단위 m/s · 4모델 1회 호출";
   }
 
+  /* 기상청 공식 단기예보 중계 주소. 키는 HTML에 넣지 않고 Cloudflare Workers 등 중계 서버에만 둔다.
+     아래 한 줄만 채우면 즉시 연동된다. 중계 응답 형식(JSON):
+     {"hourly":{"time":["2026-12-21T09:00",...],"wind_speed_10m":[...],"wind_gusts_10m":[...]}}
+     비어 있으면 기상청 열은 '연동 준비 중'으로 표시한다(가짜 수치 없음). */
+  var KMA_PROXY_URL = "";
+  function fetchKmaProxy(){
+    if (!KMA_PROXY_URL) return Promise.resolve(null);
+    var sep = KMA_PROXY_URL.indexOf("?") >= 0 ? "&" : "?";
+    return fetch(KMA_PROXY_URL + sep + "lat=" + FC_LAT + "&lng=" + FC_LNG)
+      .then(function(r){ if (!r.ok) throw new Error("kma " + r.status); return r.json(); })
+      .catch(function(){ return null; });
+  }
+  function mergeKmaProxy(wx, kma){
+    if (!wx.hourly) return wx;
+    if (!kma || !kma.hourly) {
+      /* 공식 중계(KMA_PROXY_URL) 연결 전에는 Open-Meteo 쪽 kma_seamless 값이
+         되살아나도 표시·배지 평균·경고 계산에 넣지 않는다. 출처가 공식 기상청
+         발표가 아닌데 '기상청' 열에 갑자기 뜨면 검증 없이 판정이 바뀌기 때문이다.
+         실값 표시를 허용하기로 확정하면 이 차단 블록만 지우면 된다. */
+      ["temperature_2m","weather_code","wind_speed_10m","wind_direction_10m","wind_gusts_10m"].forEach(function(name){
+        var key = name + "_kma_seamless";
+        if (wx.hourly[key]) wx.hourly[key] = wx.hourly[key].map(function(){ return null; });
+      });
+      return wx;
+    }
+    var byTime = {};
+    (kma.hourly.time || []).forEach(function(t, i){
+      byTime[t] = { wind: kma.hourly.wind_speed_10m && kma.hourly.wind_speed_10m[i],
+                    gust: kma.hourly.wind_gusts_10m && kma.hourly.wind_gusts_10m[i] };
+    });
+    var times = wx.hourly.time || [];
+    wx.hourly["wind_speed_10m_kma_seamless"] = times.map(function(t){ return byTime[t] ? byTime[t].wind : null; });
+    wx.hourly["wind_gusts_10m_kma_seamless"] = times.map(function(t){ return byTime[t] ? byTime[t].gust : null; });
+    return wx;
+  }
   var wxUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + FC_LAT + "&longitude=" + FC_LNG
     + "&hourly=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m"
+    + "&models=kma_seamless,ecmwf_ifs025,ncep_gfs_seamless,jma_seamless"
     + "&wind_speed_unit=ms&timezone=Asia%2FSeoul&past_days=3&forecast_days=8";
   var marineUrl = "https://marine-api.open-meteo.com/v1/marine?latitude=" + FC_LAT + "&longitude=" + FC_LNG
     + "&hourly=wave_height,wave_direction,wave_period&timezone=Asia%2FSeoul&past_days=3&forecast_days=8";
   Promise.all([
     fetch(wxUrl).then(function(r){ if (!r.ok) throw new Error("wx " + r.status); return r.json(); }),
-    fetch(marineUrl).then(function(r){ if (!r.ok) throw new Error("marine " + r.status); return r.json(); })
-  ]).then(function(res){ renderForecast(res[0], res[1]); })
+    fetch(marineUrl).then(function(r){ if (!r.ok) throw new Error("marine " + r.status); return r.json(); }),
+    fetchKmaProxy()
+  ]).then(function(res){ renderForecast(mergeKmaProxy(res[0], res[2]), res[1]); })
     .catch(function(){
       fcStatus.textContent = "예보를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.";
       fcTables.innerHTML = '<div class="fc-table"><div class="fc-empty">예보 연결 실패<br>다시 열면 재시도합니다.</div></div>';
