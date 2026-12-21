@@ -450,10 +450,37 @@
   </section>
 
   <!-- 날씨·바람/파고 -->
+  <section class="section" aria-labelledby="secTide" style="margin-top:16px">
+    <div class="sec-head">
+      <h2 id="secTide">🌊 물때 · 조위</h2>
+      <span class="badge" style="background:#e2e9f2;color:#334155">연동 준비 중</span>
+    </div>
+    <div style="background:linear-gradient(135deg,#0c2842 0%,#154066 100%);border-radius:20px;padding:18px 18px 14px;color:#fff;box-shadow:0 6px 20px rgba(11,42,69,.14)">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;opacity:.9;margin-bottom:10px">
+        <span style="background:rgba(245,158,11,.22);border:1px solid rgba(251,191,36,.45);color:#fde68a;padding:3px 9px;border-radius:999px;font-weight:700">–물 · 물세기 –%</span>
+        <span>일출 –:– · 일몰 –:–</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8px">
+        <div>
+          <div style="font-size:11.5px;opacity:.75">현재 물높이</div>
+          <div style="font-size:32px;font-weight:800;line-height:1.1;letter-spacing:-.5px">– <span style="font-size:15px;font-weight:600;opacity:.8">cm</span></div>
+        </div>
+        <span style="font-size:12px;color:#cbd5e1;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1)">조석 API 연결 대기</span>
+      </div>
+      <svg viewBox="0 0 320 74" width="100%" height="74" style="display:block;overflow:visible" aria-hidden="true">
+        <path d="M 8 28 Q 52 70, 96 58 T 184 18 T 272 56 T 312 30" fill="none" stroke="rgba(251,191,36,.42)" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>
+        <circle cx="96" cy="58" r="4.5" fill="#38bdf8" opacity=".7"/>
+        <circle cx="184" cy="18" r="4.5" fill="#f87171" opacity=".7"/>
+        <circle cx="272" cy="56" r="4.5" fill="#38bdf8" opacity=".7"/>
+        <text x="160" y="71" text-anchor="middle" fill="rgba(255,255,255,.6)" font-size="10">00시 · 06시 · 12시 · 18시 · 24시</text>
+      </svg>
+    </div>
+  </section>
+
   <section aria-labelledby="secWx">
     <div class="sec-head">
       <h2 id="secWx">날씨 · 바람/파고</h2>
-      <span class="badge">v1.3.8</span>
+      <span class="badge">v1.3.9</span>
     </div>
     
     <p class="fc-overseas-label">해외 모델 전환 (기본: 유럽)</p>
@@ -493,7 +520,7 @@
     <p class="install-msg" id="installMsg" role="status" aria-live="polite"></p>
   </section>
 
-  <footer>나미꼬 가즈아! v1.3.8 · 출항 전 기상청 특보를 확인하세요.</footer>
+  <footer>나미꼬 가즈아! v1.3.9 · 출항 전 기상청 특보를 확인하세요.</footer>
 
 </div>
 
