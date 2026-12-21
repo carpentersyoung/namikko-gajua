@@ -449,38 +449,33 @@
     
   </section>
 
-  <!-- 날씨·바람/파고 -->
+  <!-- 물때·조위 (국립해양조사원 보령 기준 DT_0025 실데이터) -->
   <section class="section" aria-labelledby="secTide" style="margin-top:16px">
     <div class="sec-head">
       <h2 id="secTide">🌊 물때 · 조위</h2>
-      <span class="badge" style="background:#e2e9f2;color:#334155">연동 준비 중</span>
+      <span class="badge" id="tideBadge" style="background:#e2e9f2;color:#334155">보령 기준</span>
     </div>
-    <div style="background:linear-gradient(135deg,#0c2842 0%,#154066 100%);border-radius:20px;padding:18px 18px 14px;color:#fff;box-shadow:0 6px 20px rgba(11,42,69,.14)">
-      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;opacity:.9;margin-bottom:10px">
-        <span style="background:rgba(245,158,11,.22);border:1px solid rgba(251,191,36,.45);color:#fde68a;padding:3px 9px;border-radius:999px;font-weight:700">–물 · 물세기 –%</span>
-        <span>일출 –:– · 일몰 –:–</span>
+    <div id="tideCard" style="background:linear-gradient(135deg,#0c2842 0%,#154066 100%);border-radius:20px;padding:18px 16px 14px;color:#fff;box-shadow:0 6px 20px rgba(11,42,69,.14)">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;opacity:.92;margin-bottom:10px;gap:8px;flex-wrap:wrap">
+        <span id="tideChip" style="background:rgba(245,158,11,.22);border:1px solid rgba(251,191,36,.45);color:#fde68a;padding:3px 9px;border-radius:999px;font-weight:700">물때 불러오는 중…</span>
+        <div id="tideDayTabs" style="display:flex;gap:4px"></div>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:6px">
         <div>
-          <div style="font-size:11.5px;opacity:.75">현재 물높이</div>
-          <div style="font-size:32px;font-weight:800;line-height:1.1;letter-spacing:-.5px">– <span style="font-size:15px;font-weight:600;opacity:.8">cm</span></div>
+          <div style="font-size:11.5px;opacity:.75" id="tideNowLabel">현재 물높이 (보령 기준)</div>
+          <div style="font-size:32px;font-weight:800;line-height:1.1;letter-spacing:-.5px" id="tideNowCm">– <span style="font-size:15px;font-weight:600;opacity:.8">cm</span></div>
         </div>
-        <span style="font-size:12px;color:#cbd5e1;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1)">조석 API 연결 대기</span>
+        <span id="tideRange" style="font-size:11.5px;color:#dbeafe;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.12)">조차 –cm</span>
       </div>
-      <svg viewBox="0 0 320 74" width="100%" height="74" style="display:block;overflow:visible" aria-hidden="true">
-        <path d="M 8 28 Q 52 70, 96 58 T 184 18 T 272 56 T 312 30" fill="none" stroke="rgba(251,191,36,.42)" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>
-        <circle cx="96" cy="58" r="4.5" fill="#38bdf8" opacity=".7"/>
-        <circle cx="184" cy="18" r="4.5" fill="#f87171" opacity=".7"/>
-        <circle cx="272" cy="56" r="4.5" fill="#38bdf8" opacity=".7"/>
-        <text x="160" y="71" text-anchor="middle" fill="rgba(255,255,255,.6)" font-size="10">00시 · 06시 · 12시 · 18시 · 24시</text>
-      </svg>
+      <div id="tideSvgWrap" style="margin:6px 0 8px"></div>
+      <div id="tideExtremes" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center"></div>
     </div>
   </section>
 
   <section aria-labelledby="secWx">
     <div class="sec-head">
       <h2 id="secWx">날씨 · 바람/파고</h2>
-      <span class="badge">v1.3.10</span>
+      <span class="badge">v1.4.0</span>
     </div>
     
     <p class="fc-overseas-label">해외 모델 전환 (기본: 유럽)</p>
@@ -975,6 +970,124 @@ document.querySelectorAll("[data-donate]").forEach(function(b){b.addEventListene
     else if(/Whale/.test(ua)) msg.textContent="네이버 웨일: 메뉴 → 홈 화면에 추가를 눌러 주세요.";
     else if(isAndroid) msg.textContent="크롬: 메뉴(⋮) → 앱 설치 또는 홈 화면에 추가를 눌러 주세요.";
   }
+})();
+</script>
+
+<script>
+(function(){
+  var PROXY = "https://namikko-kma-relay.carpentersyoung.workers.dev";
+  var STATION = "DT_0025";
+  function kstDate(offsetDays){
+    var d = new Date(Date.now() + 9*3600*1000 + offsetDays*86400*1000);
+    var p = function(n){ return String(n).padStart(2,"0"); };
+    return { key: d.getUTCFullYear()+p(d.getUTCMonth()+1)+p(d.getUTCDate()),
+             label: offsetDays===0 ? "오늘" : (d.getUTCMonth()+1)+"/"+(d.getUTCDate()) };
+  }
+  function toMin(t){ var a = String(t||"0:0").split(":"); return (+a[0])*60 + (+a[1]); }
+  var days = [0,1,2].map(kstDate);
+  var tabsEl = document.getElementById("tideDayTabs");
+  if (!tabsEl) return;
+
+  function renderTabs(activeIdx){
+    tabsEl.innerHTML = days.map(function(d,i){
+      var on = i === activeIdx;
+      return "<button type=\"button\" data-tide-day=\""+i+"\" style=\"border:0;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:700;cursor:pointer;background:"+(on?"#fbbf24":"rgba(255,255,255,.14)")+";color:"+(on?"#0f172a":"#e2e8f0")+"\">"+d.label+"</button>";
+    }).join("");
+    tabsEl.querySelectorAll("button").forEach(function(b){
+      b.addEventListener("click", function(){ loadDay(+b.getAttribute("data-tide-day")); });
+    });
+  }
+
+  function renderTide(data, idx){
+    var series = data.series || [];
+    var exts = data.extremes || [];
+    var nowBadge = document.getElementById("tideBadge");
+    var chipEl = document.getElementById("tideChip");
+    var nowCmEl = document.getElementById("tideNowCm");
+    var nowLblEl = document.getElementById("tideNowLabel");
+    var rangeEl = document.getElementById("tideRange");
+    var svgWrap = document.getElementById("tideSvgWrap");
+    var extEl = document.getElementById("tideExtremes");
+
+    if (!series.length && !exts.length) {
+      chipEl.textContent = "조석 자료 없음";
+      return;
+    }
+    var vals = series.map(function(p){ return p.cm; });
+    if (!vals.length) vals = exts.map(function(e){ return e.cm; });
+    var minV = Math.min.apply(null, vals), maxV = Math.max.apply(null, vals);
+    var span = Math.max(10, maxV - minV);
+    var range = Math.round(maxV - minV);
+    rangeEl.textContent = "조차 " + range + "cm";
+    // 서해 보령 기준 대략적 조류 세기 안내 (연최대 조차 약 720cm 대비)
+    var strengthPct = Math.min(100, Math.round(range / 7.2));
+    chipEl.textContent = "보령 기준 · 조류 세기 약 " + strengthPct + "%";
+    nowBadge.textContent = "실데이터";
+    nowBadge.style.background = "#dcfce7";
+    nowBadge.style.color = "#166534";
+
+    var nowKst = new Date(Date.now() + 9*3600*1000);
+    var nowMin = nowKst.getUTCHours()*60 + nowKst.getUTCMinutes();
+    if (idx === 0 && series.length) {
+      var best = series[0], bd = 9999;
+      series.forEach(function(pt){ var dd = Math.abs(toMin(pt.t) - nowMin); if (dd < bd) { bd = dd; best = pt; } });
+      nowLblEl.textContent = "현재 물높이 (" + best.t + " 기준)";
+      nowCmEl.innerHTML = Math.round(best.cm) + " <span style=\"font-size:15px;font-weight:600;opacity:.8\">cm</span>";
+    } else if (exts.length) {
+      var hi = Math.round(maxV), lo = Math.round(minV);
+      nowLblEl.textContent = days[idx].label + " 최저 ~ 최고 물높이";
+      nowCmEl.innerHTML = lo + "–" + hi + " <span style=\"font-size:15px;font-weight:600;opacity:.8\">cm</span>";
+    }
+
+    // Smooth SVG sine curve
+    var W = 320, H = 96, PL = 10, PR = 10, PT = 18, PB = 20;
+    var xOf = function(m){ return PL + (m / 1440) * (W - PL - PR); };
+    var yOf = function(v){ return PT + (1 - (v - minV) / span) * (H - PT - PB); };
+    var pathD = "", areaD = "";
+    if (series.length >= 2) {
+      var pts = series.map(function(pt){ return [xOf(toMin(pt.t)), yOf(pt.cm)]; });
+      pathD = "M " + pts.map(function(p){ return p[0].toFixed(1)+" "+p[1].toFixed(1); }).join(" L ");
+      areaD = pathD + " L " + pts[pts.length-1][0].toFixed(1) + " " + (H-PB) + " L " + pts[0][0].toFixed(1) + " " + (H-PB) + " Z";
+    }
+    var nowMark = "";
+    if (idx === 0) {
+      var nx = xOf(nowMin).toFixed(1);
+      nowMark = "<line x1=\""+nx+"\" y1=\""+(PT-4)+"\" x2=\""+nx+"\" y2=\""+(H-PB)+"\" stroke=\"#fbbf24\" stroke-width=\"1.6\" stroke-dasharray=\"3 2\"/>" +
+                "<text x=\""+nx+"\" y=\""+(PT-7)+"\" text-anchor=\"middle\" fill=\"#fde68a\" font-size=\"9\" font-weight=\"700\">지금</text>";
+    }
+    var dots = exts.map(function(e){
+      var ex = xOf(toMin(e.t)).toFixed(1), ey = yOf(e.cm).toFixed(1);
+      var col = e.type === "high" ? "#f87171" : "#38bdf8";
+      return "<circle cx=\""+ex+"\" cy=\""+ey+"\" r=\"4\" fill=\""+col+"\" stroke=\"#0c2842\" stroke-width=\"1.2\"/>";
+    }).join("");
+    var ticks = [0,6,12,18,24].map(function(h){
+      var tx = xOf(h*60).toFixed(1);
+      return "<text x=\""+tx+"\" y=\""+(H-5)+"\" text-anchor=\"middle\" fill=\"rgba(255,255,255,.55)\" font-size=\"9.5\">"+(h===24?"24":String(h).padStart(2,"0"))+"시</text>";
+    }).join("");
+
+    svgWrap.innerHTML = "<svg viewBox=\"0 0 "+W+" "+H+"\" width=\"100%\" height=\""+H+"\" style=\"display:block;overflow:visible\">" +
+      "<defs><linearGradient id=\"tg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#38bdf8\" stop-opacity=\".38\"/><stop offset=\"100%\" stop-color=\"#38bdf8\" stop-opacity=\".02\"/></linearGradient></defs>" +
+      (areaD ? "<path d=\""+areaD+"\" fill=\"url(#tg)\"/>" : "") +
+      (pathD ? "<path d=\""+pathD+"\" fill=\"none\" stroke=\"#7dd3fc\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>" : "") +
+      nowMark + dots + ticks + "</svg>";
+
+    extEl.innerHTML = exts.slice(0,4).map(function(e){
+      var hi = e.type === "high";
+      return "<div style=\"background:rgba(255,255,255,.09);border-radius:10px;padding:6px 4px\">" +
+        "<div style=\"font-size:10.5px;font-weight:700;color:"+(hi?"#fca5a5":"#7dd3fc")+"\">"+(hi?"▲ 만조":"▼ 간조")+"</div>" +
+        "<div style=\"font-size:12.5px;font-weight:800;margin-top:1px\">"+e.t+"</div>" +
+        "<div style=\"font-size:10.5px;opacity:.82\">"+Math.round(e.cm)+"cm</div></div>";
+    }).join("");
+  }
+
+  function loadDay(idx){
+    renderTabs(idx);
+    fetch(PROXY + "/?type=tide&station=" + STATION + "&date=" + days[idx].key)
+      .then(function(r){ if (!r.ok) throw new Error("tide"); return r.json(); })
+      .then(function(d){ renderTide(d, idx); })
+      .catch(function(){ document.getElementById("tideChip").textContent = "조석 불러오기 실패"; });
+  }
+  loadDay(0);
 })();
 </script>
 </body>
