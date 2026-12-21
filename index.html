@@ -640,10 +640,10 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
 
   function skyEmoji(sky){
     if (!sky) return "";
-    if (sky === SKY.clear) return "☀️";
-    if (sky === SKY.partly) return "⛅";
+    if (sky === SKY.sun) return "☀️";
     if (sky === SKY.cloud) return "☁️";
     if (sky === SKY.rain) return "🌧️";
+    if (sky === SKY.snow) return "❄️";
     return "🌤️";
   }
   function modelCell(d, modelId){
