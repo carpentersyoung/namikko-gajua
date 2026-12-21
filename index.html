@@ -19,14 +19,14 @@
     --navy:#0b2a45;
     --navy-2:#123a5e;
     --navy-soft:#1d4e79;
-    --sand:#f4ead6;
-    --paper:#fbf6ea;
+    --sand:#edf2f7;
+    --paper:#f4f7fb;
     --ink:#14212e;
     --ink-soft:#4c5a66;
     --orange:#e85d1a;
     --orange-soft:#fbe3d3;
-    --line:#ddd0b4;
-    --card:#fffdf6;
+    --line:#e0e7f0;
+    --card:#ffffff;
     --wind-weak:#178a4c;
     --wind-go:#b45309;
     --wind-caution:#ea580c;
@@ -68,11 +68,13 @@
 
   /* ---------- 머리 ---------- */
   header.hero{
-    background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 78%);
-    color:#f7f1e0;
+    background:linear-gradient(110deg,rgba(7,26,46,.82) 0%,rgba(11,42,69,.52) 55%,rgba(11,42,69,.32) 100%),url("hero-sea.jpg") center 55%/cover no-repeat;
+    color:#ffffff;
     margin:0 -16px;
-    padding:30px 22px 26px;
+    padding:34px 22px 30px;
     border-radius:0 0 28px 28px;
+    box-shadow:0 8px 24px rgba(11,42,69,.16);
+    text-shadow:0 2px 10px rgba(0,0,0,.35);
   }
   .hero .date{font-size:14px;font-weight:600;color:#f0b27a;letter-spacing:.02em}
   .hero h1{font-size:40px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:6px 0 4px}
@@ -112,7 +114,7 @@
   .notice.show{display:block}
 
   /* ---------- 오늘 하루 요약 ---------- */
-  .summary-box{
+  .summary-box{box-shadow:0 4px 18px rgba(11,42,69,.06);
     margin-top:18px;padding:20px 20px 18px;border-radius:var(--radius);
     background:linear-gradient(150deg,var(--sand),var(--card));
     border:1.5px solid var(--line);
@@ -271,7 +273,7 @@
   .fc-tab[aria-selected="true"]{background:var(--navy);color:#f7f1e0}
   .fc-panel[hidden]{display:none}
   .fc-status{font-size:13.5px;color:var(--ink-soft);margin:0 2px 10px;line-height:1.55}
-  .fc-table{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .fc-table{box-shadow:0 4px 16px rgba(11,42,69,.06);background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
   .fc-date{display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:var(--navy);color:#f7f1e0;padding:10px 14px;white-space:nowrap}
   .fc-date b{font-size:16px}
   .fc-date span{font-size:13.5px;font-weight:700;color:#cfe0ee}
@@ -451,7 +453,7 @@
   <section aria-labelledby="secWx">
     <div class="sec-head">
       <h2 id="secWx">날씨 · 바람/파고</h2>
-      <span class="badge">v1.3.5</span>
+      <span class="badge">v1.3.6</span>
     </div>
     <p class="fc-note">물때와날씨(기상청) vs 윈디(유럽·미국·일본)를 한 화면에서 비교</p>
     <p class="fc-overseas-label">해외 모델 전환 (기본: 유럽)</p>
@@ -497,7 +499,7 @@
   </section>
 
   <footer>
-    나미꼬 가즈아! v1.3.5<br>
+    나미꼬 가즈아! v1.3.6<br>
     날씨·바람·파고는 Open-Meteo 모델 예보입니다(기상청 발표 아님). 출항 전에는 기상청 특보를 꼭 확인하세요.
   </footer>
 
@@ -636,6 +638,14 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
     }
   }
 
+  function skyEmoji(sky){
+    if (!sky) return "";
+    if (sky === SKY.clear) return "☀️";
+    if (sky === SKY.partly) return "⛅";
+    if (sky === SKY.cloud) return "☁️";
+    if (sky === SKY.rain) return "🌧️";
+    return "🌤️";
+  }
   function modelCell(d, modelId){
     if (!d || (d.wind == null && d.gust == null))
       return modelId === "kma_seamless"
@@ -644,7 +654,9 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
     var w = typeof d.wind === "number" ? d.wind : 0;
     var pct = Math.max(10, Math.min(100, Math.round(w / 10 * 100)));
     var tier = w < 3 ? "fc-cell-calm" : (w < 7 ? "fc-cell-mid" : "fc-cell-high");
-    return '<div class="fc-model-cell ' + tier + '"><span class="fc-num">' + num(d.wind,1) + '</span><small>(' + num(d.gust,1) + ')</small><div class="fc-bar-wrap"><div class="fc-bar" style="width:' + pct + '%"></div></div></div>';
+    var em = skyEmoji(d.sky);
+    var tStr = typeof d.temp === "number" ? " " + Math.round(d.temp) + "°" : "";
+    return '<div class="fc-model-cell ' + tier + '"><span class="fc-num">' + (em ? em+" " : "") + num(d.wind,1) + '</span><small>(' + num(d.gust,1) + ')' + tStr + '</small><div class="fc-bar-wrap"><div class="fc-bar" style="width:' + pct + '%"></div></div></div>';
   }
 
   function renderForecast(wx, marine){
@@ -702,11 +714,12 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
         + '<div class="fc-date"><b>' + label + '</b><span>평균풍속(돌풍) m/s</span></div>'
         + '<div class="fc-head"><div>시간<br><span style="font-weight:600;font-size:10px">파고</span></div><div>평균<br><span style="font-weight:600;font-size:10px">모델</span></div><div>국내 기상청<br>KMA</div><div>해외 ' + om.label + '<br>' + om.short + '</div></div>';
       d.rows.forEach(function(r){
-        var vs = [], gs = [];
+        var vs = [], gs = [], rSky = null;
         MODELS.forEach(function(m){
           var md = r.models[m.id];
           if (md && typeof md.wind === "number" && isFinite(md.wind)) vs.push(md.wind);
           if (md && typeof md.gust === "number" && isFinite(md.gust)) gs.push(md.gust);
+          if (!rSky && md && md.sky) rSky = md.sky;
         });
         var avgHtml = '<div class="fc-avg-cell">—</div>';
         if (vs.length) {
@@ -714,7 +727,7 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
           var ag = gs.length ? gs.reduce(function(a,b){return a+b;},0)/gs.length : null;
           var apct = Math.max(10, Math.min(100, Math.round(av / 10 * 100)));
           var atier = av < 3 ? "fc-cell-calm" : (av < 7 ? "fc-cell-mid" : "fc-cell-high");
-          avgHtml = '<div class="fc-avg-cell ' + atier + '" style="display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line)"><span class="fc-num">' + av.toFixed(1) + '</span><small>' + (ag !== null ? "("+ag.toFixed(1)+")" : vs.length+"모델") + '</small><div class="fc-bar-wrap"><div class="fc-bar" style="width:' + apct + '%"></div></div></div>';
+          avgHtml = '<div class="fc-avg-cell ' + atier + '" style="display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line)"><span class="fc-num">' + (rSky ? skyEmoji(rSky)+" " : "") + av.toFixed(1) + '</span><small>' + (ag !== null ? "("+ag.toFixed(1)+")" : vs.length+"모델") + '</small><div class="fc-bar-wrap"><div class="fc-bar" style="width:' + apct + '%"></div></div></div>';
         }
         html += '<div class="fc-row"><div class="fc-time" style="flex-direction:column;justify-content:center;gap:1px">' + r.hour + '시<small class="' + waveClass(r.wave) + '">' + num(r.wave,1) + 'm</small></div>'
           + avgHtml
