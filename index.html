@@ -446,29 +446,29 @@
     <div class="ys-tabs" id="ysTabs" role="tablist" aria-label="유선배 위치 날짜"></div>
     <div class="ys-view" id="ysView" aria-label="유선배 위치 카드"></div>
     <div class="ys-dots" id="ysDots"></div>
-    <p class="fc-note">실제 캡처 자동 재게시·외부 공개는 약관 확인 전까지 보류합니다. 지금은 자리 배치와 내부 확인용입니다.</p>
+    
   </section>
 
   <!-- 날씨·바람/파고 -->
   <section aria-labelledby="secWx">
     <div class="sec-head">
       <h2 id="secWx">날씨 · 바람/파고</h2>
-      <span class="badge">v1.3.7</span>
+      <span class="badge">v1.3.8</span>
     </div>
-    <p class="fc-note">물때와날씨(기상청) vs 윈디(유럽·미국·일본)를 한 화면에서 비교</p>
+    
     <p class="fc-overseas-label">해외 모델 전환 (기본: 유럽)</p>
     <div class="fc-tabs" role="tablist" aria-label="해외 모델 전환">
       <button type="button" class="fc-tab" role="tab" data-overseas-tab="ecmwf_ifs025" aria-selected="true">유럽</button>
       <button type="button" class="fc-tab" role="tab" data-overseas-tab="ncep_gfs_seamless" aria-selected="false">미국</button>
       <button type="button" class="fc-tab" role="tab" data-overseas-tab="jma_seamless" aria-selected="false">일본</button>
     </div>
-    <p class="fc-note" id="modelNote">평균(값 있는 모델) · 기상청(KMA) · 해외 유럽(ECMWF) 한눈에 비교합니다. 시간대별 평균풍속(돌풍)이며, 미국(GFS)·일본(JMA)은 위 작은 전환 버튼으로 바꿉니다.</p>
+    <p class="fc-note" id="modelNote">평균풍속(돌풍) m/s · 해외 모델은 위 버튼으로 전환</p>
 
     <div class="fc-panel" data-fc-panel="table">
       <p class="fc-status" id="fcStatus">영목항 앞바다(36.3996, 126.4267) 예보를 불러오는 중입니다…</p>
       <div id="fcTables"></div>
-      <p class="fc-note"><b>풍속 범례(평균풍속·돌풍 중 큰 값):</b> <span class="wind-weak">● 3m/s 미만 가즈아!</span> · <span class="wind-go">● 3~6.9m/s 그래도 가즈아!</span> · <span class="wind-strong">● 7m/s 이상 다음에 가즈아!</span> · 파고 1.5m 이상이면 다음에 가즈아!로 상향<br>기상청 특보·실제 파고 확인 필수</p>
-      <p class="fc-note">예보: 유럽·미국·일본 기상 모델 + 해상 파고 (3시간 간격). 기상청 공식 데이터는 연동 중입니다. 광고 없음 · 출항 전 기상청 특보를 확인하세요.</p>
+      <p class="fc-note" style="text-align:center">🔵 3↓ 가즈아! &nbsp;·&nbsp; 🟠 3~6.9 그래도 &nbsp;·&nbsp; 🔴 7↑ 다음에</p>
+      
     </div>
 
   </section>
@@ -493,10 +493,7 @@
     <p class="install-msg" id="installMsg" role="status" aria-live="polite"></p>
   </section>
 
-  <footer>
-    나미꼬 가즈아! v1.3.7<br>
-    날씨·바람·파고는 Open-Meteo 모델 예보입니다(기상청 발표 아님). 출항 전에는 기상청 특보를 꼭 확인하세요.
-  </footer>
+  <footer>나미꼬 가즈아! v1.3.8 · 출항 전 기상청 특보를 확인하세요.</footer>
 
 </div>
 
@@ -574,7 +571,7 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
       overseasMode = b.getAttribute("data-overseas-tab");
       document.querySelectorAll("[data-overseas-tab]").forEach(function(x){ x.setAttribute("aria-selected", x === b ? "true" : "false"); });
       var om = MODELS.filter(function(m){return m.id===overseasMode;})[0];
-      if (modelNote) modelNote.textContent = "국내 기상청(KMA) vs 해외 " + om.label + "(" + om.short + ") 2열 비교입니다. 시간대별 평균풍속(돌풍)이며, 다른 해외 모델은 위 작은 전환 버튼으로 바꿉니다.";
+      if (modelNote) modelNote.textContent = "평균풍속(돌풍) m/s · 기상청 vs " + om.label + "(" + om.short + ")";
       if (lastWx && lastMarine) renderForecast(lastWx, lastMarine);
     });
   });
