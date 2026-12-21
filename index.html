@@ -405,6 +405,15 @@
   .ys-date,.ys-slot span{font-size:12px;font-weight:400}
   .ys-time{font-size:13px;font-weight:600}
   .ys-slot b{font-size:15px;font-weight:700}
+  @media (prefers-color-scheme: dark){
+    .ys-tab{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.28);color:#e2e8f0}
+    .ys-tab[aria-selected="true"]{background:#2563eb;border-color:#60a5fa;color:#ffffff}
+    .ys-time{background:rgba(255,255,255,.10);border-color:#fb923c;color:#fed7aa}
+    .ys-time[aria-pressed="true"]{background:var(--orange);color:#ffffff}
+    .ys-slot{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.25)}
+    .car-tab{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.28);color:#e2e8f0}
+    .car-tab[aria-selected="true"]{background:#2563eb;border-color:#60a5fa;color:#ffffff}
+  }
 </style>
 </head>
 <body>
@@ -479,7 +488,7 @@
   <section aria-labelledby="secWx">
     <div class="sec-head">
       <h2 id="secWx">날씨 · 바람/파고</h2>
-      <span class="badge">v1.4.8</span>
+      <span class="badge">v1.4.9</span>
     </div>
     
     <p class="fc-overseas-label">해외 모델 전환 (기본: 유럽)</p>
@@ -519,7 +528,7 @@
     <p class="install-msg" id="installMsg" role="status" aria-live="polite"></p>
   </section>
 
-  <footer>나미꼬 가즈아! v1.4.8 · 출항 전 기상청 특보를 확인하세요.</footer>
+  <footer>나미꼬 가즈아! v1.4.9 · 출항 전 기상청 특보를 확인하세요.</footer>
 
 </div>
 
