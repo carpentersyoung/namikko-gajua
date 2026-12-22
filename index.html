@@ -506,7 +506,7 @@
   <section aria-labelledby="secWx">
     <div class="sec-head">
       <h2 id="secWx">날씨 · 바람/파고</h2>
-      <span class="badge">v1.4.13</span>
+      <span class="badge">v1.4.14</span>
     </div>
     
     <p class="fc-overseas-label">해외 모델 전환 (기본: 유럽)</p>
@@ -533,8 +533,8 @@
   <section aria-labelledby="secDonate">
     <div class="sec-head"><h2 id="secDonate">후원</h2><span class="badge">뭘 이런 걸 다!</span></div>
     <div class="donate-btns">
-      <button type="button" class="donate-btn" data-donate><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M12 6.7c2.8 2 4.2 4.6 4.2 7.3a4.2 4.2 0 1 1-8.4 0c0-2.7 1.4-5.3 4.2-7.3Z" fill="currentColor" stroke="none" opacity=".85"/></svg><span>옛다 봉돌 · 1,000원</span></button>
-      <button type="button" class="donate-btn" data-donate><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="1.8"/><path d="M6.3 6.3 15 15"/><path d="M15 15c2.2.2 3.8 1.4 4.6 3.4M15 15c.2 2.2 1.4 3.8 3.4 4.6M15 15l4.8-.6M15 15l-.6 4.8"/><path d="M9 9l2.2-2.2M11.5 11.5l2.2-2.2"/></svg><span>옛다 채비 · 3,000원</span></button>
+      <button type="button" class="donate-btn" data-donate data-msg="짝짝짝, 마음속으로 1,000원이 전달되었습니다."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M12 6.7c2.8 2 4.2 4.6 4.2 7.3a4.2 4.2 0 1 1-8.4 0c0-2.7 1.4-5.3 4.2-7.3Z" fill="currentColor" stroke="none" opacity=".85"/></svg><span>옛다 봉돌 · 1,000원</span></button>
+      <button type="button" class="donate-btn" data-donate data-msg="어머나 3000원을 받은 기분이예요!!!"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="1.8"/><path d="M6.3 6.3 15 15"/><path d="M15 15c2.2.2 3.8 1.4 4.6 3.4M15 15c.2 2.2 1.4 3.8 3.4 4.6M15 15l4.8-.6M15 15l-.6 4.8"/><path d="M9 9l2.2-2.2M11.5 11.5l2.2-2.2"/></svg><span>옛다 채비 · 3,000원</span></button>
     </div>
     <p class="donate-msg" id="donateMsg" role="status" aria-live="polite"></p>
   </section>
@@ -546,7 +546,7 @@
     <p class="install-msg" id="installMsg" role="status" aria-live="polite"></p>
   </section>
 
-  <footer>나미꼬 가즈아! v1.4.13 · 출항 전 기상청 특보를 확인하세요.</footer>
+  <footer>나미꼬 가즈아! v1.4.14 · 출항 전 기상청 특보를 확인하세요.</footer>
 
 </div>
 
@@ -989,7 +989,7 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
 (function(){var el=document.getElementById("heroDate");if(!el)return;var now=new Date();var parts=new Intl.DateTimeFormat("ko-KR",{timeZone:"Asia/Seoul",year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(now);el.textContent=parts;})();
 </script>
 <script>
-document.querySelectorAll("[data-donate]").forEach(function(b){b.addEventListener("click",function(){document.getElementById("donateMsg").textContent="뭘 이런 걸 다!";});});
+document.querySelectorAll("[data-donate]").forEach(function(b){b.addEventListener("click",function(){document.getElementById("donateMsg").textContent=b.getAttribute("data-msg")||"뭘 이런 걸 다!";});});
 </script>
 
 <script>
