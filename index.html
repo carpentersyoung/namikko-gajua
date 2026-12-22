@@ -160,6 +160,8 @@
   .depart-check.level-2 .dc-icon{background:#ea580c}
   .depart-check.level-3{background:rgba(214,40,40,.12);border-color:#d62828;color:#9e1b1b}
   .depart-check.level-3 .dc-icon{background:#d62828}
+  .depart-check.level-gold{background:linear-gradient(135deg,#fff7cc 0%,#ffe89a 100%);border-color:#d4a017;color:#6b4e00;box-shadow:0 4px 14px rgba(212,160,23,.28)}
+  .depart-check.level-gold .dc-icon{background:#d4a017;color:#fff}
   @media (prefers-color-scheme: dark){
     .depart-check.level-0{background:rgba(34,197,94,.16);border-color:#22c55e;color:#bbf7d0}
     .depart-check.level-0 .dc-icon{background:#16a34a}
@@ -169,6 +171,8 @@
     .depart-check.level-2 .dc-icon{background:#ea580c}
     .depart-check.level-3{background:rgba(230,70,70,.16);border-color:#e64646;color:#ffc9c9}
     .depart-check.level-3 .dc-icon{background:#c92a2a}
+    .depart-check.level-gold{background:linear-gradient(135deg,rgba(250,204,21,.22),rgba(234,179,8,.12));border-color:#facc15;color:#fef08a}
+    .depart-check.level-gold .dc-icon{background:#eab308;color:#3a2a00}
   }
   .chip .kind-tag{
     display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;
@@ -268,7 +272,7 @@
   .fc-cell-high{background:linear-gradient(180deg,#fff1f1 0%,#ffe2e2 100%)!important}
   .fc-cell-high .fc-bar{background:linear-gradient(90deg,#f87171,#dc2626)}
   .fc-cell-high .fc-num{color:#b91c1c}
-  .fc-model-cell{font-size:14.5px;font-weight:800;line-height:1.25;display:flex;flex-direction:column;justify-content:center}.fc-model-cell small{display:block;font-size:11.5px;font-weight:700;color:var(--ink-soft)}.fc-model-cell.none{color:var(--ink-soft);font-size:12.5px}.fc-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px}
+  .fc-model-cell{font-size:14.5px;font-weight:800;line-height:1.25;display:flex;flex-direction:column;justify-content:center}.fc-model-cell small{display:block;font-size:11.5px;font-weight:700;color:var(--ink-soft)}.fc-model-cell.none{color:var(--ink-soft);font-size:12.5px}.fc-model-cell.none.past{opacity:.55;font-weight:500}.fc-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px}
   .fc-tab{appearance:none;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink-soft);font:inherit;font-size:13.5px;font-weight:800;min-height:40px;padding:8px 2px;cursor:pointer;white-space:nowrap}
   .fc-tab:last-child{border-right:0}
   .fc-tab[aria-selected="true"]{background:var(--navy);color:#f7f1e0}
@@ -486,13 +490,14 @@
       </div>
       <div id="tideSvgWrap" style="margin:6px 0 8px"></div>
       <div id="tideExtremes" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center"></div>
+      <div id="tideMul" style="display:none;margin-top:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:9px 12px;text-align:left;line-height:1.5"></div>
     </div>
   </section>
 
   <section aria-labelledby="secWx">
     <div class="sec-head">
       <h2 id="secWx">날씨 · 바람/파고</h2>
-      <span class="badge">v1.4.10</span>
+      <span class="badge">v1.4.11</span>
     </div>
     
     <p class="fc-overseas-label">해외 모델 전환 (기본: 유럽)</p>
@@ -532,7 +537,7 @@
     <p class="install-msg" id="installMsg" role="status" aria-live="polite"></p>
   </section>
 
-  <footer>나미꼬 가즈아! v1.4.10 · 출항 전 기상청 특보를 확인하세요.</footer>
+  <footer>나미꼬 가즈아! v1.4.11 · 출항 전 기상청 특보를 확인하세요.</footer>
 
 </div>
 
@@ -576,6 +581,7 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
     snow: { name:"눈",   svg:'<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M10 22h15a6 6 0 0 0 0-12 9 9 0 0 0-17.4 1.6A5.5 5.5 0 0 0 10 22z" fill="#8a939c"/><g fill="#1d6fd1"><circle cx="12" cy="28" r="1.8"/><circle cx="18" cy="28" r="1.8"/><circle cx="24" cy="28" r="1.8"/></g></svg>' }
   };
   function skyOf(code){
+    if (code == null || code === "" || isNaN(code)) return null; /* 값 없음 → 비 아님(가짜 비 아이콘 금지) */
     if (code === 0 || code === 1) return SKY.sun;
     if (code === 2 || code === 3 || code === 45 || code === 48) return SKY.cloud;
     if ((code >= 71 && code <= 77) || code === 85 || code === 86) return SKY.snow;
@@ -615,11 +621,51 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
     });
   });
 
+  function computePrecipStats(wh, todayKey){
+    /* 오늘 '현재 시각 이후' 남은 시간만 대상(이미 지난 비는 빼다). 해외 3모델(ECMWF·GFS·JMA) 시간당 최댓값.
+       기상청 중계에는 강수량(PCP)이 없어 KMA는 제외한다(가짜 수치 금지). */
+    if (!wh) return null;
+    var times = wh.time || [];
+    var nowKst = new Date(Date.now() + 9*3600*1000);
+    var nowH = nowKst.getUTCHours();
+    var maxPerHour = {}, any = false;
+    ["ecmwf_ifs025", "ncep_gfs_seamless", "jma_seamless"].forEach(function(mid){
+      var arr = wh["precipitation_" + mid];
+      if (!arr) return;
+      times.forEach(function(t, i){
+        if (String(t).slice(0, 10) !== todayKey) return;
+        var v = arr[i];
+        if (v == null || !isFinite(v)) return;
+        any = true;
+        var h = Number(String(t).slice(11, 13));
+        if (h < nowH) return;
+        if (maxPerHour[h] == null || v > maxPerHour[h]) maxPerHour[h] = v;
+      });
+    });
+    if (!any) return null;
+    var maxHour = 0, sumDay = 0;
+    Object.keys(maxPerHour).forEach(function(hs){
+      var h = Number(hs), v = maxPerHour[hs];
+      if (v > maxHour) maxHour = v;
+      if (h >= 6 && h <= 18) sumDay += v;
+    });
+    return { maxHour: maxHour, sumDay: sumDay };
+  }
+  function rainLevelOf(p){
+    if (!p) return "none";
+    if (p.maxHour >= 5 || p.sumDay >= 10) return "heavy";   /* 강한 비: 시간당 5mm↑ 또는 06~18시 합계 10mm↑ */
+    if (p.maxHour >= 0.5 || p.sumDay >= 1) return "light";  /* 약한 비: 시간당 0.5mm↑ 또는 06~18시 합계 1mm↑ */
+    return "none";
+  }
+  var todayPrecip = null, rowsToday = null;
+  window.__namikkoRefreshSummary = function(){ if (rowsToday) updateSummaryFromRows(rowsToday); };
+
   function updateSummaryFromRows(rows){
+    rowsToday = rows;
     if (!rows.length || !sumTitle) return;
     /* v1.3 배지 기준: 오늘 시간대별로 값 있는 모델들의 평균풍속(wind_speed) 평균을 구하고,
        그중 가장 큰 시간대 값을 오늘 대표 평균 풍속으로 쓴다. 돌풍은 배지가 아니라 경고 줄에서 본다. */
-    var repAvg = null, maxWave = 0, rainy = false, outlier = null;
+    var repAvg = null, maxWave = 0, outlier = null;
     rows.forEach(function(r){
       var winds = [];
       MODELS.forEach(function(m){
@@ -629,7 +675,6 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
         var eff = d.wind;
         if (eff != null && eff >= 6.0 && (!outlier || eff > outlier.eff))
           outlier = { label: m.label, short: m.short, eff: eff };
-        if (d.sky === SKY.rain) rainy = true;
       });
       if (winds.length) {
         var avg = winds.reduce(function(a, b){ return a + b; }, 0) / winds.length;
@@ -638,14 +683,19 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
       if (r.wave != null) maxWave = Math.max(maxWave, r.wave);
     });
     if (repAvg == null) return;
+    var p = todayPrecip || { maxHour: 0, sumDay: 0 };
+    var wet = rainLevelOf(todayPrecip);
+    var pTxt = "강수 최대 " + p.maxHour.toFixed(1) + "mm" + (p.sumDay > 0 ? "(06~18시 합계 " + p.sumDay.toFixed(1) + "mm)" : "");
     sumTitle.textContent = "오늘 하루 요약";
     var verdict;
-    if (repAvg >= 7 || maxWave >= 1.7) verdict = "바람이 강해 다음 출조를 기약하는 편이 좋은 날씨입니다.";
-    else if (rainy || repAvg >= 6 || maxWave >= 1.3) verdict = "바람이 다소 불어 출항 전 확인이 필요한 날씨입니다.";
+    if (wet === "heavy") verdict = "강수량이 많아 다음 출조를 기약하는 편이 좋은 날씨입니다.";
+    else if (repAvg >= 7 || maxWave >= 1.7) verdict = "바람이 강해 다음 출조를 기약하는 편이 좋은 날씨입니다.";
+    else if (wet === "light") verdict = "비 예보가 있어 출항 전 확인이 필요한 날씨입니다.";
+    else if (repAvg >= 6 || maxWave >= 1.3) verdict = "바람이 다소 불어 출항 전 확인이 필요한 날씨입니다.";
     else if (repAvg < 3 && maxWave <= 0.9) verdict = "낚시하기 매우 좋은 날씨입니다.";
     else verdict = "낚시하기 무난한 날씨입니다.";
     sumMain.textContent = "오늘은 " + verdict;
-    sumWx.innerHTML = "모델 평균 풍속은 오늘 대표 <b>" + repAvg.toFixed(1) + "m/s</b>, 파고는 최대 <b>" + maxWave.toFixed(1) + "m</b>로 예보됩니다. (Open-Meteo 기준)";
+    sumWx.innerHTML = "모델 평균 풍속은 오늘 대표 <b>" + repAvg.toFixed(1) + "m/s</b>, 파고는 최대 <b>" + maxWave.toFixed(1) + "m</b>, " + pTxt + "로 예보됩니다. (Open-Meteo 기준)";
     var dc = document.getElementById("departCheck"), dcIcon = document.getElementById("departIcon"),
         dcLabel = document.getElementById("departLabel"), dcDetail = document.getElementById("departDetail"),
         dcWarn = document.getElementById("departWarn");
@@ -653,11 +703,24 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
     var windLevel = repAvg < 3 ? 0 : (repAvg < 6 ? 1 : (repAvg < 7 ? 2 : 3));
     var wavePromoted = maxWave >= 1.5 && windLevel < 2;
     if (wavePromoted) windLevel = 3;
+    /* v1.4.11 강수량 기준: 강한 비 → 최소 다음에 가즈아! / 약한 비 → 최소 그래도 가즈아! */
+    if (wet === "heavy") windLevel = 3;
+    else if (wet === "light" && windLevel < 1) windLevel = 1;
+    /* 최상위 황금 배지: 바람 3m/s 미만 · 파고 1.5m 미만 · 비 없음 · 물때가 약한 날(조금·무시·1~4물) */
+    var tideToday = window.NAMIKKO_TIDE_TODAY || null;
+    var golden = (windLevel === 0 && wet === "none" && !!tideToday && tideToday.weak === true);
     var windLabels = ["가즈아!", "그래도 가즈아!", "그래도 가즈아!", "다음에 가즈아!"];
-    dc.className = "depart-check level-" + windLevel;
-    dcIcon.textContent = windLevel < 2 ? "✓" : "!";
-    dcLabel.textContent = windLabels[windLevel];
-    dcDetail.textContent = "모델 평균 풍속 대표 " + repAvg.toFixed(1) + "m/s, 파고 최대 " + maxWave.toFixed(1) + "m입니다." + (wavePromoted ? " 파고 1.5m 이상이라 파고 확인을 위해 주의 안내를 띄웁니다." : "") + " 기상청 특보·실제 파고 확인 필수";
+    dc.className = golden ? "depart-check level-gold" : "depart-check level-" + windLevel;
+    dcIcon.textContent = golden ? "★" : (windLevel < 2 ? "✓" : "!");
+    dcLabel.textContent = golden ? "나 믿고 가즈아!" : windLabels[windLevel];
+    var detail = "모델 평균 풍속 대표 " + repAvg.toFixed(1) + "m/s, 파고 최대 " + maxWave.toFixed(1) + "m, " + pTxt + "입니다.";
+    if (golden) detail += " 물때는 " + tideToday.label + "로 약합니다.";
+    else if (wet === "heavy") detail += " 강한 비 기준(시간당 5mm 이상 또는 06~18시 합계 10mm 이상)에 해당합니다.";
+    else if (wet === "light") detail += " 약한 비 기준(시간당 0.5mm 이상 또는 06~18시 합계 1mm 이상)에 해당합니다.";
+    if (tideToday) detail += " 오늘 물때는 " + tideToday.label + "(" + tideToday.grade + ")입니다.";
+    if (wavePromoted) detail += " 파고 1.5m 이상이라 파고 확인을 위해 주의 안내를 띄웁니다.";
+    detail += " 기상청 특보·실제 파고 확인 필수";
+    dcDetail.textContent = detail;
     if (dcWarn) {
       if (outlier) {
         dcWarn.textContent = "⚠ " + outlier.label + "(" + outlier.short + ") " + outlier.eff.toFixed(1) + "m/s — 한 모델만 크게 튀니 확인하세요";
@@ -677,10 +740,10 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
     if (sky === SKY.snow) return "❄️";
     return "🌤️";
   }
-  function modelCell(d, modelId){
+  function modelCell(d, modelId, isPast){
     if (!d || (d.wind == null && d.gust == null))
       return modelId === "kma_seamless"
-        ? '<div class="fc-model-cell none">연동<br>준비 중</div>'
+        ? (isPast ? '<div class="fc-model-cell none past">지난 시각</div>' : '<div class="fc-model-cell none">–</div>')
         : '<div class="fc-model-cell none">자료<br>없음</div>';
     var w = typeof d.wind === "number" ? d.wind : 0;
     var pct = Math.max(10, Math.min(100, Math.round(w / 10 * 100)));
@@ -693,6 +756,8 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
   function renderForecast(wx, marine){
     lastWx = wx; lastMarine = marine;
     var wh = wx.hourly || {}, mh = marine.hourly || {};
+    var todayKey = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Seoul" });
+    todayPrecip = computePrecipStats(wh, todayKey);
     var marineByTime = {};
     (mh.time || []).forEach(function(time, i){
       marineByTime[time] = { wave: mh.wave_height && mh.wave_height[i], waveDir: mh.wave_direction && mh.wave_direction[i], period: mh.wave_period && mh.wave_period[i] };
@@ -718,7 +783,6 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
       byDate[date].rows.push({ hour: hour, models: models, wave: mm.wave, waveDir: mm.waveDir, period: mm.period });
     });
     var dow = ["일요일","월요일","화요일","수요일","목요일","금요일","토요일"];
-    var todayKey = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Seoul" });
     var relLabel = function(date){
       var diff = Math.round((new Date(date + "T00:00:00") - new Date(todayKey + "T00:00:00")) / 86400000);
       return diff === 0 ? "오늘" : diff === -1 ? "어제" : diff === -2 ? "그제" : diff === -3 ? "3일 전" : (diff > 0 ? diff + "일 후" : Math.abs(diff) + "일 전");
@@ -760,10 +824,12 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
           var atier = av < 3 ? "fc-cell-calm" : (av < 7 ? "fc-cell-mid" : "fc-cell-high");
           avgHtml = '<div class="fc-avg-cell ' + atier + '" style="display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line)"><span class="fc-num">' + (rSky ? skyEmoji(rSky)+" " : "") + av.toFixed(1) + '</span><small>' + (ag !== null ? "("+ag.toFixed(1)+")" : vs.length+"모델") + '</small><div class="fc-bar-wrap"><div class="fc-bar" style="width:' + apct + '%"></div></div></div>';
         }
+        var rowTime = new Date(date + "T" + (r.hour < 10 ? "0" + r.hour : r.hour) + ":00:00+09:00").getTime();
+        var rowPast = rowTime < Date.now();
         html += '<div class="fc-row"><div class="fc-time" style="flex-direction:column;justify-content:center;gap:1px">' + r.hour + '시<small class="' + waveClass(r.wave) + '">' + num(r.wave,1) + 'm</small></div>'
           + avgHtml
-          + modelCell(r.models["kma_seamless"], "kma_seamless")
-          + modelCell(r.models[overseasMode], overseasMode)
+          + modelCell(r.models["kma_seamless"], "kma_seamless", rowPast)
+          + modelCell(r.models[overseasMode], overseasMode, false)
           + '</div>';
       });
       html += '</div></div>';
@@ -794,7 +860,7 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
          되살아나도 표시·배지 평균·경고 계산에 넣지 않는다. 출처가 공식 기상청
          발표가 아닌데 '기상청' 열에 갑자기 뜨면 검증 없이 판정이 바뀌기 때문이다.
          실값 표시를 허용하기로 확정하면 이 차단 블록만 지우면 된다. */
-      ["temperature_2m","weather_code","wind_speed_10m","wind_direction_10m","wind_gusts_10m"].forEach(function(name){
+      ["temperature_2m","weather_code","wind_speed_10m","wind_direction_10m","wind_gusts_10m","precipitation"].forEach(function(name){
         var key = name + "_kma_seamless";
         if (wx.hourly[key]) wx.hourly[key] = wx.hourly[key].map(function(){ return null; });
       });
@@ -803,15 +869,20 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
     var byTime = {};
     (kma.hourly.time || []).forEach(function(t, i){
       byTime[t] = { wind: kma.hourly.wind_speed_10m && kma.hourly.wind_speed_10m[i],
-                    gust: kma.hourly.wind_gusts_10m && kma.hourly.wind_gusts_10m[i] };
+                    gust: kma.hourly.wind_gusts_10m && kma.hourly.wind_gusts_10m[i],
+                    temp: kma.hourly.temperature_2m && kma.hourly.temperature_2m[i],
+                    dir: kma.hourly.wind_direction_10m && kma.hourly.wind_direction_10m[i] };
     });
     var times = wx.hourly.time || [];
     wx.hourly["wind_speed_10m_kma_seamless"] = times.map(function(t){ return byTime[t] ? byTime[t].wind : null; });
     wx.hourly["wind_gusts_10m_kma_seamless"] = times.map(function(t){ return byTime[t] ? byTime[t].gust : null; });
+    wx.hourly["temperature_2m_kma_seamless"] = times.map(function(t){ return byTime[t] ? byTime[t].temp : null; });
+    wx.hourly["wind_direction_10m_kma_seamless"] = times.map(function(t){ return byTime[t] ? byTime[t].dir : null; });
+    wx.hourly["precipitation_kma_seamless"] = times.map(function(){ return null; }); /* 중계에 PCP 없음: 가짜 수치 금지 */
     return wx;
   }
   var wxUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + FC_LAT + "&longitude=" + FC_LNG
-    + "&hourly=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m"
+    + "&hourly=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation"
     + "&models=kma_seamless,ecmwf_ifs025,ncep_gfs_seamless,jma_seamless"
     + "&wind_speed_unit=ms&timezone=Asia%2FSeoul&past_days=3&forecast_days=8";
   var marineUrl = "https://marine-api.open-meteo.com/v1/marine?latitude=" + FC_LAT + "&longitude=" + FC_LNG
@@ -909,7 +980,7 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
 (function(){var el=document.getElementById("heroDate");if(!el)return;var now=new Date();var parts=new Intl.DateTimeFormat("ko-KR",{timeZone:"Asia/Seoul",year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(now);el.textContent=parts;})();
 </script>
 <script>
-document.querySelectorAll("[data-donate]").forEach(function(b){b.addEventListener("click",function(){document.getElementById("donateMsg").textContent="준비 중입니다";});});
+document.querySelectorAll("[data-donate]").forEach(function(b){b.addEventListener("click",function(){document.getElementById("donateMsg").textContent="뭘 이런 걸 다!";});});
 </script>
 
 <script>
@@ -1001,6 +1072,35 @@ document.querySelectorAll("[data-donate]").forEach(function(b){b.addEventListene
              label: offsetDays===0 ? "오늘" : (d.getUTCMonth()+1)+"/"+(d.getUTCDate()) };
   }
   function toMin(t){ var a = String(t||"0:0").split(":"); return (+a[0])*60 + (+a[1]); }
+  /* v1.4.11 몇 물(서해 7물때식): 음력 1일(삭, KST) 양력 날짜 표.
+     Meeus 신월 산식(KST)으로 계산하고 한국천문연구원 월별음양력 삭일 12건(2025-10~2028-12)과 전수 일치 확인. */
+  var LUNAR_NEW_MOONS = ["2025-01-29","2025-02-28","2025-03-29","2025-04-28","2025-05-27","2025-06-25","2025-07-25","2025-08-23","2025-09-22","2025-10-21","2025-11-20","2025-12-20","2026-01-19","2026-02-17","2026-03-19","2026-04-17","2026-05-17","2026-06-15","2026-07-14","2026-08-13","2026-09-11","2026-10-11","2026-11-09","2026-12-09","2027-01-08","2027-02-07","2027-03-08","2027-04-07","2027-05-06","2027-06-05","2027-07-04","2027-08-02","2027-09-01","2027-09-30","2027-10-29","2027-11-28","2027-12-28","2028-01-27","2028-02-25","2028-03-26","2028-04-25","2028-05-24","2028-06-23","2028-07-22","2028-08-20","2028-09-19","2028-10-18","2028-11-16","2028-12-16","2029-01-15","2029-02-13","2029-03-15","2029-04-14","2029-05-13","2029-06-12","2029-07-12","2029-08-10","2029-09-08","2029-10-08","2029-11-06","2029-12-05","2030-01-04","2030-02-03","2030-03-04","2030-04-03","2030-05-02","2030-06-01","2030-07-01","2030-07-30","2030-08-29","2030-09-27","2030-10-27","2030-11-25","2030-12-25"];
+  function lunarDayOf(key){
+    var y = +key.slice(0,4), m = +key.slice(4,6), d = +key.slice(6,8);
+    var t = Date.UTC(y, m-1, d) / 86400000, best = null;
+    for (var i = 0; i < LUNAR_NEW_MOONS.length; i++){
+      var p = LUNAR_NEW_MOONS[i].split("-");
+      var nt = Date.UTC(+p[0], +p[1]-1, +p[2]) / 86400000;
+      if (nt <= t) best = nt; else break;
+    }
+    if (best === null) return null;
+    return Math.round(t - best) + 1;
+  }
+  /* 서해 7물때식: 음력일 + 6, 15를 넘으면 15를 뺀다(1~13물, 14=조금, 15=무시). */
+  function tideMulForDate(key){
+    var ld = lunarDayOf(key);
+    if (ld === null) return null;
+    var n = ld + 6;
+    while (n > 15) n -= 15;
+    var info = { lunarDay: ld, num: n, label: "", grade: "", text: "", weak: false, tone: "neap" };
+    if (n === 14) { info.label = "조금"; info.grade = "보통"; info.weak = true; info.tone = "neap"; info.text = "물이 약해 채비는 쉽지만 활성도는 낮은 편입니다."; }
+    else if (n === 15) { info.label = "무시"; info.grade = "보통"; info.weak = true; info.tone = "neap"; info.text = "물이 거의 안 움직이는 날입니다. 채비는 쉽지만 활성도는 낮은 편입니다."; }
+    else if (n >= 2 && n <= 4) { info.label = n + "물"; info.grade = "최적"; info.weak = true; info.tone = "good"; info.text = "주꾸미·갑오징어 낚시 최적 물때입니다. 가벼운 봉돌로 섬세하게 노리세요."; }
+    else if (n === 1) { info.label = "1물"; info.grade = "최적"; info.weak = true; info.tone = "good"; info.text = "주꾸미·갑오징어 낚시에 좋은 물때입니다. 가벼운 봉돌로 섬세하게 노리세요."; }
+    else if (n >= 10) { info.label = n + "물"; info.grade = "무난~좋음"; info.tone = "ok"; info.text = "무난한 물때입니다. 후반부가 유리합니다."; }
+    else { info.label = n + "물"; info.grade = "사리(어려움)"; info.tone = "spring"; info.text = "사리 물때라 물살이 셉니다. 무거운 봉돌로 정조 전후 1~2시간에 집중하세요."; }
+    return info;
+  }
   var days = [0,1,2].map(kstDate);
   var tabsEl = document.getElementById("tideDayTabs");
   if (!tabsEl) return;
@@ -1038,7 +1138,26 @@ document.querySelectorAll("[data-donate]").forEach(function(b){b.addEventListene
     rangeEl.textContent = "조차 " + range + "cm";
     // 서해 보령 기준 대략적 조류 세기 안내 (연최대 조차 약 720cm 대비)
     var strengthPct = Math.min(100, Math.round(range / 7.2));
-    chipEl.textContent = "보령 기준 · 조류 세기 약 " + strengthPct + "%";
+    var mul = tideMulForDate(days[idx].key);
+    var mulEl = document.getElementById("tideMul");
+    if (mul) {
+      chipEl.textContent = mul.label + " · 조류 세기 약 " + strengthPct + "%";
+      if (mulEl) {
+        var mulCol = mul.tone === "good" ? "#86efac" : (mul.tone === "ok" ? "#fde68a" : (mul.tone === "spring" ? "#fca5a5" : "#7dd3fc"));
+        mulEl.style.display = "block";
+        mulEl.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">'
+          + '<b style="font-size:13.5px;color:' + mulCol + '">🐙 주꾸미·갑오징어 ' + mul.grade + '</b>'
+          + '<span style="font-size:11px;opacity:.78">' + mul.label + ' · 음력 ' + mul.lunarDay + '일 · 서해 7물때식</span></div>'
+          + '<div style="font-size:12px;opacity:.9;margin-top:3px">' + mul.text + '</div>';
+      }
+      if (idx === 0) {
+        window.NAMIKKO_TIDE_TODAY = { label: mul.label, grade: mul.grade, weak: mul.weak, lunarDay: mul.lunarDay };
+        if (typeof window.__namikkoRefreshSummary === "function") window.__namikkoRefreshSummary();
+      }
+    } else {
+      chipEl.textContent = "보령 기준 · 조류 세기 약 " + strengthPct + "%";
+      if (mulEl) mulEl.style.display = "none";
+    }
     nowBadge.textContent = "실데이터";
     nowBadge.style.background = "#dcfce7";
     nowBadge.style.color = "#166534";
@@ -1097,37 +1216,73 @@ document.querySelectorAll("[data-donate]").forEach(function(b){b.addEventListene
     }).join("");
   }
 
+  var TIMEOUT_MS = 10000; /* 요청 1회 최대 10초 — hang이면 abort 후 재시도 */
+  var RETRY_DELAYS = [600, 1500, 3000, 5000, 8000]; /* 1~5차 재시도 간격 */
+  var SLOW_RETRY_MS = 15000; /* 그래도 실패하면 15초마다 계속 재시도 */
+  var activeIdx = 0, loadSeq = 0, retryTimer = null, loadedOk = {};
+
+  function fetchTide(key){
+    return new Promise(function(resolve, reject){
+      var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+      var settled = false;
+      var timer = setTimeout(function(){
+        if (settled) return; settled = true;
+        try { if (ctrl) ctrl.abort(); } catch(e){}
+        reject(new Error("timeout"));
+      }, TIMEOUT_MS);
+      var opts = { cache: "no-store" };
+      if (ctrl) opts.signal = ctrl.signal;
+      /* _=타임스탬프: 중계의 오류 응답(캐시 헤더 30분)이 브라우저·중간 캐시에 남아 재시도를 막지 않게 */
+      var url = PROXY + "/?type=tide&station=" + STATION + "&date=" + key + "&_=" + Date.now();
+      fetch(url, opts)
+        .then(function(r){ if (!r.ok) throw new Error("tide http " + r.status); return r.json(); })
+        .then(function(d){
+          if (settled) return; settled = true; clearTimeout(timer);
+          if ((!d.series || !d.series.length) && (!d.extremes || !d.extremes.length)) { reject(new Error("empty")); return; }
+          resolve(d);
+        })
+        .catch(function(e){ if (settled) return; settled = true; clearTimeout(timer); reject(e); });
+    });
+  }
+
   function loadDay(idx, attempt){
     attempt = attempt || 0;
+    if (attempt === 0) { activeIdx = idx; loadSeq++; }
+    if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
     renderTabs(idx);
-    var cacheKey = "namikko_tide_" + STATION + "_" + days[idx].key;
-    // Show cached tide immediately on first attempt so sine wave never disappears
+    var seq = loadSeq;
+    var key = days[idx].key;
+    var cacheKey = "namikko_tide_" + STATION + "_" + key;
+    /* 캐시가 있으면 먼저 즉시 그리고, 아래 fetch로 백그라운드 갱신한다 */
     if (attempt === 0) {
       try {
         var cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
         if (cached && cached.data) renderTide(cached.data, idx);
       } catch(e){}
     }
-    fetch(PROXY + "/?type=tide&station=" + STATION + "&date=" + days[idx].key)
-      .then(function(r){ if (!r.ok) throw new Error("tide"); return r.json(); })
-      .then(function(d){
-        if ((!d.series || !d.series.length) && (!d.extremes || !d.extremes.length)) throw new Error("empty");
-        try { localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: d })); } catch(e){}
-        renderTide(d, idx);
-      })
-      .catch(function(){
-        var delays = [800, 1800, 3500];
-        if (attempt < delays.length) {
-          setTimeout(function(){ loadDay(idx, attempt + 1); }, delays[attempt]);
-        } else {
-          var hasCached = false;
-          try { hasCached = !!localStorage.getItem(cacheKey); } catch(e){}
-          if (!hasCached) {
-            document.getElementById("tideChip").textContent = "조석 일시 지연 (다시 시도 중)";
-          }
-        }
-      });
+    fetchTide(key).then(function(d){
+      if (seq !== loadSeq) return;
+      try { localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: d })); } catch(e){}
+      loadedOk[key] = true;
+      renderTide(d, idx);
+    }).catch(function(){
+      if (seq !== loadSeq) return;
+      var delay = attempt < RETRY_DELAYS.length ? RETRY_DELAYS[attempt] : SLOW_RETRY_MS;
+      if (attempt >= RETRY_DELAYS.length && !loadedOk[key]) {
+        var hasCache = false;
+        try { hasCache = !!localStorage.getItem(cacheKey); } catch(e){}
+        var chip = document.getElementById("tideChip");
+        if (!hasCache && chip) chip.textContent = "조석 다시 불러오는 중…";
+      }
+      retryTimer = setTimeout(function(){ if (seq === loadSeq) loadDay(idx, attempt + 1); }, delay);
+    });
   }
+  function retryNowIfNeeded(){
+    var key = days[activeIdx].key;
+    if (!loadedOk[key]) loadDay(activeIdx, 0);
+  }
+  window.addEventListener("online", retryNowIfNeeded);
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) retryNowIfNeeded(); });
   loadDay(0);
 })();
 </script>
