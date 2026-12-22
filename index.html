@@ -717,7 +717,7 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
     if (golden) detail += " 물때는 " + tideToday.label + "로 약합니다.";
     else if (wet === "heavy") detail += " 강한 비 기준(시간당 5mm 이상 또는 06~18시 합계 10mm 이상)에 해당합니다.";
     else if (wet === "light") detail += " 약한 비 기준(시간당 0.5mm 이상 또는 06~18시 합계 1mm 이상)에 해당합니다.";
-    if (tideToday) detail += " 오늘 물때는 " + tideToday.label + "(" + tideToday.grade + ")입니다.";
+    if (tideToday) detail += " 오늘 물때는 " + tideToday.label + " · " + tideToday.grade + "입니다.";
     if (wavePromoted) detail += " 파고 1.5m 이상이라 파고 확인을 위해 주의 안내를 띄웁니다.";
     detail += " 기상청 특보·실제 파고 확인 필수";
     dcDetail.textContent = detail;
