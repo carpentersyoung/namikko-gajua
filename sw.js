@@ -1,4 +1,4 @@
-const CACHE = "namikko-gajua-v1.5.0-20261222";
+const CACHE = "namikko-gajua-v1.5.1-20261222";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./hero-sea.jpg"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));

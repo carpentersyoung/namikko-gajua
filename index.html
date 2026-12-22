@@ -521,7 +521,7 @@
     
   </section>
 
-  <!-- 물때·조위 (국립해양조사원 보령 기준 DT_0025 실데이터) -->
+  <!-- 물때·조위 (국립해양조사원 조석예보 실데이터, 포인트별 관측소 자동 전환 — v1.5.1) -->
   <section class="section" aria-labelledby="secTide" style="margin-top:16px">
     <div class="sec-head">
       <h2 id="secTide">🌊 물때 · 조위</h2>
@@ -549,7 +549,7 @@
   <section aria-labelledby="secWx">
     <div class="sec-head">
       <h2 id="secWx">날씨 · 바람/파고</h2>
-      <span class="badge">v1.5.0</span>
+      <span class="badge">v1.5.1</span>
     </div>
     
     <p class="fc-overseas-label">해외 모델 전환 (기본: 유럽)</p>
@@ -589,7 +589,7 @@
     <p class="install-msg" id="installMsg" role="status" aria-live="polite"></p>
   </section>
 
-  <footer>나미꼬 가즈아! v1.5.0 · 출항 전 기상청 특보를 확인하세요.</footer>
+  <footer>나미꼬 가즈아! v1.5.1 · 출항 전 기상청 특보를 확인하세요.</footer>
 
 </div>
 
@@ -621,17 +621,19 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
 }
 </script>
 <script>
-/* ---------- v1.5.0 카약 핫스팟 포인트 데이터 & 선택 UI ----------
+/* ---------- v1.5.1 카약 핫스팟 포인트 데이터 & 선택 UI (4권역 · 7포인트) ----------
    새 포인트는 아래 SPOTS 배열에 한 줄만 추가하면
    권역 select · 포인트 칩 · 히어로 · 날씨 · 조석 표기가 자동으로 붙는다.
    - region: 권역(select 옵션 자동 생성) / name: 칩 짧은 이름 / fullName: 화면 제목용 정식 이름
      · 권역은 행정구역이 아니라 레저보트·카약 출조 생활권(슬로프 기준)으로 묶는다.
-       지금: "안면·영목·원산도" (영목항=태안군 고남면, 오봉산=보령시 오천면 원산도)
-     · 향후 예시: "태안·안흥" → 천리포·안흥항 / "대천·무창포·독산" → 독산해수욕장 / "서천·군산" 등
-       { id:"cheollipo", region:"태안·안흥", name:"천리포", fullName:"천리포해수욕장", addr:"충남 태안군 소원면", lat:36.80, lng:126.15, kmaNx:46, kmaNy:110, station:"DT_0067", stationName:"안흥", stationKm:12.0, heroPlace:"천리포해수욕장·태안", ysNote:"출처: 수협 조업정보알리미 (AIS + V-PASS). 유선배 캡처는 영목항~원산도 인근 해역 기준이며 천리포 전용 위치 데이터가 아닙니다." }
+       1) "안면·영목·원산도": 영목항(태안군 고남면), 오봉산(보령시 오천면 원산도)
+       2) "태안·안흥": 천리포해수욕장(태안군 소원면), 안흥항(태안군 근흥면)
+       3) "대천·무창포·독산": 독산해수욕장(보령시 웅천읍 열린바다로 585)
+       4) "동해·강릉권": 강릉항(강릉시 창해로14번길 51-20), 사천진항(강릉시 사천면 사천진리)
    - lat, lng: WGS84 좌표 (Open-Meteo 호출 + KMA 중계 Worker가 LCC로 격자 변환)
    - kmaNx, kmaNy: 기상청 단기예보 격자(참고값; Worker는 lat/lng를 받아 자동 계산, nx/ny 직접 파라미터는 400)
-   - station: 국립해양조사원 조석관측소 코드 · stationName · stationKm(관측소까지 직선거리)
+   - station: 국립해양조사원 조석관측소 코드(DT_=조석예보지점 / SO_=조위관측소) · stationName · stationKm(관측소까지 직선거리)
+   - tideSea: "east"면 동해안(조차 20~40cm)이라 서해 7물때식 대신 동해 조차 안내를 보여 준다. 생략 = 서해.
    - ysNote: 유선배 위치 캡처 안내(캡처가 특정 해역 기준임을 숨기지 않는다) */
 var NAMIKKO_SPOTS = [
   {
@@ -649,6 +651,48 @@ var NAMIKKO_SPOTS = [
     station: "DT_0025", stationName: "보령", stationKm: 8.8,
     heroPlace: "오봉산해수욕장·원산도",
     ysNote: "출처: 수협 조업정보알리미 (AIS + V-PASS). 유선배 캡처는 영목항~원산도 인근 해역 기준이며 오봉산 전용 위치 데이터가 아닙니다."
+  },
+  {
+    id: "cheollipo", region: "태안·안흥", name: "천리포", fullName: "천리포해수욕장",
+    addr: "충남 태안군 소원면", lat: 36.8031, lng: 126.1502,
+    kmaNx: 46, kmaNy: 110,
+    station: "SO_0699", stationName: "천리포항", stationKm: 0.3,
+    heroPlace: "천리포해수욕장·태안",
+    ysNote: "출처: 수협 조업정보알리미 (AIS + V-PASS). 유선배 캡처는 영목항~원산도 인근 해역 참고용 캡처이며, 선택한 포인트의 전용 위치 데이터가 아닙니다."
+  },
+  {
+    id: "anheunghang", region: "태안·안흥", name: "안흥항", fullName: "안흥항",
+    addr: "충남 태안군 근흥면", lat: 36.6793, lng: 126.1526,
+    kmaNx: 46, kmaNy: 107,
+    station: "DT_0067", stationName: "안흥", stationKm: 2.1,
+    heroPlace: "안흥항·태안",
+    ysNote: "출처: 수협 조업정보알리미 (AIS + V-PASS). 유선배 캡처는 영목항~원산도 인근 해역 참고용 캡처이며, 선택한 포인트의 전용 위치 데이터가 아닙니다."
+  },
+  {
+    id: "doksan", region: "대천·무창포·독산", name: "독산", fullName: "독산해수욕장",
+    addr: "충남 보령시 웅천읍", lat: 36.2225, lng: 126.5309,
+    kmaNx: 52, kmaNy: 97,
+    station: "SO_1261", stationName: "무창포항", stationKm: 3.0,
+    heroPlace: "독산해수욕장·보령",
+    ysNote: "출처: 수협 조업정보알리미 (AIS + V-PASS). 유선배 캡처는 영목항~원산도 인근 해역 참고용 캡처이며, 선택한 포인트의 전용 위치 데이터가 아닙니다."
+  },
+  {
+    id: "gangneunghang", region: "동해·강릉권", name: "강릉항", fullName: "강릉항",
+    addr: "강원 강릉시 견소동", lat: 37.7723, lng: 128.9513,
+    kmaNx: 94, kmaNy: 132,
+    station: "SO_0733", stationName: "강릉항", stationKm: 0.1,
+    tideSea: "east",
+    heroPlace: "강릉항·안목",
+    ysNote: "출처: 수협 조업정보알리미 (AIS + V-PASS). 유선배 캡처는 영목항~원산도 인근 해역 참고용 캡처이며, 선택한 포인트의 전용 위치 데이터가 아닙니다."
+  },
+  {
+    id: "sacheonjin", region: "동해·강릉권", name: "사천진항", fullName: "사천진항",
+    addr: "강원 강릉시 사천면", lat: 37.8368, lng: 128.8782,
+    kmaNx: 92, kmaNy: 133,
+    station: "SO_1283", stationName: "사천진항", stationKm: 4.4,
+    tideSea: "east",
+    heroPlace: "사천진항·강릉",
+    ysNote: "출처: 수협 조업정보알리미 (AIS + V-PASS). 유선배 캡처는 영목항~원산도 인근 해역 참고용 캡처이며, 선택한 포인트의 전용 위치 데이터가 아닙니다."
   }
 ];
 var NAMIKKO_SPOT_STORE = "namikko_spot_v1";
@@ -715,7 +759,7 @@ function namikkoSetSpot(id, scrollCenter){
   var yn = document.getElementById("ysNote");
   if (yn) yn.textContent = spot.ysNote;
   var td = document.getElementById("tideSpotDesc");
-  if (td) td.textContent = "조석관측소: " + spot.stationName + "(" + spot.station + ") · " + spot.fullName + "에서 약 " + spot.stationKm + "km (가장 가까운 국립해양조사원 관측소)";
+  if (td) td.textContent = "조석관측소: " + spot.stationName + "(" + spot.station + ") · " + spot.fullName + "에서 약 " + spot.stationKm + "km (가장 가까운 국립해양조사원 관측소)" + (spot.tideSea === "east" ? " · 동해안은 조차가 작아 서해 7물때식은 적용하지 않습니다." : "");
   var st = document.getElementById("sumTitle");
   if (st) st.textContent = spot.fullName + " 오늘 하루 요약";
 
@@ -898,6 +942,7 @@ function namikkoSetSpot(id, scrollCenter){
     else if (wet === "heavy") detail += " 강한 비 기준(시간당 5mm 이상 또는 06~18시 합계 10mm 이상)에 해당합니다.";
     else if (wet === "light") detail += " 약한 비 기준(시간당 0.5mm 이상 또는 06~18시 합계 1mm 이상)에 해당합니다.";
     if (tideToday) detail += " 오늘 물때는 " + tideToday.label + " · " + tideToday.grade + "입니다.";
+    else if (window.NAMIKKO_CURRENT_SPOT && window.NAMIKKO_CURRENT_SPOT.tideSea === "east") detail += " 동해안은 조차가 작아 물때보다 파고·바람·너울 확인이 중요합니다.";
     if (wavePromoted) detail += " 파고 1.5m 이상이라 파고 확인을 위해 주의 안내를 띄웁니다.";
     detail += " 기상청 특보·실제 파고 확인 필수";
     dcDetail.textContent = detail;
@@ -1374,11 +1419,28 @@ document.querySelectorAll("[data-donate]").forEach(function(b){b.addEventListene
     var span = Math.max(10, maxV - minV);
     var range = Math.round(maxV - minV);
     rangeEl.textContent = "조차 " + range + "cm";
+    var tideSpot = window.NAMIKKO_CURRENT_SPOT || {};
+    var isEastSea = tideSpot.tideSea === "east";
     // 서해 보령 기준 대략적 조류 세기 안내 (연최대 조차 약 720cm 대비)
     var strengthPct = Math.min(100, Math.round(range / 7.2));
     var mul = tideMulForDate(days[idx].key);
     var mulEl = document.getElementById("tideMul");
-    if (mul) {
+    if (isEastSea) {
+      /* v1.5.1 동해안(강릉항·사천진항): 조차가 20~40cm 안팎이라 서해 7물때식(사리/조금·주꾸미 최적)은 쓰지 않는다.
+         과도한 경고 대신 실제 조차와 "물때보다 파고·바람" 안내만 부드럽게 보여 준다. */
+      chipEl.textContent = "동해안 조차 " + range + "cm · 물때 구분 없음";
+      if (mulEl) {
+        mulEl.style.display = "block";
+        mulEl.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">'
+          + '<b style="font-size:13.5px;color:#7dd3fc">🌊 동해안 조차 작음</b>'
+          + '<span style="font-size:11px;opacity:.78">조차 ' + range + 'cm · 서해 7물때식 미적용</span></div>'
+          + '<div style="font-size:12px;opacity:.9;margin-top:3px">동해는 조차가 작아(보통 20~40cm) 서해식 사리·조금 구분을 쓰지 않습니다. 물때보다 파고·바람·너울을 확인하세요.</div>';
+      }
+      if (idx === 0) {
+        window.NAMIKKO_TIDE_TODAY = null;
+        if (typeof window.__namikkoRefreshSummary === "function") window.__namikkoRefreshSummary();
+      }
+    } else if (mul) {
       chipEl.textContent = mul.label + " · 조류 세기 약 " + strengthPct + "%";
       if (mulEl) {
         var mulCol = mul.tone === "good" ? "#86efac" : (mul.tone === "ok" ? "#fde68a" : (mul.tone === "spring" ? "#fca5a5" : "#7dd3fc"));
@@ -1529,6 +1591,7 @@ document.querySelectorAll("[data-donate]").forEach(function(b){b.addEventListene
     STATION_NAME = spot.stationName || spot.station;
     loadedOk = {};
     window.NAMIKKO_TIDE_TODAY = null;
+    if (typeof window.__namikkoRefreshSummary === "function") window.__namikkoRefreshSummary();
     var lbl = document.getElementById("tideNowLabel");
     var badge = document.getElementById("tideBadge");
     var chip = document.getElementById("tideChip");
