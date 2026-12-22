@@ -431,6 +431,42 @@
     .fc-tab+.fc-tab{border-left:0}
     .fc-tab[aria-selected="true"]{background:#2563eb;color:#ffffff;font-weight:800;box-shadow:0 2px 10px rgba(37,99,235,.45)}
   }
+
+  /* ---------- v1.5.0 카약 핫스팟 포인트 선택: 권역 select + 가로 스크롤 포인트 칩 ---------- */
+  .spot-bar{display:flex;align-items:center;gap:8px;margin:14px 0 0;padding:0 1px;min-width:0}
+  .spot-region{
+    appearance:none;-webkit-appearance:none;-moz-appearance:none;
+    flex:0 0 auto;min-height:44px;padding:8px 30px 8px 14px;
+    border:1.5px solid var(--line);border-radius:999px;
+    background-color:var(--card);
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234c5a66' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 11px center;background-size:12px 12px;
+    color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;
+  }
+  .spot-region option{color:#14212e;background:#ffffff}
+  .spot-tabs{
+    flex:1 1 auto;min-width:0;display:flex;gap:6px;flex-wrap:nowrap;white-space:nowrap;
+    overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0;
+  }
+  .spot-tabs::-webkit-scrollbar{display:none}
+  .spot-tab{
+    appearance:none;flex:0 0 auto;min-height:44px;padding:8px 16px;border-radius:999px;
+    border:1.5px solid var(--line);background:var(--card);color:var(--ink-soft);
+    font:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .spot-tab:active{transform:scale(.98)}
+  .spot-tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#f7f1e0;font-weight:800}
+  @media (prefers-color-scheme: dark){
+    .spot-region{
+      background-color:rgba(255,255,255,.10);border-color:rgba(255,255,255,.34);color:#eef3f7;
+      background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    }
+    .spot-region option{background:#0e2a44;color:#eef3f7}
+    .spot-tab{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.30);color:#dbe6f0}
+    .spot-tab[aria-selected="true"]{background:#ff7a33;border-color:#ffb27a;color:#1a0d04}
+  }
+  .hero .where .hero-region{display:inline-block;margin-left:6px;font-size:12.5px;color:#cfe0ee;opacity:.9}
 </style>
 </head>
 <body>
@@ -440,8 +476,14 @@
     <div class="date" id="heroDate"></div>
     <h1>나미꼬 가즈아!</h1>
     <div class="sub">유선배 현황 · 물때 · 바다 날씨 · 앱 바로가기</div>
-    <div class="where">지금 보는 곳 <strong id="heroPlace">영목항·대천항</strong></div>
+    <div class="where">지금 보는 곳 <strong id="heroPlace">영목항·대천항</strong><span class="hero-region" id="heroRegion">충남 보령시 오천면</span></div>
   </header>
+
+  <!-- v1.5.0 카약 핫스팟 포인트 선택: 왼쪽 권역 select(SPOTS 데이터에서 자동 생성) + 오른쪽 가로 스크롤 포인트 칩 -->
+  <nav class="spot-bar" aria-label="출조 포인트 선택">
+    <select class="spot-region" id="spotRegion" aria-label="권역 선택"></select>
+    <div class="spot-tabs" id="spotTabs" role="tablist" aria-label="포인트 선택"></div>
+  </nav>
 
   <div class="mode-bar" role="group" aria-label="공식 앱 바로가기">
     <div class="app-btns"><a class="app-btn" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=kr.co.avad.marineinfo;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dkr.co.avad.marineinfo;end" data-app-pkg="kr.co.avad.marineinfo" data-app-ios="1167870452"><span class="app-ico" aria-hidden="true">🛥</span>해로드<small>전자해도·조석</small></a><a class="app-btn" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=kr.gmtc.e_navandroidapp;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dkr.gmtc.e_navandroidapp;end" data-app-pkg="kr.gmtc.e_navandroidapp" data-app-ios="1593360255"><span class="app-ico" aria-hidden="true">🧭</span>바다내비<small>해양안전</small></a><a class="app-btn" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=kr.gmtc.suhyup.eyemobile;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dkr.gmtc.suhyup.eyemobile;end" data-app-pkg="kr.gmtc.suhyup.eyemobile" data-app-ios="1338696784"><span class="app-ico" aria-hidden="true">🐟</span>수협<br>조업정보알리미<small>유선배 위치</small></a></div>
@@ -472,7 +514,7 @@
   <!-- 최근 3일 유선배 위치 -->
   <section aria-labelledby="secYuseon">
     <div class="sec-head"><h2 id="secYuseon">최근 3일 유선배 위치</h2><span class="badge">좌우로 밀어 보기</span></div>
-    <p class="sec-desc">출처: 수협 조업정보알리미 (AIS + V-PASS). 캡처가 들어오면 날짜·시간별로 바로 표시됩니다.</p>
+    <p class="sec-desc" id="ysNote">출처: 수협 조업정보알리미 (AIS + V-PASS). 영목항~대천항 인근 해역 캡처 기준입니다.</p>
     <div class="ys-tabs" id="ysTabs" role="tablist" aria-label="유선배 위치 날짜"></div>
     <div class="ys-view" id="ysView" aria-label="유선배 위치 카드"></div>
     <div class="ys-dots" id="ysDots"></div>
@@ -485,6 +527,7 @@
       <h2 id="secTide">🌊 물때 · 조위</h2>
       <span class="badge" id="tideBadge" style="background:#e2e9f2;color:#334155">보령 기준</span>
     </div>
+    <p class="sec-desc" id="tideSpotDesc">조석관측소: 보령(DT_0025) · 영목항에서 약 5.4km (가장 가까운 국립해양조사원 관측소)</p>
     <div id="tideCard" style="background:linear-gradient(135deg,#0c2842 0%,#154066 100%);border-radius:20px;padding:18px 16px 14px;color:#fff;box-shadow:0 6px 20px rgba(11,42,69,.14)">
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;opacity:.92;margin-bottom:10px;gap:8px;flex-wrap:wrap">
         <span id="tideChip" style="background:rgba(245,158,11,.22);border:1px solid rgba(251,191,36,.45);color:#fde68a;padding:3px 9px;border-radius:999px;font-weight:700">물때 불러오는 중…</span>
@@ -506,7 +549,7 @@
   <section aria-labelledby="secWx">
     <div class="sec-head">
       <h2 id="secWx">날씨 · 바람/파고</h2>
-      <span class="badge">v1.4.14</span>
+      <span class="badge">v1.5.0</span>
     </div>
     
     <p class="fc-overseas-label">해외 모델 전환 (기본: 유럽)</p>
@@ -518,7 +561,7 @@
     <p class="fc-note" id="modelNote">평균풍속(돌풍) m/s · 해외 모델은 위 버튼으로 전환</p>
 
     <div class="fc-panel" data-fc-panel="table">
-      <p class="fc-status" id="fcStatus">영목항 앞바다(36.3996, 126.4267) 예보를 불러오는 중입니다…</p>
+      <p class="fc-status" id="fcStatus">예보를 불러오는 중입니다…</p>
       <div id="fcTables"></div>
       <p class="fc-note" style="text-align:center">🔵 3↓ 가즈아! &nbsp;·&nbsp; 🟠 3~6.9 그래도 &nbsp;·&nbsp; 🔴 7↑ 다음에</p>
       
@@ -546,7 +589,7 @@
     <p class="install-msg" id="installMsg" role="status" aria-live="polite"></p>
   </section>
 
-  <footer>나미꼬 가즈아! v1.4.14 · 출항 전 기상청 특보를 확인하세요.</footer>
+  <footer>나미꼬 가즈아! v1.5.0 · 출항 전 기상청 특보를 확인하세요.</footer>
 
 </div>
 
@@ -578,11 +621,137 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
 }
 </script>
 <script>
+/* ---------- v1.5.0 카약 핫스팟 포인트 데이터 & 선택 UI ----------
+   새 포인트는 아래 SPOTS 배열에 한 줄만 추가하면
+   권역 select · 포인트 칩 · 히어로 · 날씨 · 조석 표기가 자동으로 붙는다.
+   예시(태안 권역을 추가할 때):
+   { id:"cheollipo", region:"태안", name:"천리포", fullName:"천리포해수욕장", addr:"충남 태안군 소원면", lat:36.80, lng:126.15, kmaNx:46, kmaNy:110, station:"DT_0067", stationName:"안흥", stationKm:12.0, heroPlace:"천리포해수욕장·태안", ysNote:"출처: 수협 조업정보알리미 (AIS + V-PASS). 영목항~원산도 인근 해역 캡처 기준이며 천리포 전용 위치 데이터가 아닙니다." }
+   - region: 권역(select 옵션 자동 생성) / name: 칩 짧은 이름 / fullName: 화면 제목용 정식 이름
+   - lat, lng: WGS84 좌표 (Open-Meteo 호출 + KMA 중계 Worker가 LCC로 격자 변환)
+   - kmaNx, kmaNy: 기상청 단기예보 격자(참고값; Worker는 lat/lng를 받아 자동 계산, nx/ny 직접 파라미터는 400)
+   - station: 국립해양조사원 조석관측소 코드 · stationName · stationKm(관측소까지 직선거리)
+   - ysNote: 유선배 위치 캡처 안내(캡처가 특정 해역 기준임을 숨기지 않는다) */
+var NAMIKKO_SPOTS = [
+  {
+    id: "yeongmok", region: "보령", name: "영목항", fullName: "영목항",
+    addr: "충남 보령시 오천면", lat: 36.3996, lng: 126.4267,
+    kmaNx: 50, kmaNy: 101,
+    station: "DT_0025", stationName: "보령", stationKm: 5.4,
+    heroPlace: "영목항·대천항",
+    ysNote: "출처: 수협 조업정보알리미 (AIS + V-PASS). 영목항~대천항 인근 해역 캡처 기준입니다."
+  },
+  {
+    id: "obongsan", region: "보령", name: "오봉산", fullName: "오봉산해수욕장",
+    addr: "충남 보령시 오천면 원산도", lat: 36.3680, lng: 126.3996,
+    kmaNx: 50, kmaNy: 101,
+    station: "DT_0025", stationName: "보령", stationKm: 8.8,
+    heroPlace: "오봉산해수욕장·원산도",
+    ysNote: "출처: 수협 조업정보알리미 (AIS + V-PASS). 유선배 캡처는 영목항~원산도 인근 해역 기준이며 오봉산 전용 위치 데이터가 아닙니다."
+  }
+];
+var NAMIKKO_SPOT_STORE = "namikko_spot_v1";
+var NAMIKKO_REGION_STORE = "namikko_region_v1";
+var NAMIKKO_CURRENT_SPOT = NAMIKKO_SPOTS[0];
+var NAMIKKO_ON_SPOT_CHANGE = [];
+
+function namikkoSpotById(id){
+  for (var i = 0; i < NAMIKKO_SPOTS.length; i++) if (NAMIKKO_SPOTS[i].id === id) return NAMIKKO_SPOTS[i];
+  return null;
+}
+function namikkoSpotRegions(){
+  var out = [];
+  NAMIKKO_SPOTS.forEach(function(s){ if (out.indexOf(s.region) < 0) out.push(s.region); });
+  return out;
+}
+function namikkoSpotsInRegion(region){
+  return NAMIKKO_SPOTS.filter(function(s){ return s.region === region; });
+}
+function namikkoRenderSpotChips(region, selectedId){
+  var tabs = document.getElementById("spotTabs");
+  if (!tabs) return;
+  tabs.innerHTML = "";
+  namikkoSpotsInRegion(region).forEach(function(s){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "spot-tab"; b.setAttribute("role", "tab");
+    b.setAttribute("data-spot", s.id);
+    b.setAttribute("aria-selected", s.id === selectedId ? "true" : "false");
+    b.textContent = s.name;
+    b.addEventListener("click", function(){ namikkoSetSpot(s.id, true); });
+    tabs.appendChild(b);
+  });
+}
+function namikkoSetSpot(id, scrollCenter){
+  var spot = namikkoSpotById(id) || NAMIKKO_SPOTS[0];
+  NAMIKKO_CURRENT_SPOT = spot;
+
+  /* 권역이 바뀌면 그 권역의 칩으로 다시 그리고, 같은 권역이면 칩 선택 상태만 갱신 */
+  var regionSel = document.getElementById("spotRegion");
+  var tabs = document.getElementById("spotTabs");
+  var needsRebuild = !tabs || !tabs.querySelector('.spot-tab[data-spot="' + spot.id + '"]');
+  if (needsRebuild) namikkoRenderSpotChips(spot.region, spot.id);
+  if (regionSel && regionSel.value !== spot.region) regionSel.value = spot.region;
+
+  var chips = document.querySelectorAll("#spotTabs .spot-tab");
+  for (var i = 0; i < chips.length; i++) {
+    var on = chips[i].getAttribute("data-spot") === spot.id;
+    chips[i].setAttribute("aria-selected", on ? "true" : "false");
+    chips[i].tabIndex = on ? 0 : -1;
+    if (on && scrollCenter) {
+      try { chips[i].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch(e){}
+    }
+  }
+
+  try {
+    localStorage.setItem(NAMIKKO_SPOT_STORE, spot.id);
+    localStorage.setItem(NAMIKKO_REGION_STORE, spot.region);
+  } catch(e){}
+
+  var hp = document.getElementById("heroPlace");
+  if (hp) hp.textContent = spot.heroPlace;
+  var hr = document.getElementById("heroRegion");
+  if (hr) hr.textContent = spot.addr;
+  var yn = document.getElementById("ysNote");
+  if (yn) yn.textContent = spot.ysNote;
+  var td = document.getElementById("tideSpotDesc");
+  if (td) td.textContent = "조석관측소: " + spot.stationName + "(" + spot.station + ") · " + spot.fullName + "에서 약 " + spot.stationKm + "km (가장 가까운 국립해양조사원 관측소)";
+  var st = document.getElementById("sumTitle");
+  if (st) st.textContent = spot.fullName + " 오늘 하루 요약";
+
+  NAMIKKO_ON_SPOT_CHANGE.forEach(function(fn){ try { fn(spot); } catch(e){} });
+}
+(function initSpotPicker(){
+  var regionSel = document.getElementById("spotRegion");
+  var tabs = document.getElementById("spotTabs");
+  if (!regionSel || !tabs) return;
+  var regions = namikkoSpotRegions();
+  regionSel.innerHTML = "";
+  regions.forEach(function(r){
+    var o = document.createElement("option");
+    o.value = r; o.textContent = r;
+    regionSel.appendChild(o);
+  });
+  var savedRegion = null, savedSpot = null;
+  try { savedRegion = localStorage.getItem(NAMIKKO_REGION_STORE); savedSpot = localStorage.getItem(NAMIKKO_SPOT_STORE); } catch(e){}
+  if (regions.indexOf(savedRegion) < 0) savedRegion = regions[0];
+  var saved = namikkoSpotById(savedSpot);
+  if (!saved || saved.region !== savedRegion) saved = namikkoSpotsInRegion(savedRegion)[0];
+  regionSel.value = saved.region;
+  namikkoRenderSpotChips(saved.region, saved.id);
+  regionSel.addEventListener("change", function(){
+    var first = namikkoSpotsInRegion(regionSel.value)[0];
+    if (first) namikkoSetSpot(first.id, true);
+  });
+  namikkoSetSpot(saved.id, false);
+})();
+</script>
+<script>
 (function(){
   "use strict";
 
   /* ---------- 날씨·바람/파고 ---------- */
-  var FC_LAT = 36.3996, FC_LNG = 126.4267; /* 영목항 앞바다 기준 좌표 */
+  var FC_SPOT = window.NAMIKKO_CURRENT_SPOT || { id:"yeongmok", name:"영목항", fullName:"영목항", lat:36.3996, lng:126.4267 };
+  var FC_LAT = FC_SPOT.lat, FC_LNG = FC_SPOT.lng; /* 현재 포인트 앞바다 좌표 (v1.5.0 포인트 전환 시 갱신) */
+  var wxSeq = 0;
   var SKY = {
     sun:  { name:"맑음", svg:'<svg viewBox="0 0 34 34" aria-hidden="true"><g stroke="#f5b301" stroke-width="2.6" stroke-linecap="round"><line x1="17" y1="2" x2="17" y2="6"/><line x1="17" y1="28" x2="17" y2="32"/><line x1="2" y1="17" x2="6" y2="17"/><line x1="28" y1="17" x2="32" y2="17"/><line x1="6.4" y1="6.4" x2="9.2" y2="9.2"/><line x1="24.8" y1="24.8" x2="27.6" y2="27.6"/><line x1="27.6" y1="6.4" x2="24.8" y2="9.2"/><line x1="9.2" y1="24.8" x2="6.4" y2="27.6"/></g><circle cx="17" cy="17" r="7" fill="#f5b301"/></svg>' },
     cloud:{ name:"흐림", svg:'<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M10 26h15a6 6 0 0 0 0-12 9 9 0 0 0-17.4 1.6A5.5 5.5 0 0 0 10 26z" fill="#8a939c"/></svg>' },
@@ -695,7 +864,7 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
     var p = todayPrecip || { maxHour: 0, sumDay: 0 };
     var wet = rainLevelOf(todayPrecip);
     var pTxt = "강수 최대 " + p.maxHour.toFixed(1) + "mm" + (p.sumDay > 0 ? "(06~18시 합계 " + p.sumDay.toFixed(1) + "mm)" : "");
-    sumTitle.textContent = "오늘 하루 요약";
+    sumTitle.textContent = (FC_SPOT.fullName || "") + " 오늘 하루 요약";
     var verdict;
     if (wet === "heavy") verdict = "강수량이 많아 다음 출조를 기약하는 편이 좋은 날씨입니다.";
     else if (repAvg >= 7 || maxWave >= 1.7) verdict = "바람이 강해 다음 출조를 기약하는 편이 좋은 날씨입니다.";
@@ -847,7 +1016,7 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
     html += '</div><div class="car-dots" id="fcDots" aria-label="날씨 날짜 위치"></div>';
     fcTables.innerHTML = validDates.length ? html : '<div class="fc-table"><div class="fc-empty">예보 자료가 없습니다.</div></div>';
     setupCarousel("fcCarousel", "fcTabs", "fcPrev", "fcNext", "fcDots", Math.max(0, validDates.indexOf(todayKey)), true);
-    fcStatus.textContent = "영목항 앞바다 · 과거 3일 + 오늘 + 예보 7일(총 11일) · 1일씩 좌우 스와이프 · 3시간 간격 · 풍속 단위 m/s · 4모델 1회 호출";
+    fcStatus.textContent = FC_SPOT.fullName + " 앞바다 (" + Number(FC_LAT).toFixed(4) + ", " + Number(FC_LNG).toFixed(4) + ") · 과거 3일 + 오늘 + 예보 7일(총 11일) · 1일씩 좌우 스와이프 · 3시간 간격 · 풍속 단위 m/s · 4모델 1회 호출";
   }
 
   /* 기상청 공식 단기예보 중계 주소. 키는 HTML에 넣지 않고 Cloudflare Workers 등 중계 서버에만 둔다.
@@ -855,10 +1024,13 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
      {"hourly":{"time":["2026-12-21T09:00",...],"wind_speed_10m":[...],"wind_gusts_10m":[...]}}
      비어 있으면 기상청 열은 '연동 준비 중'으로 표시한다(가짜 수치 없음). */
   var KMA_PROXY_URL = "https://namikko-kma-relay.carpentersyoung.workers.dev";
-  function fetchKmaProxy(){
+  function fetchKmaProxy(lat, lng){
     if (!KMA_PROXY_URL) return Promise.resolve(null);
     var sep = KMA_PROXY_URL.indexOf("?") >= 0 ? "&" : "?";
-    return fetch(KMA_PROXY_URL + sep + "lat=" + FC_LAT + "&lng=" + FC_LNG)
+    /* v1.5.0: Worker는 lat/lng를 받아 기상청 LCC 격자(nx, ny)를 내부에서 계산한다.
+       (nx/ny 직접 파라미터는 400 lat/lng out of range — 실측 확인)
+       포인트별 좌표를 그대로 넘겨 격자가 자동 반영되게 한다. */
+    return fetch(KMA_PROXY_URL + sep + "lat=" + lat + "&lng=" + lng)
       .then(function(r){ if (!r.ok) throw new Error("kma " + r.status); return r.json(); })
       .catch(function(){ return null; });
   }
@@ -890,22 +1062,44 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
     wx.hourly["precipitation_kma_seamless"] = times.map(function(){ return null; }); /* 중계에 PCP 없음: 가짜 수치 금지 */
     return wx;
   }
-  var wxUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + FC_LAT + "&longitude=" + FC_LNG
-    + "&hourly=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation"
-    + "&models=kma_seamless,ecmwf_ifs025,ncep_gfs_seamless,jma_seamless"
-    + "&wind_speed_unit=ms&timezone=Asia%2FSeoul&past_days=3&forecast_days=8";
-  var marineUrl = "https://marine-api.open-meteo.com/v1/marine?latitude=" + FC_LAT + "&longitude=" + FC_LNG
-    + "&hourly=wave_height,wave_direction,wave_period&timezone=Asia%2FSeoul&past_days=3&forecast_days=8";
-  Promise.all([
-    fetch(wxUrl).then(function(r){ if (!r.ok) throw new Error("wx " + r.status); return r.json(); }),
-    fetch(marineUrl).then(function(r){ if (!r.ok) throw new Error("marine " + r.status); return r.json(); }),
-    fetchKmaProxy()
-  ]).then(function(res){ renderForecast(mergeKmaProxy(res[0], res[2]), res[1]); })
-    .catch(function(){
+  function loadWeather(spot){
+    spot = spot || FC_SPOT;
+    FC_SPOT = spot; FC_LAT = spot.lat; FC_LNG = spot.lng;
+    var seq = ++wxSeq;
+    lastWx = null; lastMarine = null; todayPrecip = null; rowsToday = null;
+    if (fcStatus) fcStatus.textContent = spot.fullName + " 앞바다(" + spot.lat + ", " + spot.lng + ") 예보를 불러오는 중입니다…";
+    if (fcTables) fcTables.innerHTML = '<div class="fc-table"><div class="fc-empty">예보를 불러오는 중…</div></div>';
+    if (sumMain) sumMain.textContent = "오늘 예보를 불러오는 중입니다.";
+    var dc = document.getElementById("departCheck"), dcIcon = document.getElementById("departIcon"),
+        dcLabel = document.getElementById("departLabel"), dcDetail = document.getElementById("departDetail"),
+        dcWarn = document.getElementById("departWarn");
+    if (dc) { dc.className = "depart-check level-0"; if (dcIcon) dcIcon.textContent = "✓"; }
+    if (dcLabel) dcLabel.textContent = "가즈아!";
+    if (dcDetail) dcDetail.textContent = "풍속 기준을 불러오는 중입니다. 기상청 특보·실제 파고 확인 필수";
+    if (dcWarn) { dcWarn.textContent = ""; dcWarn.className = "depart-warn"; }
+    var wxUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + spot.lat + "&longitude=" + spot.lng
+      + "&hourly=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation"
+      + "&models=kma_seamless,ecmwf_ifs025,ncep_gfs_seamless,jma_seamless"
+      + "&wind_speed_unit=ms&timezone=Asia%2FSeoul&past_days=3&forecast_days=8";
+    var marineUrl = "https://marine-api.open-meteo.com/v1/marine?latitude=" + spot.lat + "&longitude=" + spot.lng
+      + "&hourly=wave_height,wave_direction,wave_period&timezone=Asia%2FSeoul&past_days=3&forecast_days=8";
+    Promise.all([
+      fetch(wxUrl).then(function(r){ if (!r.ok) throw new Error("wx " + r.status); return r.json(); }),
+      fetch(marineUrl).then(function(r){ if (!r.ok) throw new Error("marine " + r.status); return r.json(); }),
+      fetchKmaProxy(spot.lat, spot.lng)
+    ]).then(function(res){
+      if (seq !== wxSeq) return; /* 포인트를 빠르게 바꿨을 때 옛 응답 무시 */
+      renderForecast(mergeKmaProxy(res[0], res[2]), res[1]);
+    }).catch(function(){
+      if (seq !== wxSeq) return;
       fcStatus.textContent = "예보를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.";
       fcTables.innerHTML = '<div class="fc-table"><div class="fc-empty">예보 연결 실패<br>다시 열면 재시도합니다.</div></div>';
       if (sumMain) sumMain.textContent = "예보를 불러오지 못해 오늘 요약을 확정하지 않습니다.";
     });
+  }
+
+  if (window.NAMIKKO_ON_SPOT_CHANGE) window.NAMIKKO_ON_SPOT_CHANGE.push(loadWeather);
+  loadWeather(FC_SPOT);
 })();
 </script>
 
@@ -1103,7 +1297,9 @@ document.querySelectorAll("[data-donate]").forEach(function(b){b.addEventListene
 <script>
 (function(){
   var PROXY = "https://namikko-kma-relay.carpentersyoung.workers.dev";
-  var STATION = "DT_0025";
+  var SPOT0 = window.NAMIKKO_CURRENT_SPOT || {};
+  var STATION = SPOT0.station || "DT_0025";
+  var STATION_NAME = SPOT0.stationName || "보령";
   function kstDate(offsetDays){
     var d = new Date(Date.now() + 9*3600*1000 + offsetDays*86400*1000);
     var p = function(n){ return String(n).padStart(2,"0"); };
@@ -1194,10 +1390,10 @@ document.querySelectorAll("[data-donate]").forEach(function(b){b.addEventListene
         if (typeof window.__namikkoRefreshSummary === "function") window.__namikkoRefreshSummary();
       }
     } else {
-      chipEl.textContent = "보령 기준 · 조류 세기 약 " + strengthPct + "%";
+      chipEl.textContent = STATION_NAME + " 기준 · 조류 세기 약 " + strengthPct + "%";
       if (mulEl) mulEl.style.display = "none";
     }
-    nowBadge.textContent = "실데이터";
+    nowBadge.textContent = STATION_NAME + " 실데이터";
     nowBadge.style.background = "#dcfce7";
     nowBadge.style.color = "#166534";
 
@@ -1206,7 +1402,7 @@ document.querySelectorAll("[data-donate]").forEach(function(b){b.addEventListene
     if (idx === 0 && series.length) {
       var best = series[0], bd = 9999;
       series.forEach(function(pt){ var dd = Math.abs(toMin(pt.t) - nowMin); if (dd < bd) { bd = dd; best = pt; } });
-      nowLblEl.textContent = "현재 물높이 (" + best.t + " 기준)";
+      nowLblEl.textContent = "현재 물높이 (" + STATION_NAME + " · " + best.t + " 기준)";
       nowCmEl.innerHTML = Math.round(best.cm) + " <span style=\"font-size:15px;font-weight:600;opacity:.8\">cm</span>";
     } else if (exts.length) {
       var hi = Math.round(maxV), lo = Math.round(minV);
@@ -1322,6 +1518,22 @@ document.querySelectorAll("[data-donate]").forEach(function(b){b.addEventListene
   }
   window.addEventListener("online", retryNowIfNeeded);
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) retryNowIfNeeded(); });
+  /* v1.5.0: 포인트의 조석관측소가 바뀌면(예: 태안=안흥 DT_0067) 새 관측소로 다시 불러온다.
+     같은 관측소(보령 DT_0025)면 조석 수치는 동일하므로 다시 요청하지 않는다. */
+  if (window.NAMIKKO_ON_SPOT_CHANGE) window.NAMIKKO_ON_SPOT_CHANGE.push(function(spot){
+    if (!spot || !spot.station || spot.station === STATION) return;
+    STATION = spot.station;
+    STATION_NAME = spot.stationName || spot.station;
+    loadedOk = {};
+    window.NAMIKKO_TIDE_TODAY = null;
+    var lbl = document.getElementById("tideNowLabel");
+    var badge = document.getElementById("tideBadge");
+    var chip = document.getElementById("tideChip");
+    if (lbl) lbl.textContent = "현재 물높이 (" + STATION_NAME + " 기준)";
+    if (badge) { badge.textContent = STATION_NAME + " 기준"; badge.style.background = "#e2e9f2"; badge.style.color = "#334155"; }
+    if (chip) chip.textContent = "물때 불러오는 중…";
+    loadDay(0, 0);
+  });
   loadDay(0);
 })();
 </script>
