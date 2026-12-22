@@ -1038,7 +1038,7 @@ document.querySelectorAll("[data-donate]").forEach(function(b){b.addEventListene
         var my=++seq, time=t.slice(0,2)+":"+t.slice(2);
         if(isToday){
           // 오늘 최신: 캡처가 아직 없어도, 캡처 이미지가 떠도 박스 전체가 수협 조업정보알리미로 가는 링크
-          body.innerHTML='<div class="ys-slot"><a class="ys-slot-link" href="'+suhyupHref()+'"><b>수협 조업정보알리미</b><span>눌러블믄 연결돼유</span><span class="ys-cta">수협 조업정보알리미에서 보기 →</span></a></div>';
+          body.innerHTML='<div class="ys-slot"><a class="ys-slot-link" href="'+suhyupHref()+'"><b>수협 조업정보알리미</b><span>오늘 유선배 위치 캡처 준비 전</span><span class="ys-cta">눌러블믄 연결돼유 →</span></a></div>';
         }else{
           body.innerHTML='<div class="ys-slot"><b>캡처 준비 중</b><span>'+dateStr+' '+time+' 유선배 위치 캡처가 아직 없습니다.</span></div>';
         }
