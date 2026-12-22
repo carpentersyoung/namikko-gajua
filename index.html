@@ -476,7 +476,7 @@
     <div class="date" id="heroDate"></div>
     <h1>나미꼬 가즈아!</h1>
     <div class="sub">유선배 현황 · 물때 · 바다 날씨 · 앱 바로가기</div>
-    <div class="where">지금 보는 곳 <strong id="heroPlace">영목항·대천항</strong><span class="hero-region" id="heroRegion">충남 보령시 오천면</span></div>
+    <div class="where">지금 보는 곳 <strong id="heroPlace">영목항·안면도</strong><span class="hero-region" id="heroRegion">충남 태안군 고남면</span></div>
   </header>
 
   <!-- v1.5.0 카약 핫스팟 포인트 선택: 왼쪽 권역 select(SPOTS 데이터에서 자동 생성) + 오른쪽 가로 스크롤 포인트 칩 -->
@@ -624,24 +624,26 @@ function setupCarousel(viewId, tabsId, prevId, nextId, dotsId, initial, single){
 /* ---------- v1.5.0 카약 핫스팟 포인트 데이터 & 선택 UI ----------
    새 포인트는 아래 SPOTS 배열에 한 줄만 추가하면
    권역 select · 포인트 칩 · 히어로 · 날씨 · 조석 표기가 자동으로 붙는다.
-   예시(태안 권역을 추가할 때):
-   { id:"cheollipo", region:"태안", name:"천리포", fullName:"천리포해수욕장", addr:"충남 태안군 소원면", lat:36.80, lng:126.15, kmaNx:46, kmaNy:110, station:"DT_0067", stationName:"안흥", stationKm:12.0, heroPlace:"천리포해수욕장·태안", ysNote:"출처: 수협 조업정보알리미 (AIS + V-PASS). 영목항~원산도 인근 해역 캡처 기준이며 천리포 전용 위치 데이터가 아닙니다." }
    - region: 권역(select 옵션 자동 생성) / name: 칩 짧은 이름 / fullName: 화면 제목용 정식 이름
+     · 권역은 행정구역이 아니라 레저보트·카약 출조 생활권(슬로프 기준)으로 묶는다.
+       지금: "안면·영목·원산도" (영목항=태안군 고남면, 오봉산=보령시 오천면 원산도)
+     · 향후 예시: "태안·안흥" → 천리포·안흥항 / "대천·무창포·독산" → 독산해수욕장 / "서천·군산" 등
+       { id:"cheollipo", region:"태안·안흥", name:"천리포", fullName:"천리포해수욕장", addr:"충남 태안군 소원면", lat:36.80, lng:126.15, kmaNx:46, kmaNy:110, station:"DT_0067", stationName:"안흥", stationKm:12.0, heroPlace:"천리포해수욕장·태안", ysNote:"출처: 수협 조업정보알리미 (AIS + V-PASS). 유선배 캡처는 영목항~원산도 인근 해역 기준이며 천리포 전용 위치 데이터가 아닙니다." }
    - lat, lng: WGS84 좌표 (Open-Meteo 호출 + KMA 중계 Worker가 LCC로 격자 변환)
    - kmaNx, kmaNy: 기상청 단기예보 격자(참고값; Worker는 lat/lng를 받아 자동 계산, nx/ny 직접 파라미터는 400)
    - station: 국립해양조사원 조석관측소 코드 · stationName · stationKm(관측소까지 직선거리)
    - ysNote: 유선배 위치 캡처 안내(캡처가 특정 해역 기준임을 숨기지 않는다) */
 var NAMIKKO_SPOTS = [
   {
-    id: "yeongmok", region: "보령", name: "영목항", fullName: "영목항",
-    addr: "충남 보령시 오천면", lat: 36.3996, lng: 126.4267,
+    id: "yeongmok", region: "안면·영목·원산도", name: "영목항", fullName: "영목항",
+    addr: "충남 태안군 고남면", lat: 36.3996, lng: 126.4267,
     kmaNx: 50, kmaNy: 101,
     station: "DT_0025", stationName: "보령", stationKm: 5.4,
-    heroPlace: "영목항·대천항",
+    heroPlace: "영목항·안면도",
     ysNote: "출처: 수협 조업정보알리미 (AIS + V-PASS). 영목항~대천항 인근 해역 캡처 기준입니다."
   },
   {
-    id: "obongsan", region: "보령", name: "오봉산", fullName: "오봉산해수욕장",
+    id: "obongsan", region: "안면·영목·원산도", name: "오봉산", fullName: "오봉산해수욕장",
     addr: "충남 보령시 오천면 원산도", lat: 36.3680, lng: 126.3996,
     kmaNx: 50, kmaNy: 101,
     station: "DT_0025", stationName: "보령", stationKm: 8.8,
