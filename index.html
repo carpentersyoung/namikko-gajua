@@ -357,6 +357,13 @@
   .ys-slot b{font-size:18px}
   .ys-slot span{font-size:13px;color:var(--ink-soft);font-weight:700;line-height:1.5}
   .ys-img{width:100%;border-radius:14px;display:block}
+  /* v1.4.13 오늘 최신 박스 = 수협 조업정보알리미 바로가기 */
+  .ys-slot-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;height:100%;text-decoration:none;color:inherit}
+  .ys-slot-link b{color:var(--ink)}
+  .ys-today-link{display:block;position:relative;text-decoration:none;color:inherit;border-radius:14px;overflow:hidden}
+  .ys-slot .ys-cta,.ys-today-link .ys-cta{display:inline-flex;align-items:center;justify-content:center;margin-top:4px;padding:8px 15px;border-radius:999px;background:var(--navy);color:#ffffff;font-size:12.5px;font-weight:700;line-height:1.2;white-space:nowrap}
+  .ys-today-link .ys-cta{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);margin-top:0;background:rgba(11,42,69,.92);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+  .ys-slot-link:active,.ys-today-link:active{opacity:.9}
   .ys-dots{display:flex;justify-content:center;gap:7px;margin-top:10px}
   .ys-dot{width:10px;height:10px;border-radius:50%;border:0;background:#c3d2e0;cursor:pointer;padding:0}
   .ys-dot[aria-current="true"]{background:var(--orange)}
@@ -415,6 +422,8 @@
     .ys-time{background:rgba(255,255,255,.10);border-color:#fb923c;color:#fed7aa}
     .ys-time[aria-pressed="true"]{background:var(--orange);color:#ffffff}
     .ys-slot{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.25)}
+    .ys-slot .ys-cta,.ys-today-link .ys-cta{background:#2563eb;color:#ffffff}
+    .ys-today-link .ys-cta{box-shadow:0 2px 10px rgba(0,0,0,.5)}
     .car-tab{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.28);color:#e2e8f0}
     .car-tab[aria-selected="true"]{background:#2563eb;border-color:#60a5fa;color:#ffffff}
     .fc-tabs{border:1px solid rgba(255,255,255,.22);border-radius:14px;background:rgba(255,255,255,.07);padding:4px;gap:4px}
@@ -497,7 +506,7 @@
   <section aria-labelledby="secWx">
     <div class="sec-head">
       <h2 id="secWx">날씨 · 바람/파고</h2>
-      <span class="badge">v1.4.12</span>
+      <span class="badge">v1.4.13</span>
     </div>
     
     <p class="fc-overseas-label">해외 모델 전환 (기본: 유럽)</p>
@@ -537,7 +546,7 @@
     <p class="install-msg" id="installMsg" role="status" aria-live="polite"></p>
   </section>
 
-  <footer>나미꼬 가즈아! v1.4.12 · 출항 전 기상청 특보를 확인하세요.</footer>
+  <footer>나미꼬 가즈아! v1.4.13 · 출항 전 기상청 특보를 확인하세요.</footer>
 
 </div>
 
@@ -988,12 +997,25 @@ document.querySelectorAll("[data-donate]").forEach(function(b){b.addEventListene
   // 유선배 캐러셀: 오늘 최신/어제/그제/3일 전 x 10:00/14:00
   var labels=["오늘 최신","어제","그제","3일 전"];
   var view=document.getElementById("ysView"), tabsBox=document.getElementById("ysTabs"), dotsBox=document.getElementById("ysDots");
+  // 공식 앱 바로가기: 안드로이드는 intent(MAIN/LAUNCHER) 1탭 실행, 아이폰은 App Store, 그 외는 Play 웹
+  var ua=navigator.userAgent||"";
+  var isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var isAndroid=/Android/.test(ua);
+  // v1.4.13 오늘 최신 박스에서 쓰는 수협 조업정보알리미 링크 (상단 바로가기 버튼과 같은 주소)
+  var SUHYUP_PKG="kr.gmtc.suhyup.eyemobile", SUHYUP_IOS="1338696784";
+  var SUHYUP_INTENT="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=kr.gmtc.suhyup.eyemobile;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dkr.gmtc.suhyup.eyemobile;end";
+  function suhyupHref(){
+    if(isIOS) return "https://apps.apple.com/kr/app/id"+SUHYUP_IOS;
+    if(!isAndroid) return "https://play.google.com/store/apps/details?id="+SUHYUP_PKG;
+    return SUHYUP_INTENT;
+  }
   if(view&&tabsBox&&dotsBox){
     function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
     function md(d){return (d.getMonth()+1)+"월 "+d.getDate()+"일";}
     var today=new Date(); today.setHours(0,0,0,0);
     labels.forEach(function(label,i){
       var d=new Date(today.getTime()-i*86400000), dateStr=ymd(d);
+      var isToday=(i===0);
       var tab=document.createElement("button"); tab.type="button"; tab.className="ys-tab"; tab.setAttribute("role","tab");
       tab.setAttribute("aria-selected", i===0?"true":"false"); tab.textContent=label;
       tab.addEventListener("click",function(){view.scrollTo({left:i*view.clientWidth,behavior:"smooth"});});
@@ -1011,15 +1033,35 @@ document.querySelectorAll("[data-donate]").forEach(function(b){b.addEventListene
       card.querySelector(".ys-title").textContent=label;
       card.querySelector(".ys-date").textContent=md(d)+" ("+dateStr+")";
       var body=card.querySelector(".ys-body");
+      var seq=0;
       function show(t){
-        body.innerHTML='<div class="ys-slot"><b>캡처 대기</b><span>'+dateStr+' '+t.slice(0,2)+':'+t.slice(2)
-          +' 유선배 위치 캡처가 아직 없습니다.<br>captures/'+dateStr+'_'+t+'.png 파일을 넣으면 자동으로 표시됩니다.</span></div>';
+        var my=++seq, time=t.slice(0,2)+":"+t.slice(2);
+        if(isToday){
+          // 오늘 최신: 캡처가 아직 없어도, 캡처 이미지가 떠도 박스 전체가 수협 조업정보알리미로 가는 링크
+          body.innerHTML='<div class="ys-slot"><a class="ys-slot-link" href="'+suhyupHref()+'"><b>수협 조업정보알리미</b><span>눌러블믄 연결돼유</span><span class="ys-cta">수협 조업정보알리미에서 보기 →</span></a></div>';
+        }else{
+          body.innerHTML='<div class="ys-slot"><b>캡처 준비 중</b><span>'+dateStr+' '+time+' 유선배 위치 캡처가 아직 없습니다.</span></div>';
+        }
         var candidates=["captures/"+dateStr+"_"+t+".png", dateStr+"_"+t+".png", "captures/"+dateStr+".png", dateStr+".png"];
         (function tryNext(k){
           if(k>=candidates.length) return;
           var img=new Image();
-          img.onload=function(){ img.className="ys-img"; img.alt=label+" "+dateStr+" "+t.slice(0,2)+":"+t.slice(2)+" 유선배 위치 (수협 조업정보알리미)"; body.innerHTML=""; body.appendChild(img); };
-          img.onerror=function(){ tryNext(k+1); };
+          img.onload=function(){
+            if(my!==seq) return;
+            img.className="ys-img"; img.alt=label+" "+dateStr+" "+time+" 유선배 위치 (수협 조업정보알리미)";
+            body.innerHTML="";
+            if(isToday){
+              var a=document.createElement("a"); a.className="ys-today-link"; a.href=suhyupHref();
+              a.setAttribute("aria-label", label+" 유선배 위치 · 눌러블믄 연결돼유 · 수협 조업정보알리미 열기");
+              a.appendChild(img);
+              var cta=document.createElement("span"); cta.className="ys-cta"; cta.textContent="눌러블믄 연결돼유 →";
+              a.appendChild(cta);
+              body.appendChild(a);
+            }else{
+              body.appendChild(img);
+            }
+          };
+          img.onerror=function(){ if(my===seq) tryNext(k+1); };
           img.src=candidates[k];
         })(0);
       }
@@ -1043,9 +1085,6 @@ document.querySelectorAll("[data-donate]").forEach(function(b){b.addEventListene
     },{passive:true});
   }
   // 공식 앱 바로가기: 안드로이드는 intent(MAIN/LAUNCHER) 1탭 실행, 아이폰은 App Store, 그 외는 Play 웹
-  var ua=navigator.userAgent||"";
-  var isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-  var isAndroid=/Android/.test(ua);
   document.querySelectorAll("a[data-app-pkg]").forEach(function(a){
     if(isIOS){ a.href="https://apps.apple.com/kr/app/id"+a.getAttribute("data-app-ios"); }
     else if(!isAndroid){ a.href="https://play.google.com/store/apps/details?id="+a.getAttribute("data-app-pkg"); }
