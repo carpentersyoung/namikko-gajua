@@ -1072,6 +1072,7 @@ function namikkoSetSpot(id, scrollCenter){
     if (fcStatus) fcStatus.textContent = spot.fullName + " 앞바다(" + spot.lat + ", " + spot.lng + ") 예보를 불러오는 중입니다…";
     if (fcTables) fcTables.innerHTML = '<div class="fc-table"><div class="fc-empty">예보를 불러오는 중…</div></div>';
     if (sumMain) sumMain.textContent = "오늘 예보를 불러오는 중입니다.";
+    if (sumWx) sumWx.textContent = ""; /* 포인트 전환 직후 옛 포인트 수치가 남지 않게 */
     var dc = document.getElementById("departCheck"), dcIcon = document.getElementById("departIcon"),
         dcLabel = document.getElementById("departLabel"), dcDetail = document.getElementById("departDetail"),
         dcWarn = document.getElementById("departWarn");
