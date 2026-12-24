@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>나미꼬 가즈아! — 유선배 현황 · 물때 · 바다 날씨 · 앱 바로가기</title>
+<title>나미꼬 가즈아! — 실시간 배 위치 · 물때 · 바다 날씨 · 앱 바로가기</title>
 <meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b2a45">
@@ -368,6 +368,16 @@
   .ys-dot{width:10px;height:10px;border-radius:50%;border:0;background:#c3d2e0;cursor:pointer;padding:0}
   .ys-dot[aria-current="true"]{background:var(--orange)}
 
+  /* ---------- v1.5.2 실시간 배 위치 (VesselFinder 공식 임베드 · 영목항 고정 중심) ---------- */
+  .vf-wrap{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#dceaf7;box-shadow:0 4px 16px rgba(11,42,69,.08)}
+  .vf-frame{display:block;width:100%;height:450px;border:0;background:#dceaf7}
+  .vf-more{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;margin-top:10px;border-radius:999px;background:var(--navy);color:#f7f1e0;font-size:14px;font-weight:800;text-decoration:none}
+  .vf-more:active{opacity:.9}
+  .vf-foot{font-size:12px;color:var(--ink-soft);margin-top:8px;line-height:1.5}
+  @media (prefers-color-scheme: dark){.vf-wrap{background:#9ec3e0}}
+  .mode-note{margin:8px 2px 0;font-size:12.5px;color:var(--ink-soft)}
+  .mode-note .mini-link{color:var(--ink-soft);text-decoration:underline;text-underline-offset:2px}
+
   /* v1.3 타이포 슬림화: 본문 12~14px, 보조 11px, Bold는 핵심 숫자·배지·제목만 */
   body{font-size:14px;font-weight:400}
   .hero .date{font-size:12.5px;font-weight:500}
@@ -475,7 +485,7 @@
   <header class="hero">
     <div class="date" id="heroDate"></div>
     <h1>나미꼬 가즈아!</h1>
-    <div class="sub">유선배 현황 · 물때 · 바다 날씨 · 앱 바로가기</div>
+    <div class="sub">실시간 배 위치 · 물때 · 바다 날씨 · 앱 바로가기</div>
     <div class="where">지금 보는 곳 <strong id="heroPlace">영목항·안면도</strong><span class="hero-region" id="heroRegion">충남 태안군 고남면</span></div>
   </header>
 
@@ -485,9 +495,9 @@
     <div class="spot-tabs" id="spotTabs" role="tablist" aria-label="포인트 선택"></div>
   </nav>
 
-  <div class="mode-bar" role="group" aria-label="공식 앱 바로가기">
-    <div class="app-btns"><a class="app-btn" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=kr.co.avad.marineinfo;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dkr.co.avad.marineinfo;end" data-app-pkg="kr.co.avad.marineinfo" data-app-ios="1167870452"><span class="app-ico" aria-hidden="true">🛥</span>해로드<small>전자해도·조석</small></a><a class="app-btn" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=kr.gmtc.e_navandroidapp;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dkr.gmtc.e_navandroidapp;end" data-app-pkg="kr.gmtc.e_navandroidapp" data-app-ios="1593360255"><span class="app-ico" aria-hidden="true">🧭</span>바다내비<small>해양안전</small></a><a class="app-btn" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=kr.gmtc.suhyup.eyemobile;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dkr.gmtc.suhyup.eyemobile;end" data-app-pkg="kr.gmtc.suhyup.eyemobile" data-app-ios="1338696784"><span class="app-ico" aria-hidden="true">🐟</span>수협<br>조업정보알리미<small>유선배 위치</small></a></div>
-    <p style="margin:8px 2px 0;font-size:12.5px;color:var(--ink-soft)">해도·유선배 위치는 공식 앱에서 확인하세요. 앱이 없으면 Google Play로 연결됩니다.</p>
+  <div class="mode-bar" role="group" aria-label="공식 앱·VesselFinder 바로가기">
+    <div class="app-btns"><a class="app-btn" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=kr.co.avad.marineinfo;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dkr.co.avad.marineinfo;end" data-app-pkg="kr.co.avad.marineinfo" data-app-ios="1167870452"><span class="app-ico" aria-hidden="true">🛥</span>해로드<small>전자해도·조석</small></a><a class="app-btn" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=kr.gmtc.e_navandroidapp;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dkr.gmtc.e_navandroidapp;end" data-app-pkg="kr.gmtc.e_navandroidapp" data-app-ios="1593360255"><span class="app-ico" aria-hidden="true">🧭</span>바다내비<small>해양안전</small></a><a class="app-btn" href="https://www.vesselfinder.com/?zoom=12&amp;lat=36.3996&amp;lon=126.4267" target="_blank" rel="noopener"><span class="app-ico" aria-hidden="true">🚢</span>VesselFinder<small>실시간 배 위치</small></a></div>
+    <p class="mode-note">해도·해양안전은 공식 앱에서 확인하세요. 앱이 없으면 Google Play로 연결됩니다. <a class="mini-link" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=kr.gmtc.suhyup.eyemobile;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dkr.gmtc.suhyup.eyemobile;end" data-app-pkg="kr.gmtc.suhyup.eyemobile" data-app-ios="1338696784">수협 조업정보알리미 앱(선택)</a></p>
   </div>
 
   <!-- 오늘 하루 요약 -->
@@ -511,14 +521,15 @@
   </section>
 
 
-  <!-- 최근 3일 유선배 위치 -->
-  <section aria-labelledby="secYuseon">
-    <div class="sec-head"><h2 id="secYuseon">최근 3일 유선배 위치</h2><span class="badge">좌우로 밀어 보기</span></div>
-    <p class="sec-desc" id="ysNote">출처: 수협 조업정보알리미 (AIS + V-PASS). 영목항~대천항 인근 해역 캡처 기준입니다.</p>
-    <div class="ys-tabs" id="ysTabs" role="tablist" aria-label="유선배 위치 날짜"></div>
-    <div class="ys-view" id="ysView" aria-label="유선배 위치 카드"></div>
-    <div class="ys-dots" id="ysDots"></div>
-    
+  <!-- 실시간 배 위치 (VesselFinder 공식 임베드 — 영목항 고정 중심, v1.5.2) -->
+  <section aria-labelledby="secVessel">
+    <div class="sec-head"><h2 id="secVessel">🚢 실시간 배 위치</h2><span class="badge">VesselFinder</span></div>
+    <p class="sec-desc" id="vfNote">VesselFinder 공식 라이브 지도 · 영목항(충남 태안 안면도) 중심 고정 · 다른 포인트를 골라도 지도 중심은 영목항 기준입니다.</p>
+    <div class="vf-wrap">
+      <iframe class="vf-frame" src="map-yeongmok.html" title="VesselFinder — 영목항 실시간 선박 위치 지도" allowfullscreen></iframe>
+    </div>
+    <a class="vf-more" href="https://www.vesselfinder.com/?zoom=12&amp;lat=36.3996&amp;lon=126.4267" target="_blank" rel="noopener">VesselFinder에서 크게 보기 <span aria-hidden="true">→</span></a>
+    <p class="vf-foot">선박 위치는 VesselFinder(AIS) 실시간 정보입니다. 지도·로고·출처 표기는 VesselFinder 공식 임베드 그대로 표시합니다.</p>
   </section>
 
   <!-- 물때·조위 (국립해양조사원 조석예보 실데이터, 포인트별 관측소 자동 전환 — v1.5.1) -->
@@ -549,7 +560,7 @@
   <section aria-labelledby="secWx">
     <div class="sec-head">
       <h2 id="secWx">날씨 · 바람/파고</h2>
-      <span class="badge">v1.5.1</span>
+      <span class="badge">v1.5.2</span>
     </div>
     
     <p class="fc-overseas-label">해외 모델 전환 (기본: 유럽)</p>
@@ -589,7 +600,7 @@
     <p class="install-msg" id="installMsg" role="status" aria-live="polite"></p>
   </section>
 
-  <footer>나미꼬 가즈아! v1.5.1 · 출항 전 기상청 특보를 확인하세요.</footer>
+  <footer>나미꼬 가즈아! v1.5.2 · 출항 전 기상청 특보를 확인하세요.</footer>
 
 </div>
 
@@ -756,8 +767,7 @@ function namikkoSetSpot(id, scrollCenter){
   if (hp) hp.textContent = spot.heroPlace;
   var hr = document.getElementById("heroRegion");
   if (hr) hr.textContent = spot.addr;
-  var yn = document.getElementById("ysNote");
-  if (yn) yn.textContent = spot.ysNote;
+  /* v1.5.2: 유선배 캡처 섹션 → VesselFinder 실시간 지도(영목항 고정)로 교체, 포인트별 ysNote 갱신 없음 */
   var td = document.getElementById("tideSpotDesc");
   if (td) td.textContent = "조석관측소: " + spot.stationName + "(" + spot.station + ") · " + spot.fullName + "에서 약 " + spot.stationKm + "km (가장 가까운 국립해양조사원 관측소)" + (spot.tideSea === "east" ? " · 동해안은 조차가 작아 서해 7물때식은 적용하지 않습니다." : "");
   var st = document.getElementById("sumTitle");
@@ -1236,97 +1246,10 @@ document.querySelectorAll("[data-donate]").forEach(function(b){b.addEventListene
 
 <script>
 (function(){
-  // 유선배 캐러셀: 오늘 최신/어제/그제/3일 전 x 10:00/14:00
-  var labels=["오늘 최신","어제","그제","3일 전"];
-  var view=document.getElementById("ysView"), tabsBox=document.getElementById("ysTabs"), dotsBox=document.getElementById("ysDots");
   // 공식 앱 바로가기: 안드로이드는 intent(MAIN/LAUNCHER) 1탭 실행, 아이폰은 App Store, 그 외는 Play 웹
   var ua=navigator.userAgent||"";
   var isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   var isAndroid=/Android/.test(ua);
-  // v1.4.13 오늘 최신 박스에서 쓰는 수협 조업정보알리미 링크 (상단 바로가기 버튼과 같은 주소)
-  var SUHYUP_PKG="kr.gmtc.suhyup.eyemobile", SUHYUP_IOS="1338696784";
-  var SUHYUP_INTENT="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=kr.gmtc.suhyup.eyemobile;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dkr.gmtc.suhyup.eyemobile;end";
-  function suhyupHref(){
-    if(isIOS) return "https://apps.apple.com/kr/app/id"+SUHYUP_IOS;
-    if(!isAndroid) return "https://play.google.com/store/apps/details?id="+SUHYUP_PKG;
-    return SUHYUP_INTENT;
-  }
-  if(view&&tabsBox&&dotsBox){
-    function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
-    function md(d){return (d.getMonth()+1)+"월 "+d.getDate()+"일";}
-    var today=new Date(); today.setHours(0,0,0,0);
-    labels.forEach(function(label,i){
-      var d=new Date(today.getTime()-i*86400000), dateStr=ymd(d);
-      var isToday=(i===0);
-      var tab=document.createElement("button"); tab.type="button"; tab.className="ys-tab"; tab.setAttribute("role","tab");
-      tab.setAttribute("aria-selected", i===0?"true":"false"); tab.textContent=label;
-      tab.addEventListener("click",function(){view.scrollTo({left:i*view.clientWidth,behavior:"smooth"});});
-      tabsBox.appendChild(tab);
-      var dot=document.createElement("button"); dot.type="button"; dot.className="ys-dot";
-      dot.setAttribute("aria-label",label+"로 이동"); dot.setAttribute("aria-current", i===0?"true":"false");
-      dot.addEventListener("click",function(){view.scrollTo({left:i*view.clientWidth,behavior:"smooth"});});
-      dotsBox.appendChild(dot);
-      var card=document.createElement("div"); card.className="ys-card";
-      card.innerHTML='<div class="ys-head"><div><span class="ys-title"></span> <span class="ys-date"></span></div>'
-        +'<div class="ys-times" role="group" aria-label="캡처 시간">'
-        +'<button type="button" class="ys-time" data-t="1000" aria-pressed="true">10:00</button>'
-        +'<button type="button" class="ys-time" data-t="1400" aria-pressed="false">14:00</button></div></div>'
-        +'<div class="ys-body"></div>';
-      card.querySelector(".ys-title").textContent=label;
-      card.querySelector(".ys-date").textContent=md(d)+" ("+dateStr+")";
-      var body=card.querySelector(".ys-body");
-      var seq=0;
-      function show(t){
-        var my=++seq, time=t.slice(0,2)+":"+t.slice(2);
-        if(isToday){
-          // 오늘 최신: 캡처가 아직 없어도, 캡처 이미지가 떠도 박스 전체가 수협 조업정보알리미로 가는 링크
-          body.innerHTML='<div class="ys-slot"><a class="ys-slot-link" href="'+suhyupHref()+'"><b>수협 조업정보알리미</b><span>오늘 유선배 위치 캡처 준비 전</span><span class="ys-cta">눌러블믄 연결돼유 →</span></a></div>';
-        }else{
-          body.innerHTML='<div class="ys-slot"><b>캡처 준비 중</b><span>'+dateStr+' '+time+' 유선배 위치 캡처가 아직 없습니다.</span></div>';
-        }
-        var candidates=["captures/"+dateStr+"_"+t+".png", dateStr+"_"+t+".png", "captures/"+dateStr+".png", dateStr+".png"];
-        (function tryNext(k){
-          if(k>=candidates.length) return;
-          var img=new Image();
-          img.onload=function(){
-            if(my!==seq) return;
-            img.className="ys-img"; img.alt=label+" "+dateStr+" "+time+" 유선배 위치 (수협 조업정보알리미)";
-            body.innerHTML="";
-            if(isToday){
-              var a=document.createElement("a"); a.className="ys-today-link"; a.href=suhyupHref();
-              a.setAttribute("aria-label", label+" 유선배 위치 · 눌러블믄 연결돼유 · 수협 조업정보알리미 열기");
-              a.appendChild(img);
-              var cta=document.createElement("span"); cta.className="ys-cta"; cta.textContent="눌러블믄 연결돼유 →";
-              a.appendChild(cta);
-              body.appendChild(a);
-            }else{
-              body.appendChild(img);
-            }
-          };
-          img.onerror=function(){ if(my===seq) tryNext(k+1); };
-          img.src=candidates[k];
-        })(0);
-      }
-      card.querySelectorAll(".ys-time").forEach(function(btn){
-        btn.addEventListener("click",function(){
-          card.querySelectorAll(".ys-time").forEach(function(b){b.setAttribute("aria-pressed", b===btn?"true":"false");});
-          show(btn.getAttribute("data-t"));
-        });
-      });
-      show("1000");
-      view.appendChild(card);
-    });
-    var timer=null;
-    view.addEventListener("scroll",function(){
-      clearTimeout(timer);
-      timer=setTimeout(function(){
-        var i=Math.max(0,Math.min(3,Math.round(view.scrollLeft/Math.max(1,view.clientWidth))));
-        tabsBox.querySelectorAll(".ys-tab").forEach(function(t,j){t.setAttribute("aria-selected", j===i?"true":"false");});
-        dotsBox.querySelectorAll(".ys-dot").forEach(function(t,j){t.setAttribute("aria-current", j===i?"true":"false");});
-      },80);
-    },{passive:true});
-  }
-  // 공식 앱 바로가기: 안드로이드는 intent(MAIN/LAUNCHER) 1탭 실행, 아이폰은 App Store, 그 외는 Play 웹
   document.querySelectorAll("a[data-app-pkg]").forEach(function(a){
     if(isIOS){ a.href="https://apps.apple.com/kr/app/id"+a.getAttribute("data-app-ios"); }
     else if(!isAndroid){ a.href="https://play.google.com/store/apps/details?id="+a.getAttribute("data-app-pkg"); }

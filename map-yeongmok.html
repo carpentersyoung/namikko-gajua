@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VesselFinder — 영목항 실시간 선박 위치</title>
+<!--
+  v1.5.2 실시간 배 위치 지도 (영목항 고정 중심)
+  - VesselFinder 공식 무료 임베드 코드 그대로 사용 (브랜딩·출처 표기 유지, 데이터 추출/재배포 없음).
+  - aismap.js가 document.write로 iframe을 만드므로, 앱 메인 페이지와 분리된 이 전용 페이지를 iframe으로 감싼다.
+  - latitude/longitude/zoom/names/store_position=false 는 공식 임베드 안내 기준값 그대로 둔다.
+  - 페이지 주소(location.href)가 VesselFinder 측 ra 값으로 전달되므로 이 파일은 반드시 공개 주소(GitHub Pages)에서 열어야 한다.
+-->
+<style>
+  html,body{margin:0;padding:0;background:#dceaf7;overflow:hidden}
+  body{min-height:400px}
+</style>
+</head>
+<body>
+<script type="text/javascript">
+var width="100%";
+var height="450";
+var latitude="36.3996";
+var longitude="126.4267";
+var zoom="12";
+var names=true;
+var store_position=false;
+</script>
+<script type="text/javascript" src="https://www.vesselfinder.com/aismap.js"></script>
+<noscript>
+  <p style="margin:0;padding:16px;font:14px/1.5 sans-serif;color:#14212e;text-align:center">
+    VesselFinder 지도를 보려면 JavaScript를 켜 주세요.<br>
+    <a href="https://www.vesselfinder.com/?zoom=12&amp;lat=36.3996&amp;lon=126.4267" target="_blank" rel="noopener">VesselFinder에서 직접 열기</a>
+  </p>
+</noscript>
+</body>
+</html>
