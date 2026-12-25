@@ -90,6 +90,59 @@ html, body {
 }
 .refresh-btn:active { transform: scale(0.97); }
 .refresh-btn[disabled] { opacity: 0.55; }
+.fmt-tabs {
+  display: inline-flex;
+  background: var(--card);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+.fmt-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.fmt-tab.active {
+  background: var(--fill);
+  color: var(--text);
+}
+.vid-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 5px;
+  margin-right: 5px;
+  vertical-align: middle;
+  background: rgba(91,155,255,0.16);
+  color: #8FC0FF;
+}
+.vid-tag.long {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+.more-btn {
+  appearance: none;
+  width: 100%;
+  border: none;
+  background: var(--fill);
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 9px 10px;
+  border-radius: var(--radius-inner);
+  cursor: pointer;
+  margin-top: 2px;
+}
+.more-btn:active { opacity: 0.7; }
 
 .section-head {
   display: flex;
@@ -357,7 +410,17 @@ html, body {
 
   <div class="section-head">
     <h2>유튜브 3채널</h2>
-    <span>채널별 평균·누적 비교</span>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <div class="fmt-tabs" id="fmtTabs">
+        <button type="button" class="fmt-tab active" data-fmt="all">전체</button>
+        <button type="button" class="fmt-tab" data-fmt="shorts">쇼츠</button>
+        <button type="button" class="fmt-tab" data-fmt="long">롱폼</button>
+      </div>
+      <div class="fmt-tabs" id="sortTabs">
+        <button type="button" class="fmt-tab active" data-sort="views">조회순</button>
+        <button type="button" class="fmt-tab" data-sort="latest">최신순</button>
+      </div>
+    </div>
   </div>
   <section class="yt-grid" id="ytGrid"></section>
 
@@ -402,16 +465,36 @@ function esc(s) {
   })[c]);
 }
 
+let currentData = null;
+let currentFmt = "all";
+let currentSort = "views";
+const expandedSet = new Set();
+const DEFAULT_SHOW = 5;
+
 function render(data) {
   if (!data) return;
+  currentData = data;
   document.getElementById("measuredAt").textContent = formatTime(data.measured_at);
 
   const channels = [...(data.channels || [])].map(ch => {
-    const vids = [...(ch.videos || [])].sort((a, b) => (b.views || 0) - (a.views || 0));
+    const rawVids = [...(ch.videos || [])].map((v, idx) => ({
+      ...v,
+      format: v.format || "shorts",
+      _idx: idx
+    }));
+    const vids = rawVids
+      .filter(v => currentFmt === "all" || v.format === currentFmt)
+      .sort((a, b) => {
+        if (currentSort === "latest") {
+          if (a.published_at && b.published_at) return new Date(b.published_at) - new Date(a.published_at);
+          return a._idx - b._idx;
+        }
+        return (b.views || 0) - (a.views || 0);
+      });
     const sumViews = vids.reduce((s, v) => s + (Number(v.views) || 0), 0);
     const avgViews = vids.length ? Math.round(sumViews / vids.length) : 0;
     const sumLikes = vids.reduce((s, v) => s + (Number(v.likes) || 0), 0);
-    return { ...ch, videos: vids, sumViews, avgViews, sumLikes };
+    return { ...ch, videos: vids, totalAll: rawVids.length, sumViews, avgViews, sumLikes };
   }).sort((a, b) => b.avgViews - a.avgViews);
 
   const maxAvg = Math.max(1, ...channels.map(c => c.avgViews));
@@ -422,16 +505,30 @@ function render(data) {
       ? "구독 비공개"
       : `구독 ${fmt(ch.subscribers)}`;
 
-    const videoRows = ch.videos.map(v => {
-      const url = v.video_id ? `https://www.youtube.com/shorts/${encodeURIComponent(v.video_id)}` : "#";
+    const isExp = expandedSet.has(ch.handle);
+    const visible = isExp ? ch.videos : ch.videos.slice(0, DEFAULT_SHOW);
+    const hiddenCount = Math.max(0, ch.videos.length - DEFAULT_SHOW);
+
+    const videoRows = visible.length ? visible.map(v => {
+      const isLong = v.format === "long";
+      const url = v.video_id
+        ? (isLong
+          ? `https://www.youtube.com/watch?v=${encodeURIComponent(v.video_id)}`
+          : `https://www.youtube.com/shorts/${encodeURIComponent(v.video_id)}`)
+        : "#";
+      const badge = `<span class="vid-tag ${isLong ? "long" : ""}">${isLong ? "롱폼" : "쇼츠"}</span>`;
       return `<a class="vid-row" href="${url}" target="_blank" rel="noopener">
-        <span class="vid-title">${esc(v.title)}</span>
+        <span class="vid-title">${badge}${esc(v.title)}</span>
         <span class="vid-nums">
           <div class="vid-views">${fmt(v.views)}</div>
           <div class="vid-likes">좋아요 ${fmt(v.likes)}</div>
         </span>
       </a>`;
-    }).join("");
+    }).join("") : `<div style="font-size:12px;color:var(--faint);padding:8px 2px;">아직 ${currentFmt === "long" ? "롱폼" : "쇼츠"} 영상이 없어요</div>`;
+
+    const moreBtn = hiddenCount > 0
+      ? `<button type="button" class="more-btn" data-handle="${esc(ch.handle)}">${isExp ? "접기 ▴" : `더 보기 (+${hiddenCount}편) ▾`}</button>`
+      : "";
 
     return `<article class="ch-card">
       <div class="ch-head">
@@ -463,9 +560,17 @@ function render(data) {
           <div class="bar-fill" style="width:${pct}%;background:${color}"></div>
         </div>
       </div>
-      <div class="videos">${videoRows}</div>
+      <div class="videos">${videoRows}${moreBtn}</div>
     </article>`;
   }).join("");
+
+  document.querySelectorAll(".more-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const h = btn.getAttribute("data-handle");
+      if (expandedSet.has(h)) expandedSet.delete(h); else expandedSet.add(h);
+      render(currentData);
+    });
+  });
 
   const shops = [...(data.tistory_shops || [])].sort((a, b) => a.shop_number - b.shop_number);
   document.getElementById("blogGrid").innerHTML = shops.map(s => {
@@ -501,6 +606,22 @@ async function loadStats() {
   refreshBtn.textContent = "새로고침";
 }
 refreshBtn.addEventListener("click", loadStats);
+document.querySelectorAll(".fmt-tab[data-fmt]").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".fmt-tab[data-fmt]").forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    currentFmt = tab.getAttribute("data-fmt");
+    render(currentData);
+  });
+});
+document.querySelectorAll(".fmt-tab[data-sort]").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".fmt-tab[data-sort]").forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    currentSort = tab.getAttribute("data-sort");
+    render(currentData);
+  });
+});
 document.addEventListener("visibilitychange", () => { if (!document.hidden) loadStats(); });
 loadStats();
 </script>
