@@ -1,0 +1,16 @@
+{
+  "name": "채널·블로그 비교판",
+  "short_name": "성과비교판",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0F1115",
+  "theme_color": "#0F1115",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "measured_at": "2026-12-25T22:30:34+09:00",
+  "timezone": "Asia/Seoul",
+  "channels": [
+    {
+      "handle": "@justagewell",
+      "topic": "은퇴·노후·생활",
+      "subscribers": 5,
+      "status": "ok",
+      "videos": [
+        {
+          "video_id": "XK-ELyZwbZ8",
+          "title": "서랍 속 양말 다 버리고, 똑같은 양말 7켤레로 통일하세요",
+          "views": 278,
+          "likes": 0,
+          "status": "ok",
+          "note": ""
+        },
+        {
+          "video_id": "-dl_Rv4Hbfs",
+          "title": "60세 넘으면 현관 매트부터 버리세요 (이유가 있습니다)",
+          "views": 883,
+          "likes": 5,
+          "status": "ok",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "handle": "@돈이닿는곳",
+      "topic": "세계경제·생활비·기업·투자",
+      "subscribers": 1,
+      "status": "ok",
+      "videos": [
+        {
+          "video_id": "xdoQVDTGb74",
+          "title": "연금저축·IRP 12월 31일 마감, 최대 148만 5천 원 환급",
+          "views": 31,
+          "likes": 0,
+          "status": "ok",
+          "note": ""
+        },
+        {
+          "video_id": "md1eiBndIBw",
+          "title": "내년 코스피 전망 / 미국 반도체 통제 파장",
+          "views": 203,
+          "likes": 1,
+          "status": "ok",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "handle": "@세상돌아가는꼴tv",
+      "topic": "연예·사회 이슈·사건사고",
+      "subscribers": null,
+      "status": "public_count_not_shown",
+      "videos": [
+        {
+          "video_id": "NpDaA8ILPns",
+          "title": "성심당 임신부 프리패스, 연말엔 동반 입장 중단?",
+          "views": 955,
+          "likes": 9,
+          "status": "ok",
+          "note": ""
+        },
+        {
+          "video_id": "TtFYqOBeG4M",
+          "title": "청담 영상",
+          "views": 1233,
+          "likes": 1,
+          "status": "ok",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "tistory_shops": [
+    {
+      "shop_number": 1,
+      "title": "나미꼬의 실전 노트",
+      "topic": "임대·세금·지원금·자동차·생활비",
+      "today_visitors": 1,
+      "total_visitors": 74,
+      "status": "ok"
+    },
+    {
+      "shop_number": 2,
+      "title": "나미꼬의 AI 실전노트",
+      "topic": "AI",
+      "today_visitors": 1,
+      "total_visitors": 4,
+      "status": "ok"
+    },
+    {
+      "shop_number": 3,
+      "title": "나미꼬의 고정비 노트",
+      "topic": "고정비",
+      "today_visitors": 0,
+      "total_visitors": 0,
+      "status": "ok"
+    },
+    {
+      "shop_number": 4,
+      "title": "나미꼬의 은퇴 노트",
+      "topic": "은퇴·노후",
+      "today_visitors": 0,
+      "total_visitors": 0,
+      "status": "ok"
+    },
+    {
+      "shop_number": 5,
+      "title": "나미꼬의 자동차 노트",
+      "topic": "자동차",
+      "today_visitors": 0,
+      "total_visitors": 0,
+      "status": "ok"
+    }
+  ]
+}

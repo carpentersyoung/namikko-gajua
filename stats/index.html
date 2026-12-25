@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F1115">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>채널·블로그 비교판</title>
+<style>
+:root {
+  --ground: #0F1115;
+  --card: #181B21;
+  --fill: rgba(255,255,255,0.065);
+  --text: #F4F5F7;
+  --quiet: #A9B0BC;
+  --faint: #78808D;
+  --amber: #FFB547;
+  --amber-bg: rgba(255,181,71,0.14);
+  --green: #4BD285;
+  --green-bg: rgba(75,210,133,0.14);
+  --yt-1: #5B9BFF;
+  --yt-2: #F59E0B;
+  --yt-3: #34D399;
+  --radius-card: 20px;
+  --radius-inner: 12px;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: calc(18px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.title-group h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--quiet);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+}
+.refresh-btn {
+  appearance: none;
+  border: none;
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 14px;
+  height: 44px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.refresh-btn:active { transform: scale(0.97); }
+.refresh-btn[disabled] { opacity: 0.55; }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 22px 2px 10px;
+}
+.section-head:first-of-type { margin-top: 4px; }
+.section-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.section-head span {
+  font-size: 12px;
+  color: var(--quiet);
+}
+
+.yt-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 720px) {
+  .yt-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.ch-card {
+  background: var(--card);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.ch-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ch-name-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.ch-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.ch-handle {
+  font-size: 15px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ch-topic {
+  font-size: 12px;
+  color: var(--quiet);
+  margin-top: 3px;
+}
+.ch-sub-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--quiet);
+  background: var(--fill);
+  padding: 4px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ch-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.metric-box {
+  background: var(--fill);
+  border-radius: var(--radius-inner);
+  padding: 10px 12px;
+}
+.metric-label {
+  font-size: 11px;
+  color: var(--quiet);
+}
+.metric-val {
+  margin-top: 2px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.metric-unit {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--quiet);
+  margin-left: 2px;
+}
+.bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.bar-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--quiet);
+}
+.bar-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--fill);
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 260ms ease-out;
+}
+.videos {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 2px;
+}
+.vid-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: var(--radius-inner);
+  background: var(--fill);
+  text-decoration: none;
+  color: inherit;
+  min-height: 44px;
+  transition: opacity 120ms ease-out;
+}
+.vid-row:active { opacity: 0.72; }
+.vid-title {
+  font-size: 12.5px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-width: 0;
+  flex: 1;
+}
+.vid-nums {
+  text-align: right;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.vid-views {
+  font-size: 13px;
+  font-weight: 700;
+}
+.vid-likes {
+  font-size: 11px;
+  color: var(--quiet);
+  margin-top: 1px;
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (min-width: 720px) {
+  .blog-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+.blog-card {
+  background: var(--card);
+  border-radius: var(--radius-card);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+}
+.blog-card:active { opacity: 0.78; }
+.blog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.blog-num {
+  font-size: 13px;
+  font-weight: 700;
+}
+.status-pill {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.status-ok { color: var(--green); background: var(--green-bg); }
+.status-wait { color: var(--amber); background: var(--amber-bg); }
+.blog-topic {
+  font-size: 11.5px;
+  color: var(--quiet);
+  line-height: 1.3;
+  margin-top: 2px;
+}
+.blog-nums {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 4px;
+}
+.blog-today {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.blog-today small {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--quiet);
+  margin-left: 2px;
+}
+.blog-total {
+  font-size: 12px;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+.foot-note {
+  margin-top: 20px;
+  font-size: 11.5px;
+  color: var(--faint);
+  text-align: center;
+  line-height: 1.5;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="title-group">
+      <h1>채널·블로그 비교판</h1>
+      <div class="meta">
+        <span class="live-dot"></span>
+        <span id="measuredAt">불러오는 중...</span>
+      </div>
+    </div>
+    <button class="refresh-btn" id="refreshBtn" type="button">새로고침</button>
+  </header>
+
+  <div class="section-head">
+    <h2>유튜브 3채널</h2>
+    <span>채널별 평균·누적 비교</span>
+  </div>
+  <section class="yt-grid" id="ytGrid"></section>
+
+  <div class="section-head">
+    <h2>티스토리 1~5호점</h2>
+    <span>호점별 오늘·누적 방문</span>
+  </div>
+  <section class="blog-grid" id="blogGrid"></section>
+
+  <p class="foot-note">2시간마다 자동 갱신 · AI 한도 0% · 영상이나 블로그 카드를 누르면 바로 열려요</p>
+</div>
+
+<script>
+const COLOR_MAP = {
+  "@세상돌아가는꼴tv": "var(--yt-1)",
+  "@justagewell": "var(--yt-2)",
+  "@돈이닿는곳": "var(--yt-3)"
+};
+const SHOP_URLS = {
+  1: "https://namikko-note.tistory.com/",
+  2: "https://namikko-ai.tistory.com/",
+  3: "https://namikko-save.tistory.com/",
+  4: "https://namikko-senior.tistory.com/",
+  5: "https://namikko-car.tistory.com/"
+};
+
+function fmt(n) {
+  if (n === null || n === undefined || Number.isNaN(n)) return "-";
+  return Number(n).toLocaleString("ko-KR");
+}
+
+function formatTime(iso) {
+  if (!iso) return "측정 시각 없음";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")} 기준`;
+}
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[c]);
+}
+
+function render(data) {
+  if (!data) return;
+  document.getElementById("measuredAt").textContent = formatTime(data.measured_at);
+
+  const channels = [...(data.channels || [])].map(ch => {
+    const vids = [...(ch.videos || [])].sort((a, b) => (b.views || 0) - (a.views || 0));
+    const sumViews = vids.reduce((s, v) => s + (Number(v.views) || 0), 0);
+    const avgViews = vids.length ? Math.round(sumViews / vids.length) : 0;
+    const sumLikes = vids.reduce((s, v) => s + (Number(v.likes) || 0), 0);
+    return { ...ch, videos: vids, sumViews, avgViews, sumLikes };
+  }).sort((a, b) => b.avgViews - a.avgViews);
+
+  const maxAvg = Math.max(1, ...channels.map(c => c.avgViews));
+  document.getElementById("ytGrid").innerHTML = channels.map(ch => {
+    const color = COLOR_MAP[ch.handle] || "#fff";
+    const pct = Math.max(4, Math.round((ch.avgViews / maxAvg) * 100));
+    const subLabel = ch.subscribers === null || ch.subscribers === undefined
+      ? "구독 비공개"
+      : `구독 ${fmt(ch.subscribers)}`;
+
+    const videoRows = ch.videos.map(v => {
+      const url = v.video_id ? `https://www.youtube.com/shorts/${encodeURIComponent(v.video_id)}` : "#";
+      return `<a class="vid-row" href="${url}" target="_blank" rel="noopener">
+        <span class="vid-title">${esc(v.title)}</span>
+        <span class="vid-nums">
+          <div class="vid-views">${fmt(v.views)}</div>
+          <div class="vid-likes">좋아요 ${fmt(v.likes)}</div>
+        </span>
+      </a>`;
+    }).join("");
+
+    return `<article class="ch-card">
+      <div class="ch-head">
+        <div style="min-width:0">
+          <div class="ch-name-row">
+            <span class="ch-dot" style="background:${color}"></span>
+            <span class="ch-handle">${esc(ch.handle)}</span>
+          </div>
+          <div class="ch-topic">${esc(ch.topic)}</div>
+        </div>
+        <span class="ch-sub-badge">${esc(subLabel)}</span>
+      </div>
+      <div class="ch-metrics">
+        <div class="metric-box">
+          <div class="metric-label">편당 평균</div>
+          <div class="metric-val">${fmt(ch.avgViews)}<span class="metric-unit">회</span></div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">${ch.videos.length}편 누적</div>
+          <div class="metric-val">${fmt(ch.sumViews)}<span class="metric-unit">회</span></div>
+        </div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-row">
+          <span>편당 평균 비교</span>
+          <span>좋아요 ${fmt(ch.sumLikes)}</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${pct}%;background:${color}"></div>
+        </div>
+      </div>
+      <div class="videos">${videoRows}</div>
+    </article>`;
+  }).join("");
+
+  const shops = [...(data.tistory_shops || [])].sort((a, b) => a.shop_number - b.shop_number);
+  document.getElementById("blogGrid").innerHTML = shops.map(s => {
+    const isOk = s.status === "ok";
+    const url = SHOP_URLS[s.shop_number] || "#";
+    return `<a class="blog-card" href="${url}" target="_blank" rel="noopener">
+      <div>
+        <div class="blog-top">
+          <span class="blog-num">${esc(s.shop_number)}호점</span>
+          <span class="status-pill ${isOk ? "status-ok" : "status-wait"}">${isOk ? "정상" : "세션대기"}</span>
+        </div>
+        <div class="blog-topic">${esc(s.topic)}</div>
+      </div>
+      <div class="blog-nums">
+        <div class="blog-today">${fmt(s.today_visitors)}<small>오늘</small></div>
+        <div class="blog-total">누적 ${fmt(s.total_visitors)}</div>
+      </div>
+    </a>`;
+  }).join("");
+}
+
+const refreshBtn = document.getElementById("refreshBtn");
+async function loadStats() {
+  refreshBtn.disabled = true;
+  refreshBtn.textContent = "갱신 중";
+  try {
+    const res = await fetch(`./live_stats.json?t=${Date.now()}`, { cache: "no-store" });
+    if (res.ok) render(await res.json());
+  } catch (e) {
+    document.getElementById("measuredAt").textContent = "불러오기 실패 — 다시 눌러 주세요";
+  }
+  refreshBtn.disabled = false;
+  refreshBtn.textContent = "새로고침";
+}
+refreshBtn.addEventListener("click", loadStats);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) loadStats(); });
+loadStats();
+</script>
+</body>
+</html>
