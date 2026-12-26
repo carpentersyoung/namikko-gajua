@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-27T05:50:36+09:00",
+  "measured_at": "2026-12-27T06:50:50+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -12,7 +12,7 @@
         {
           "video_id": "sOrw7hhG0Ik",
           "title": "물건을 못 버리는 진짜 이유는 아까움이 아닙니다",
-          "views": 883,
+          "views": 1009,
           "likes": 3,
           "format": "shorts",
           "format_status": "ok",
@@ -42,7 +42,7 @@
         {
           "video_id": "XK-ELyZwbZ8",
           "title": "서랍 속 양말 다 버리고, 똑같은 양말 7켤레로 통일하세요",
-          "views": 1150,
+          "views": 1151,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
@@ -90,7 +90,7 @@
         {
           "video_id": "xdoQVDTGb74",
           "title": "연금저축·IRP 12월 31일 마감, 최대 148만 5천 원 환급",
-          "views": 856,
+          "views": 850,
           "likes": 3,
           "format": "shorts",
           "format_status": "ok",
@@ -118,7 +118,7 @@
         {
           "video_id": "7VLfa359xtU",
           "title": "없던 꽃병이 '그날 봤던 것'으로 기억된다면",
-          "views": 353,
+          "views": 360,
           "likes": 0,
           "format": "shorts",
           "format_status": "ok",
