@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-27T00:49:20+09:00",
+  "measured_at": "2026-12-27T01:49:31+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -12,7 +12,7 @@
         {
           "video_id": "sOrw7hhG0Ik",
           "title": "물건을 못 버리는 진짜 이유는 아까움이 아닙니다",
-          "views": 427,
+          "views": 510,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
@@ -22,7 +22,7 @@
         {
           "video_id": "ZiJRRHKGrwQ",
           "title": "밤에 화장실 갈 때, 불부터 켜세요",
-          "views": 146,
+          "views": 163,
           "likes": 3,
           "format": "shorts",
           "format_status": "ok",
@@ -118,7 +118,7 @@
         {
           "video_id": "7VLfa359xtU",
           "title": "없던 꽃병이 '그날 봤던 것'으로 기억된다면",
-          "views": 17,
+          "views": 186,
           "likes": 0,
           "format": "shorts",
           "format_status": "ok",
@@ -148,7 +148,7 @@
         {
           "video_id": "l1RdTx0F7Ss",
           "title": "장나라, 200억 기부하고 내 집 대출은 23년 만에 갚았다",
-          "views": 1290,
+          "views": 1299,
           "likes": 44,
           "format": "shorts",
           "format_status": "ok",
