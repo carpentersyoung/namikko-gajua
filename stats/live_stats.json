@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-27T07:51:04+09:00",
+  "measured_at": "2026-12-27T08:51:21+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -12,8 +12,8 @@
         {
           "video_id": "sOrw7hhG0Ik",
           "title": "물건을 못 버리는 진짜 이유는 아까움이 아닙니다",
-          "views": 1126,
-          "likes": 3,
+          "views": 1165,
+          "likes": 4,
           "format": "shorts",
           "format_status": "ok",
           "status": "ok",
@@ -22,7 +22,7 @@
         {
           "video_id": "ZiJRRHKGrwQ",
           "title": "밤에 화장실 갈 때, 불부터 켜세요",
-          "views": 218,
+          "views": 253,
           "likes": 3,
           "format": "shorts",
           "format_status": "ok",
@@ -128,7 +128,7 @@
         {
           "video_id": "Wy3c32nSHKs",
           "title": "눈도 안 오는데, 왜 제설차가 먼저 나올까요?",
-          "views": 630,
+          "views": 641,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
