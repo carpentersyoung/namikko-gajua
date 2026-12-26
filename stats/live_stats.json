@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-26T18:47:50+09:00",
+  "measured_at": "2026-12-26T19:48:24+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -9,6 +9,16 @@
       "subscribers": 5,
       "status": "ok",
       "videos": [
+        {
+          "video_id": "sOrw7hhG0Ik",
+          "title": "물건을 못 버리는 진짜 이유는 아까움이 아닙니다",
+          "views": 16,
+          "likes": 0,
+          "format": "shorts",
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
+        },
         {
           "video_id": "ZiJRRHKGrwQ",
           "title": "밤에 화장실 갈 때, 불부터 켜세요",
@@ -22,7 +32,7 @@
         {
           "video_id": "oycNiTlY1oM",
           "title": "오래된 속옷, 언제 바꿔야 할까? 6개월~1년보다 신호가 먼저",
-          "views": 34,
+          "views": 29,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
@@ -106,9 +116,19 @@
       "status": "ok",
       "videos": [
         {
+          "video_id": "7VLfa359xtU",
+          "title": "없던 꽃병이 '그날 봤던 것'으로 기억된다면",
+          "views": 1,
+          "likes": 0,
+          "format": "shorts",
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
+        },
+        {
           "video_id": "Wy3c32nSHKs",
           "title": "눈도 안 오는데, 왜 제설차가 먼저 나올까요?",
-          "views": 619,
+          "views": 625,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
