@@ -1,25 +1,41 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-26T18:36:26+09:00",
+  "measured_at": "2026-12-26T18:47:50+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
       "handle": "@justagewell",
-      "channel_id": "UC6xKPvjR7-uIy9ytn8Doy9g",
-      "label": "은퇴·노후·생활",
+      "topic": "은퇴·노후·생활",
       "subscribers": 5,
-      "total_views": 2047,
-      "video_count": 4,
+      "status": "ok",
       "videos": [
+        {
+          "video_id": "ZiJRRHKGrwQ",
+          "title": "밤에 화장실 갈 때, 불부터 켜세요",
+          "views": 113,
+          "likes": 2,
+          "format": "shorts",
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
+        },
+        {
+          "video_id": "oycNiTlY1oM",
+          "title": "오래된 속옷, 언제 바꿔야 할까? 6개월~1년보다 신호가 먼저",
+          "views": 34,
+          "likes": 1,
+          "format": "shorts",
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
+        },
         {
           "video_id": "XK-ELyZwbZ8",
           "title": "서랍 속 양말 다 버리고, 똑같은 양말 7켤레로 통일하세요",
           "views": 1150,
           "likes": 1,
-          "comments": 0,
-          "duration_sec": 41,
-          "published_at": "2026-12-25T10:12:16Z",
           "format": "shorts",
+          "format_status": "ok",
           "status": "ok",
           "note": ""
         },
@@ -28,34 +44,8 @@
           "title": "60세 넘으면 현관 매트부터 버리세요 (이유가 있습니다)",
           "views": 886,
           "likes": 5,
-          "comments": 0,
-          "duration_sec": 50,
-          "published_at": "2026-12-22T10:16:08Z",
           "format": "shorts",
-          "status": "ok",
-          "note": ""
-        },
-        {
-          "video_id": "ZiJRRHKGrwQ",
-          "title": "밤에 화장실 갈 때, 불부터 켜세요",
-          "views": 92,
-          "likes": 2,
-          "comments": 0,
-          "duration_sec": 27,
-          "published_at": "2026-12-26T04:47:35Z",
-          "format": "shorts",
-          "status": "ok",
-          "note": ""
-        },
-        {
-          "video_id": "oycNiTlY1oM",
-          "title": "오래된 속옷, 언제 바꿔야 할까? 6개월~1년보다 신호가 먼저",
-          "views": 29,
-          "likes": 1,
-          "comments": 0,
-          "duration_sec": 39,
-          "published_at": "2026-12-25T14:45:09Z",
-          "format": "shorts",
+          "format_status": "ok",
           "status": "ok",
           "note": ""
         }
@@ -63,21 +53,27 @@
     },
     {
       "handle": "@돈이닿는곳",
-      "channel_id": "UCfAfzPqMG2fpIgaMrquvIRQ",
-      "label": "돈·경제·세테크",
+      "topic": "세계경제·생활비·기업·투자",
       "subscribers": 2,
-      "total_views": 1319,
-      "video_count": 4,
+      "status": "ok",
       "videos": [
+        {
+          "video_id": "DJA8VYnRet0",
+          "title": "모르는 자동이체, 끊기 전에 이름부터 확인하세요",
+          "views": 6,
+          "likes": 0,
+          "format": "shorts",
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
+        },
         {
           "video_id": "ODi5iblhvYY",
           "title": "12월 31일 지나면 차값 오른다 — 하이브리드 100만·전기차 193만",
           "views": 1208,
           "likes": 1,
-          "comments": 0,
-          "duration_sec": 40,
-          "published_at": "2026-12-25T15:46:38Z",
           "format": "shorts",
+          "format_status": "ok",
           "status": "ok",
           "note": ""
         },
@@ -86,10 +82,8 @@
           "title": "연금저축·IRP 12월 31일 마감, 최대 148만 5천 원 환급",
           "views": 657,
           "likes": 2,
-          "comments": 0,
-          "duration_sec": 36,
-          "published_at": "2026-12-25T12:36:51Z",
           "format": "shorts",
+          "format_status": "ok",
           "status": "ok",
           "note": ""
         },
@@ -98,22 +92,8 @@
           "title": "내년 코스피 전망 / 미국 반도체 통제 파장",
           "views": 209,
           "likes": 1,
-          "comments": 0,
-          "duration_sec": 66,
-          "published_at": "2026-12-23T14:23:31Z",
           "format": "shorts",
-          "status": "ok",
-          "note": ""
-        },
-        {
-          "video_id": "DJA8VYnRet0",
-          "title": "모르는 자동이체, 끊기 전에 이름부터 확인하세요",
-          "views": 6,
-          "likes": 0,
-          "comments": 0,
-          "duration_sec": 28,
-          "published_at": "2026-12-26T04:43:54Z",
-          "format": "shorts",
+          "format_status": "ok",
           "status": "ok",
           "note": ""
         }
@@ -121,21 +101,27 @@
     },
     {
       "handle": "@세상돌아가는꼴tv",
-      "channel_id": "UChKcIZCzFQ1b30tJJ-POH0g",
-      "label": "이슈·사건·실화",
+      "topic": "연예·사회 이슈·사건사고",
       "subscribers": 1,
-      "total_views": 4943,
-      "video_count": 5,
+      "status": "ok",
       "videos": [
+        {
+          "video_id": "Wy3c32nSHKs",
+          "title": "눈도 안 오는데, 왜 제설차가 먼저 나올까요?",
+          "views": 619,
+          "likes": 1,
+          "format": "shorts",
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
+        },
         {
           "video_id": "VBcJNtKZKJk",
           "title": "최태원→노소영 9,440억, 크리스마스 이브에 전액 완납",
           "views": 1357,
           "likes": 22,
-          "comments": 0,
-          "duration_sec": 53,
-          "published_at": "2026-12-25T19:02:34Z",
           "format": "shorts",
+          "format_status": "ok",
           "status": "ok",
           "note": ""
         },
@@ -144,10 +130,8 @@
           "title": "장나라, 200억 기부하고 내 집 대출은 23년 만에 갚았다",
           "views": 1279,
           "likes": 43,
-          "comments": 4,
-          "duration_sec": 51,
-          "published_at": "2026-12-25T14:19:46Z",
           "format": "shorts",
+          "format_status": "ok",
           "status": "ok",
           "note": ""
         },
@@ -156,10 +140,8 @@
           "title": "성심당 임신부 프리패스, 연말엔 동반 입장 중단?",
           "views": 1273,
           "likes": 10,
-          "comments": 0,
-          "duration_sec": 38,
-          "published_at": "2026-12-25T09:10:43Z",
           "format": "shorts",
+          "format_status": "ok",
           "status": "ok",
           "note": ""
         },
@@ -168,22 +150,8 @@
           "title": "청담 영상",
           "views": 1243,
           "likes": 1,
-          "comments": 1,
-          "duration_sec": 35,
-          "published_at": "2026-12-23T14:27:49Z",
           "format": "shorts",
-          "status": "ok",
-          "note": ""
-        },
-        {
-          "video_id": "Wy3c32nSHKs",
-          "title": "눈도 안 오는데, 왜 제설차가 먼저 나올까요?",
-          "views": 612,
-          "likes": 1,
-          "comments": 0,
-          "duration_sec": 27,
-          "published_at": "2026-12-26T04:40:35Z",
-          "format": "shorts",
+          "format_status": "ok",
           "status": "ok",
           "note": ""
         }
@@ -195,8 +163,8 @@
       "shop_number": 1,
       "title": "나미꼬의 실전 노트",
       "topic": "임대·세금·지원금·자동차·생활비",
-      "today_visitors": 0,
-      "total_visitors": 82,
+      "today_visitors": 1,
+      "total_visitors": 83,
       "status": "ok",
       "url": "https://namikko-note.tistory.com",
       "posts": [
@@ -266,8 +234,8 @@
       "shop_number": 3,
       "title": "나미꼬의 고정비 노트",
       "topic": "고정비",
-      "today_visitors": 1,
-      "total_visitors": 1,
+      "today_visitors": 2,
+      "total_visitors": 2,
       "status": "ok",
       "url": "https://namikko-save.tistory.com",
       "posts": [
@@ -282,8 +250,8 @@
       "shop_number": 4,
       "title": "나미꼬의 은퇴 노트",
       "topic": "은퇴·노후",
-      "today_visitors": 1,
-      "total_visitors": 1,
+      "today_visitors": 2,
+      "total_visitors": 2,
       "status": "ok",
       "url": "https://namikko-senior.tistory.com",
       "posts": [
@@ -298,8 +266,8 @@
       "shop_number": 5,
       "title": "나미꼬의 자동차 노트",
       "topic": "자동차",
-      "today_visitors": 1,
-      "total_visitors": 1,
+      "today_visitors": 2,
+      "total_visitors": 2,
       "status": "ok",
       "url": "https://namikko-car.tistory.com",
       "posts": [
@@ -309,6 +277,48 @@
           "pub_date": "12.26"
         }
       ]
+    }
+  ],
+  "posts": [
+    {
+      "shop_number": 1,
+      "shop_title": "나미꼬의 실전 노트",
+      "title": "통신비 미환급금 조회: 스마트초이스에서 해지·번호이동 뒤 남은 돈 확인하는 법",
+      "url": "https://namikko-note.tistory.com/12",
+      "pub_date": "Sat, 26 Dec 2026 14:16:27 +0900",
+      "status": "ok"
+    },
+    {
+      "shop_number": 2,
+      "shop_title": "나미꼬의 AI 실전노트",
+      "title": null,
+      "url": null,
+      "pub_date": null,
+      "status": "empty_feed"
+    },
+    {
+      "shop_number": 3,
+      "shop_title": "나미꼬의 고정비 노트",
+      "title": "2027년 앞두고 바로 줄이는 월 고정비 5가지 — 통신비·구독·보험, 얼마 아끼는지 계산해 봤어요",
+      "url": "https://namikko-save.tistory.com/1",
+      "pub_date": "Sat, 26 Dec 2026 14:22:49 +0900",
+      "status": "ok"
+    },
+    {
+      "shop_number": 4,
+      "shop_title": "나미꼬의 은퇴 노트",
+      "title": "국민연금·기초연금 받기 전에 꼭 확인할 건강보험 피부양자 기준 — 2027년에도 소득 2,000만·재산 5.4억 그대로",
+      "url": "https://namikko-senior.tistory.com/1",
+      "pub_date": "Sat, 26 Dec 2026 14:28:57 +0900",
+      "status": "ok"
+    },
+    {
+      "shop_number": 5,
+      "shop_title": "나미꼬의 자동차 노트",
+      "title": "12월 31일 지나면 차값 오른다 — 하이브리드 100만·전기차 세제 혜택·보조금 기준 총정리",
+      "url": "https://namikko-car.tistory.com/1",
+      "pub_date": "Sat, 26 Dec 2026 14:34:34 +0900",
+      "status": "ok"
     }
   ],
   "naver_blog": {
@@ -346,6 +356,5 @@
         "pub_date": "12.14"
       }
     ]
-  },
-  "source": "youtube_data_api_v3"
+  }
 }
