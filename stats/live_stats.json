@@ -1,18 +1,18 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-27T02:49:51+09:00",
+  "measured_at": "2026-12-27T03:50:16+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
       "handle": "@justagewell",
       "topic": "은퇴·노후·생활",
-      "subscribers": 7,
+      "subscribers": 8,
       "status": "ok",
       "videos": [
         {
           "video_id": "sOrw7hhG0Ik",
           "title": "물건을 못 버리는 진짜 이유는 아까움이 아닙니다",
-          "views": 603,
+          "views": 694,
           "likes": 2,
           "format": "shorts",
           "format_status": "ok",
@@ -22,7 +22,7 @@
         {
           "video_id": "ZiJRRHKGrwQ",
           "title": "밤에 화장실 갈 때, 불부터 켜세요",
-          "views": 163,
+          "views": 183,
           "likes": 3,
           "format": "shorts",
           "format_status": "ok",
@@ -42,7 +42,7 @@
         {
           "video_id": "XK-ELyZwbZ8",
           "title": "서랍 속 양말 다 버리고, 똑같은 양말 7켤레로 통일하세요",
-          "views": 1150,
+          "views": 1151,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
@@ -52,7 +52,7 @@
         {
           "video_id": "-dl_Rv4Hbfs",
           "title": "60세 넘으면 현관 매트부터 버리세요 (이유가 있습니다)",
-          "views": 886,
+          "views": 887,
           "likes": 5,
           "format": "shorts",
           "format_status": "ok",
@@ -80,7 +80,7 @@
         {
           "video_id": "ODi5iblhvYY",
           "title": "12월 31일 지나면 차값 오른다 — 하이브리드 100만·전기차 193만",
-          "views": 1208,
+          "views": 1201,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
@@ -90,7 +90,7 @@
         {
           "video_id": "xdoQVDTGb74",
           "title": "연금저축·IRP 12월 31일 마감, 최대 148만 5천 원 환급",
-          "views": 769,
+          "views": 850,
           "likes": 3,
           "format": "shorts",
           "format_status": "ok",
@@ -138,7 +138,7 @@
         {
           "video_id": "VBcJNtKZKJk",
           "title": "최태원→노소영 9,440억, 크리스마스 이브에 전액 완납",
-          "views": 1365,
+          "views": 1379,
           "likes": 22,
           "format": "shorts",
           "format_status": "ok",
@@ -183,8 +183,8 @@
       "shop_number": 1,
       "title": "나미꼬의 실전 노트",
       "topic": "임대·세금·지원금·자동차·생활비",
-      "today_visitors": 0,
-      "total_visitors": 83,
+      "today_visitors": 1,
+      "total_visitors": 84,
       "status": "ok",
       "url": "https://namikko-note.tistory.com",
       "posts": [
@@ -254,8 +254,8 @@
       "shop_number": 3,
       "title": "나미꼬의 고정비 노트",
       "topic": "고정비",
-      "today_visitors": 0,
-      "total_visitors": 2,
+      "today_visitors": 1,
+      "total_visitors": 3,
       "status": "ok",
       "url": "https://namikko-save.tistory.com",
       "posts": [
@@ -270,8 +270,8 @@
       "shop_number": 4,
       "title": "나미꼬의 은퇴 노트",
       "topic": "은퇴·노후",
-      "today_visitors": 0,
-      "total_visitors": 2,
+      "today_visitors": 1,
+      "total_visitors": 3,
       "status": "ok",
       "url": "https://namikko-senior.tistory.com",
       "posts": [
@@ -286,8 +286,8 @@
       "shop_number": 5,
       "title": "나미꼬의 자동차 노트",
       "topic": "자동차",
-      "today_visitors": 0,
-      "total_visitors": 2,
+      "today_visitors": 1,
+      "total_visitors": 3,
       "status": "ok",
       "url": "https://namikko-car.tistory.com",
       "posts": [
@@ -303,9 +303,9 @@
     {
       "shop_number": 1,
       "shop_title": "나미꼬의 실전 노트",
-      "title": "통신비 미환급금 조회: 스마트초이스에서 해지·번호이동 뒤 남은 돈 확인하는 법",
-      "url": "https://namikko-note.tistory.com/12",
-      "pub_date": "Sat, 26 Dec 2026 14:16:27 +0900",
+      "title": "2027년 앞두고 바로 줄이는 월 고정비 5가지 — 통신비·구독·보험, 얼마 아끼는지 계산해 봤어요",
+      "url": "https://namikko-note.tistory.com/13",
+      "pub_date": "Sun, 27 Dec 2026 03:25:39 +0900",
       "status": "ok"
     },
     {
@@ -319,10 +319,10 @@
     {
       "shop_number": 3,
       "shop_title": "나미꼬의 고정비 노트",
-      "title": "2027년 앞두고 바로 줄이는 월 고정비 5가지 — 통신비·구독·보험, 얼마 아끼는지 계산해 봤어요",
-      "url": "https://namikko-save.tistory.com/1",
-      "pub_date": "Sat, 26 Dec 2026 14:22:49 +0900",
-      "status": "ok"
+      "title": null,
+      "url": null,
+      "pub_date": null,
+      "status": "empty_feed"
     },
     {
       "shop_number": 4,
