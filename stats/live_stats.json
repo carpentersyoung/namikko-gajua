@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-26T21:49:33+09:00",
+  "measured_at": "2026-12-26T22:49:01+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -15,44 +15,29 @@
           "views": 42,
           "likes": 0,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_metric_unavailable",
-          "note": "Public page request failed (HTTPError). Title is from the public feed; Shorts page title unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "ZiJRRHKGrwQ",
           "title": "밤에 화장실 갈 때, 불부터 켜세요",
-          "views": 113,
-          "likes": 2,
+          "views": 146,
+          "likes": 3,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_metric_unavailable",
-          "note": "Public page request failed (HTTPError). Title is from the public feed; Shorts page title unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "oycNiTlY1oM",
           "title": "오래된 속옷, 언제 바꿔야 할까? 6개월~1년보다 신호가 먼저",
-          "views": 29,
+          "views": 39,
           "likes": 1,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_metric_unavailable",
-          "note": "Public page request failed (HTTPError). Title is from the public feed; Shorts page title unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "XK-ELyZwbZ8",
@@ -60,14 +45,9 @@
           "views": 1150,
           "likes": 1,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_metric_unavailable",
-          "note": "Public page request failed (HTTPError). Title is from the public feed; Shorts page title unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "-dl_Rv4Hbfs",
@@ -75,14 +55,9 @@
           "views": 886,
           "likes": 5,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_metric_unavailable",
-          "note": "Public page request failed (HTTPError). Title is from the public feed; Shorts page title unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         }
       ]
     },
@@ -98,14 +73,9 @@
           "views": 6,
           "likes": 0,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_metric_unavailable",
-          "note": "Public page request failed (HTTPError). Title is from the public feed; Shorts page title unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "ODi5iblhvYY",
@@ -113,14 +83,9 @@
           "views": 1208,
           "likes": 1,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_metric_unavailable",
-          "note": "Public page request failed (HTTPError). Title is from the public feed; Shorts page title unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "xdoQVDTGb74",
@@ -128,14 +93,9 @@
           "views": 657,
           "likes": 2,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_metric_unavailable",
-          "note": "Public page request failed (HTTPError). Title is from the public feed; Shorts page title unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "md1eiBndIBw",
@@ -143,14 +103,9 @@
           "views": 209,
           "likes": 1,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_metric_unavailable",
-          "note": "Public page request failed (HTTPError). Title is from the public feed; Shorts page title unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         }
       ]
     },
@@ -166,29 +121,19 @@
           "views": 17,
           "likes": 0,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_metric_unavailable",
-          "note": "Public page request failed (HTTPError). Title is from the public feed; Shorts page title unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "Wy3c32nSHKs",
           "title": "눈도 안 오는데, 왜 제설차가 먼저 나올까요?",
-          "views": 619,
+          "views": 628,
           "likes": 1,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_metric_unavailable",
-          "note": "Public page request failed (HTTPError). Title is from the public feed; Shorts page title unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "VBcJNtKZKJk",
@@ -196,14 +141,9 @@
           "views": 1357,
           "likes": 22,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_metric_unavailable",
-          "note": "Public page request failed (HTTPError). Title is from the public feed; Shorts page title unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "l1RdTx0F7Ss",
@@ -211,29 +151,19 @@
           "views": 1290,
           "likes": 44,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_metric_unavailable",
-          "note": "Public page request failed (HTTPError). Title is from the public feed; Shorts page title unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "NpDaA8ILPns",
           "title": "성심당 임신부 프리패스, 연말엔 동반 입장 중단?",
-          "views": 1273,
+          "views": 1275,
           "likes": 10,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_metric_unavailable",
-          "note": "Public page request failed (HTTPError). Title is from the public feed; Shorts page title unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "TtFYqOBeG4M",
@@ -241,14 +171,9 @@
           "views": 1243,
           "likes": 1,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_metric_unavailable",
-          "note": "Public page request failed (HTTPError). Title is from the public feed; Shorts page title unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         }
       ]
     }
