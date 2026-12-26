@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-26T19:48:24+09:00",
+  "measured_at": "2026-12-26T20:48:21+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -12,7 +12,7 @@
         {
           "video_id": "sOrw7hhG0Ik",
           "title": "물건을 못 버리는 진짜 이유는 아까움이 아닙니다",
-          "views": 16,
+          "views": 42,
           "likes": 0,
           "format": "shorts",
           "format_status": "ok",
@@ -112,13 +112,13 @@
     {
       "handle": "@세상돌아가는꼴tv",
       "topic": "연예·사회 이슈·사건사고",
-      "subscribers": 1,
+      "subscribers": 2,
       "status": "ok",
       "videos": [
         {
           "video_id": "7VLfa359xtU",
           "title": "없던 꽃병이 '그날 봤던 것'으로 기억된다면",
-          "views": 1,
+          "views": 17,
           "likes": 0,
           "format": "shorts",
           "format_status": "ok",
@@ -128,7 +128,7 @@
         {
           "video_id": "Wy3c32nSHKs",
           "title": "눈도 안 오는데, 왜 제설차가 먼저 나올까요?",
-          "views": 625,
+          "views": 619,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
@@ -148,8 +148,8 @@
         {
           "video_id": "l1RdTx0F7Ss",
           "title": "장나라, 200억 기부하고 내 집 대출은 23년 만에 갚았다",
-          "views": 1279,
-          "likes": 43,
+          "views": 1290,
+          "likes": 44,
           "format": "shorts",
           "format_status": "ok",
           "status": "ok",
