@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-27T03:50:16+09:00",
+  "measured_at": "2026-12-27T04:50:20+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -12,8 +12,8 @@
         {
           "video_id": "sOrw7hhG0Ik",
           "title": "물건을 못 버리는 진짜 이유는 아까움이 아닙니다",
-          "views": 694,
-          "likes": 2,
+          "views": 779,
+          "likes": 3,
           "format": "shorts",
           "format_status": "ok",
           "status": "ok",
@@ -22,7 +22,7 @@
         {
           "video_id": "ZiJRRHKGrwQ",
           "title": "밤에 화장실 갈 때, 불부터 켜세요",
-          "views": 183,
+          "views": 218,
           "likes": 3,
           "format": "shorts",
           "format_status": "ok",
@@ -32,7 +32,7 @@
         {
           "video_id": "oycNiTlY1oM",
           "title": "오래된 속옷, 언제 바꿔야 할까? 6개월~1년보다 신호가 먼저",
-          "views": 39,
+          "views": 40,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
@@ -42,7 +42,7 @@
         {
           "video_id": "XK-ELyZwbZ8",
           "title": "서랍 속 양말 다 버리고, 똑같은 양말 7켤레로 통일하세요",
-          "views": 1151,
+          "views": 1150,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
@@ -118,7 +118,7 @@
         {
           "video_id": "7VLfa359xtU",
           "title": "없던 꽃병이 '그날 봤던 것'으로 기억된다면",
-          "views": 186,
+          "views": 353,
           "likes": 0,
           "format": "shorts",
           "format_status": "ok",
