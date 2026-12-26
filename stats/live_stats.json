@@ -152,7 +152,60 @@
       "topic": "임대·세금·지원금·자동차·생활비",
       "today_visitors": 0,
       "total_visitors": 82,
-      "status": "ok"
+      "status": "ok",
+      "url": "https://namikko-note.tistory.com",
+      "posts": [
+        {
+          "title": "통신비 미환급금 조회: 스마트초이스에서 해지·번호이동 뒤 남은 돈 확인하는 법",
+          "url": "https://namikko-note.tistory.com/12",
+          "pub_date": "12.26"
+        },
+        {
+          "title": "2026 에너지바우처 잔액조회: 복지로에서 남은 난방비 지원금 보는 법",
+          "url": "https://namikko-note.tistory.com/11",
+          "pub_date": "12.25"
+        },
+        {
+          "title": "자동차 검사기간 전 90일·후 31일, 내 차 만료일로 첫날·마지막 날·과태료 시작일 계산하기",
+          "url": "https://namikko-note.tistory.com/10",
+          "pub_date": "12.24"
+        },
+        {
+          "title": "미국주식 양도세: 12/30 06시 정규장 마감",
+          "url": "https://namikko-note.tistory.com/9",
+          "pub_date": "12.23"
+        },
+        {
+          "title": "임대보증금 일부보증 계산법: 공시가 145% 적용 예시",
+          "url": "https://namikko-note.tistory.com/8",
+          "pub_date": "12.19"
+        },
+        {
+          "title": "렌트홈 임대차계약 신고, 체결일부터 3개월",
+          "url": "https://namikko-note.tistory.com/7",
+          "pub_date": "12.18"
+        },
+        {
+          "title": "노란우산 추가납입: 12월 31일 전에 내 공제 한도 확인하기",
+          "url": "https://namikko-note.tistory.com/6",
+          "pub_date": "12.15"
+        },
+        {
+          "title": "문의",
+          "url": "https://namikko-note.tistory.com/pages/contact",
+          "pub_date": "12.15"
+        },
+        {
+          "title": "개인정보처리방침",
+          "url": "https://namikko-note.tistory.com/pages/privacy",
+          "pub_date": "12.15"
+        },
+        {
+          "title": "소개",
+          "url": "https://namikko-note.tistory.com/pages/about",
+          "pub_date": "12.15"
+        }
+      ]
     },
     {
       "shop_number": 2,
@@ -160,7 +213,9 @@
       "topic": "AI",
       "today_visitors": 3,
       "total_visitors": 10,
-      "status": "ok"
+      "status": "ok",
+      "url": "https://namikko-ai.tistory.com",
+      "posts": []
     },
     {
       "shop_number": 3,
@@ -168,7 +223,15 @@
       "topic": "고정비",
       "today_visitors": 1,
       "total_visitors": 1,
-      "status": "ok"
+      "status": "ok",
+      "url": "https://namikko-save.tistory.com",
+      "posts": [
+        {
+          "title": "2027년 앞두고 바로 줄이는 월 고정비 5가지 — 통신비·구독·보험, 얼마 아끼는지 계산해 봤어요",
+          "url": "https://namikko-save.tistory.com/1",
+          "pub_date": "12.26"
+        }
+      ]
     },
     {
       "shop_number": 4,
@@ -176,7 +239,15 @@
       "topic": "은퇴·노후",
       "today_visitors": 1,
       "total_visitors": 1,
-      "status": "ok"
+      "status": "ok",
+      "url": "https://namikko-senior.tistory.com",
+      "posts": [
+        {
+          "title": "국민연금·기초연금 받기 전에 꼭 확인할 건강보험 피부양자 기준 — 2027년에도 소득 2,000만·재산 5.4억 그대로",
+          "url": "https://namikko-senior.tistory.com/1",
+          "pub_date": "12.26"
+        }
+      ]
     },
     {
       "shop_number": 5,
@@ -184,7 +255,15 @@
       "topic": "자동차",
       "today_visitors": 1,
       "total_visitors": 1,
-      "status": "ok"
+      "status": "ok",
+      "url": "https://namikko-car.tistory.com",
+      "posts": [
+        {
+          "title": "12월 31일 지나면 차값 오른다 — 하이브리드 100만·전기차 세제 혜택·보조금 기준 총정리",
+          "url": "https://namikko-car.tistory.com/1",
+          "pub_date": "12.26"
+        }
+      ]
     }
   ]
 }

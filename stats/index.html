@@ -316,27 +316,66 @@ html, body {
 
 .blog-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: 1fr;
+  gap: 12px;
 }
 @media (min-width: 720px) {
   .blog-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+.blog-posts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 8px;
+}
+.blog-post-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-inner);
+  background: var(--fill);
+  text-decoration: none;
+  color: inherit;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.blog-post-row:active { opacity: 0.72; }
+.blog-post-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.blog-post-date {
+  font-size: 11px;
+  color: var(--quiet);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .blog-card {
   background: var(--card);
   border-radius: var(--radius-card);
-  padding: 14px;
+  padding: 15px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: 10px;
   min-width: 0;
-  text-decoration: none;
   color: inherit;
 }
-.blog-card:active { opacity: 0.78; }
+.blog-head-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.blog-head-link:active { opacity: 0.76; }
 .blog-top {
   display: flex;
   align-items: center;
@@ -344,7 +383,7 @@ html, body {
   gap: 6px;
 }
 .blog-num {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
 }
 .status-pill {
@@ -426,7 +465,7 @@ html, body {
 
   <div class="section-head">
     <h2>티스토리 1~5호점</h2>
-    <span>호점별 오늘·누적 방문</span>
+    <span>최신순 · 누르면 바로 열려요</span>
   </div>
   <section class="blog-grid" id="blogGrid"></section>
 
@@ -572,24 +611,52 @@ function render(data) {
     });
   });
 
+  const expandedBlogSet = window._expandedBlogSet || (window._expandedBlogSet = new Set());
+  const BLOG_DEFAULT_SHOW = 3;
   const shops = [...(data.tistory_shops || [])].sort((a, b) => a.shop_number - b.shop_number);
   document.getElementById("blogGrid").innerHTML = shops.map(s => {
     const isOk = s.status === "ok";
-    const url = SHOP_URLS[s.shop_number] || "#";
-    return `<a class="blog-card" href="${url}" target="_blank" rel="noopener">
-      <div>
+    const url = s.url || SHOP_URLS[s.shop_number] || "#";
+    const posts = Array.isArray(s.posts) ? s.posts : [];
+    const key = `shop-${s.shop_number}`;
+    const isExp = expandedBlogSet.has(key);
+    const visible = isExp ? posts : posts.slice(0, BLOG_DEFAULT_SHOW);
+    const hiddenCount = Math.max(0, posts.length - BLOG_DEFAULT_SHOW);
+
+    const postRows = visible.length
+      ? visible.map(p => `<a class="blog-post-row" href="${esc(p.url || url)}" target="_blank" rel="noopener">
+          <span class="blog-post-title">${esc(p.title)}</span>
+          <span class="blog-post-date">${esc(p.pub_date || "")}</span>
+        </a>`).join("")
+      : `<div style="font-size:12px;color:var(--faint);padding:4px 2px;">아직 공개 글이 없어요</div>`;
+
+    const moreBtn = hiddenCount > 0
+      ? `<button type="button" class="more-btn blog-more-btn" data-shop="${esc(key)}">${isExp ? "접기 ▴" : `더 보기 (+${hiddenCount}편) ▾`}</button>`
+      : "";
+
+    return `<article class="blog-card">
+      <a class="blog-head-link" href="${esc(url)}" target="_blank" rel="noopener">
         <div class="blog-top">
-          <span class="blog-num">${esc(s.shop_number)}호점</span>
+          <span class="blog-num">${esc(s.shop_number)}호점 · ${posts.length}편</span>
           <span class="status-pill ${isOk ? "status-ok" : "status-wait"}">${isOk ? "정상" : "세션대기"}</span>
         </div>
         <div class="blog-topic">${esc(s.topic)}</div>
-      </div>
-      <div class="blog-nums">
-        <div class="blog-today">${fmt(s.today_visitors)}<small>오늘</small></div>
-        <div class="blog-total">누적 ${fmt(s.total_visitors)}</div>
-      </div>
-    </a>`;
+        <div class="blog-nums">
+          <div class="blog-today">${fmt(s.today_visitors)}<small>오늘</small></div>
+          <div class="blog-total">누적 ${fmt(s.total_visitors)}</div>
+        </div>
+      </a>
+      <div class="blog-posts">${postRows}${moreBtn}</div>
+    </article>`;
   }).join("");
+
+  document.querySelectorAll(".blog-more-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const k = btn.getAttribute("data-shop");
+      if (expandedBlogSet.has(k)) expandedBlogSet.delete(k); else expandedBlogSet.add(k);
+      render(currentData);
+    });
+  });
 }
 
 const refreshBtn = document.getElementById("refreshBtn");
