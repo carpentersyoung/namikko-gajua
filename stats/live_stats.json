@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-26T22:49:01+09:00",
+  "measured_at": "2026-12-26T23:49:05+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -12,8 +12,8 @@
         {
           "video_id": "sOrw7hhG0Ik",
           "title": "물건을 못 버리는 진짜 이유는 아까움이 아닙니다",
-          "views": 42,
-          "likes": 0,
+          "views": 301,
+          "likes": 1,
           "format": "shorts",
           "format_status": "ok",
           "status": "ok",
@@ -42,7 +42,7 @@
         {
           "video_id": "XK-ELyZwbZ8",
           "title": "서랍 속 양말 다 버리고, 똑같은 양말 7켤레로 통일하세요",
-          "views": 1150,
+          "views": 1152,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
@@ -70,7 +70,7 @@
         {
           "video_id": "DJA8VYnRet0",
           "title": "모르는 자동이체, 끊기 전에 이름부터 확인하세요",
-          "views": 6,
+          "views": 14,
           "likes": 0,
           "format": "shorts",
           "format_status": "ok",
@@ -90,8 +90,8 @@
         {
           "video_id": "xdoQVDTGb74",
           "title": "연금저축·IRP 12월 31일 마감, 최대 148만 5천 원 환급",
-          "views": 657,
-          "likes": 2,
+          "views": 816,
+          "likes": 3,
           "format": "shorts",
           "format_status": "ok",
           "status": "ok",
@@ -128,7 +128,7 @@
         {
           "video_id": "Wy3c32nSHKs",
           "title": "눈도 안 오는데, 왜 제설차가 먼저 나올까요?",
-          "views": 628,
+          "views": 630,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
@@ -138,7 +138,7 @@
         {
           "video_id": "VBcJNtKZKJk",
           "title": "최태원→노소영 9,440억, 크리스마스 이브에 전액 완납",
-          "views": 1357,
+          "views": 1365,
           "likes": 22,
           "format": "shorts",
           "format_status": "ok",
