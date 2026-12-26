@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-27T06:50:50+09:00",
+  "measured_at": "2026-12-27T07:51:04+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -12,7 +12,7 @@
         {
           "video_id": "sOrw7hhG0Ik",
           "title": "물건을 못 버리는 진짜 이유는 아까움이 아닙니다",
-          "views": 1009,
+          "views": 1126,
           "likes": 3,
           "format": "shorts",
           "format_status": "ok",
@@ -52,7 +52,7 @@
         {
           "video_id": "-dl_Rv4Hbfs",
           "title": "60세 넘으면 현관 매트부터 버리세요 (이유가 있습니다)",
-          "views": 887,
+          "views": 888,
           "likes": 5,
           "format": "shorts",
           "format_status": "ok",
@@ -70,7 +70,7 @@
         {
           "video_id": "DJA8VYnRet0",
           "title": "모르는 자동이체, 끊기 전에 이름부터 확인하세요",
-          "views": 19,
+          "views": 21,
           "likes": 0,
           "format": "shorts",
           "format_status": "ok",
@@ -90,7 +90,7 @@
         {
           "video_id": "xdoQVDTGb74",
           "title": "연금저축·IRP 12월 31일 마감, 최대 148만 5천 원 환급",
-          "views": 850,
+          "views": 856,
           "likes": 3,
           "format": "shorts",
           "format_status": "ok",
@@ -138,7 +138,7 @@
         {
           "video_id": "VBcJNtKZKJk",
           "title": "최태원→노소영 9,440억, 크리스마스 이브에 전액 완납",
-          "views": 1380,
+          "views": 1384,
           "likes": 22,
           "format": "shorts",
           "format_status": "ok",
