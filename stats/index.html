@@ -464,6 +464,12 @@ html, body {
   <section class="yt-grid" id="ytGrid"></section>
 
   <div class="section-head">
+    <h2>네이버 블로그</h2>
+    <span>최신순 · 누르면 바로 열려요</span>
+  </div>
+  <section id="naverSection"></section>
+
+  <div class="section-head">
     <h2>티스토리 1~5호점</h2>
     <span>최신순 · 누르면 바로 열려요</span>
   </div>
@@ -613,6 +619,45 @@ function render(data) {
 
   const expandedBlogSet = window._expandedBlogSet || (window._expandedBlogSet = new Set());
   const BLOG_DEFAULT_SHOW = 3;
+
+  const naverEl = document.getElementById("naverSection");
+  const nb = data.naver_blog;
+  if (naverEl) {
+    if (nb && Array.isArray(nb.posts) && nb.posts.length) {
+      const nKey = "naver-main";
+      const nExp = expandedBlogSet.has(nKey);
+      const nVis = nExp ? nb.posts : nb.posts.slice(0, BLOG_DEFAULT_SHOW);
+      const nHid = Math.max(0, nb.posts.length - BLOG_DEFAULT_SHOW);
+      const nRows = nVis.map(p => `<a class="blog-post-row" href="${esc(p.url || nb.url || "#")}" target="_blank" rel="noopener">
+          <span class="blog-post-title">${esc(p.title)}</span>
+          <span class="blog-post-date">${esc(p.pub_date || "")}</span>
+        </a>`).join("");
+      const nMore = nHid > 0
+        ? `<button type="button" class="more-btn blog-more-btn" data-shop="${nKey}">${nExp ? "접기 ▴" : `더 보기 (+${nHid}편) ▾`}</button>`
+        : "";
+      const hasStats = nb.today_visitors !== null && nb.today_visitors !== undefined;
+      const nBadge = hasStats
+        ? `<span class="status-pill status-ok">통계연동</span>`
+        : `<span class="status-pill status-wait">RSS</span>`;
+      const nNums = hasStats
+        ? `<div class="blog-today">${fmt(nb.today_visitors)}<small>오늘</small></div><div class="blog-total">누적 ${fmt(nb.total_visitors)}</div>`
+        : `<div class="blog-total" style="font-size:12px;">${esc(nb.note || "학교 PC 통계 연동 전")}</div>`;
+      naverEl.innerHTML = `<article class="blog-card" style="margin-bottom:6px;">
+        <a class="blog-head-link" href="${esc(nb.url || "https://blog.naver.com/3yearsold_cafe")}" target="_blank" rel="noopener">
+          <div class="blog-top">
+            <span class="blog-num" style="color:#03c75a;">NAVER · ${esc(nb.name || "세살다방")}</span>
+            ${nBadge}
+          </div>
+          <div class="blog-topic">보트·낚시·AI 활용 노트 (${esc(nb.blog_id || "3yearsold_cafe")})</div>
+          <div class="blog-nums">${nNums}</div>
+        </a>
+        <div class="blog-posts">${nRows}${nMore}</div>
+      </article>`;
+    } else {
+      naverEl.innerHTML = "";
+    }
+  }
+
   const shops = [...(data.tistory_shops || [])].sort((a, b) => a.shop_number - b.shop_number);
   document.getElementById("blogGrid").innerHTML = shops.map(s => {
     const isOk = s.status === "ok";

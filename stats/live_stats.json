@@ -1,28 +1,148 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-26T16:46:55+09:00",
+  "measured_at": "2026-12-26T14:18:16+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
       "handle": "@justagewell",
       "topic": "은퇴·노후·생활",
-      "subscribers": 5,
-      "status": "public_feed_unavailable",
-      "videos": []
+      "subscribers": 6,
+      "status": "ok",
+      "videos": [
+        {
+          "video_id": "ZiJRRHKGrwQ",
+          "title": "밤에 화장실 갈 때, 불부터 켜세요",
+          "views": 49,
+          "likes": 1,
+          "status": "ok",
+          "note": "",
+          "format": "shorts"
+        },
+        {
+          "video_id": "oycNiTlY1oM",
+          "title": "오래된 속옷, 언제 바꿔야 할까? 6개월~1년보다 신호가 먼저",
+          "views": 27,
+          "likes": 1,
+          "status": "ok",
+          "note": "",
+          "format": "shorts"
+        },
+        {
+          "video_id": "XK-ELyZwbZ8",
+          "title": "서랍 속 양말 다 버리고, 똑같은 양말 7켤레로 통일하세요",
+          "views": 1149,
+          "likes": 1,
+          "status": "ok",
+          "note": "",
+          "format": "shorts"
+        },
+        {
+          "video_id": "-dl_Rv4Hbfs",
+          "title": "60세 넘으면 현관 매트부터 버리세요 (이유가 있습니다)",
+          "views": 886,
+          "likes": 5,
+          "status": "ok",
+          "note": "",
+          "format": "shorts"
+        }
+      ]
     },
     {
       "handle": "@돈이닿는곳",
       "topic": "세계경제·생활비·기업·투자",
       "subscribers": 2,
-      "status": "public_feed_unavailable",
-      "videos": []
+      "status": "ok",
+      "videos": [
+        {
+          "video_id": "DJA8VYnRet0",
+          "title": "모르는 자동이체, 끊기 전에 이름부터 확인하세요",
+          "views": 4,
+          "likes": 0,
+          "status": "ok",
+          "note": "",
+          "format": "shorts"
+        },
+        {
+          "video_id": "ODi5iblhvYY",
+          "title": "12월 31일 지나면 차값 오른다 — 하이브리드 100만·전기차 193만",
+          "views": 1208,
+          "likes": 1,
+          "status": "ok",
+          "note": "",
+          "format": "shorts"
+        },
+        {
+          "video_id": "xdoQVDTGb74",
+          "title": "연금저축·IRP 12월 31일 마감, 최대 148만 5천 원 환급",
+          "views": 626,
+          "likes": 2,
+          "status": "ok",
+          "note": "",
+          "format": "shorts"
+        },
+        {
+          "video_id": "md1eiBndIBw",
+          "title": "내년 코스피 전망 / 미국 반도체 통제 파장",
+          "views": 209,
+          "likes": 1,
+          "status": "ok",
+          "note": "",
+          "format": "shorts"
+        }
+      ]
     },
     {
       "handle": "@세상돌아가는꼴tv",
       "topic": "연예·사회 이슈·사건사고",
       "subscribers": 1,
-      "status": "public_feed_unavailable",
-      "videos": []
+      "status": "ok",
+      "videos": [
+        {
+          "video_id": "Wy3c32nSHKs",
+          "title": "눈도 안 오는데, 왜 제설차가 먼저 나올까요?",
+          "views": 228,
+          "likes": 0,
+          "status": "ok",
+          "note": "",
+          "format": "shorts"
+        },
+        {
+          "video_id": "VBcJNtKZKJk",
+          "title": "최태원→노소영 9,440억, 크리스마스 이브에 전액 완납",
+          "views": 1324,
+          "likes": 22,
+          "status": "ok",
+          "note": "",
+          "format": "shorts"
+        },
+        {
+          "video_id": "l1RdTx0F7Ss",
+          "title": "장나라, 200억 기부하고 내 집 대출은 23년 만에 갚았다",
+          "views": 1262,
+          "likes": 42,
+          "status": "ok",
+          "note": "",
+          "format": "shorts"
+        },
+        {
+          "video_id": "NpDaA8ILPns",
+          "title": "성심당 임신부 프리패스, 연말엔 동반 입장 중단?",
+          "views": 1268,
+          "likes": 10,
+          "status": "ok",
+          "note": "",
+          "format": "shorts"
+        },
+        {
+          "video_id": "TtFYqOBeG4M",
+          "title": "청담 영상",
+          "views": 1243,
+          "likes": 1,
+          "status": "ok",
+          "note": "",
+          "format": "shorts"
+        }
+      ]
     }
   ],
   "tistory_shops": [
@@ -30,9 +150,62 @@
       "shop_number": 1,
       "title": "나미꼬의 실전 노트",
       "topic": "임대·세금·지원금·자동차·생활비",
-      "today_visitors": 1,
-      "total_visitors": 83,
-      "status": "ok"
+      "today_visitors": 0,
+      "total_visitors": 82,
+      "status": "ok",
+      "url": "https://namikko-note.tistory.com",
+      "posts": [
+        {
+          "title": "통신비 미환급금 조회: 스마트초이스에서 해지·번호이동 뒤 남은 돈 확인하는 법",
+          "url": "https://namikko-note.tistory.com/12",
+          "pub_date": "12.26"
+        },
+        {
+          "title": "2026 에너지바우처 잔액조회: 복지로에서 남은 난방비 지원금 보는 법",
+          "url": "https://namikko-note.tistory.com/11",
+          "pub_date": "12.25"
+        },
+        {
+          "title": "자동차 검사기간 전 90일·후 31일, 내 차 만료일로 첫날·마지막 날·과태료 시작일 계산하기",
+          "url": "https://namikko-note.tistory.com/10",
+          "pub_date": "12.24"
+        },
+        {
+          "title": "미국주식 양도세: 12/30 06시 정규장 마감",
+          "url": "https://namikko-note.tistory.com/9",
+          "pub_date": "12.23"
+        },
+        {
+          "title": "임대보증금 일부보증 계산법: 공시가 145% 적용 예시",
+          "url": "https://namikko-note.tistory.com/8",
+          "pub_date": "12.19"
+        },
+        {
+          "title": "렌트홈 임대차계약 신고, 체결일부터 3개월",
+          "url": "https://namikko-note.tistory.com/7",
+          "pub_date": "12.18"
+        },
+        {
+          "title": "노란우산 추가납입: 12월 31일 전에 내 공제 한도 확인하기",
+          "url": "https://namikko-note.tistory.com/6",
+          "pub_date": "12.15"
+        },
+        {
+          "title": "문의",
+          "url": "https://namikko-note.tistory.com/pages/contact",
+          "pub_date": "12.15"
+        },
+        {
+          "title": "개인정보처리방침",
+          "url": "https://namikko-note.tistory.com/pages/privacy",
+          "pub_date": "12.15"
+        },
+        {
+          "title": "소개",
+          "url": "https://namikko-note.tistory.com/pages/about",
+          "pub_date": "12.15"
+        }
+      ]
     },
     {
       "shop_number": 2,
@@ -40,73 +213,93 @@
       "topic": "AI",
       "today_visitors": 3,
       "total_visitors": 10,
-      "status": "ok"
+      "status": "ok",
+      "url": "https://namikko-ai.tistory.com",
+      "posts": []
     },
     {
       "shop_number": 3,
       "title": "나미꼬의 고정비 노트",
       "topic": "고정비",
-      "today_visitors": 2,
-      "total_visitors": 2,
-      "status": "ok"
+      "today_visitors": 1,
+      "total_visitors": 1,
+      "status": "ok",
+      "url": "https://namikko-save.tistory.com",
+      "posts": [
+        {
+          "title": "2027년 앞두고 바로 줄이는 월 고정비 5가지 — 통신비·구독·보험, 얼마 아끼는지 계산해 봤어요",
+          "url": "https://namikko-save.tistory.com/1",
+          "pub_date": "12.26"
+        }
+      ]
     },
     {
       "shop_number": 4,
       "title": "나미꼬의 은퇴 노트",
       "topic": "은퇴·노후",
-      "today_visitors": 2,
-      "total_visitors": 2,
-      "status": "ok"
+      "today_visitors": 1,
+      "total_visitors": 1,
+      "status": "ok",
+      "url": "https://namikko-senior.tistory.com",
+      "posts": [
+        {
+          "title": "국민연금·기초연금 받기 전에 꼭 확인할 건강보험 피부양자 기준 — 2027년에도 소득 2,000만·재산 5.4억 그대로",
+          "url": "https://namikko-senior.tistory.com/1",
+          "pub_date": "12.26"
+        }
+      ]
     },
     {
       "shop_number": 5,
       "title": "나미꼬의 자동차 노트",
       "topic": "자동차",
-      "today_visitors": 2,
-      "total_visitors": 2,
-      "status": "ok"
+      "today_visitors": 1,
+      "total_visitors": 1,
+      "status": "ok",
+      "url": "https://namikko-car.tistory.com",
+      "posts": [
+        {
+          "title": "12월 31일 지나면 차값 오른다 — 하이브리드 100만·전기차 세제 혜택·보조금 기준 총정리",
+          "url": "https://namikko-car.tistory.com/1",
+          "pub_date": "12.26"
+        }
+      ]
     }
   ],
-  "posts": [
-    {
-      "shop_number": 1,
-      "shop_title": "나미꼬의 실전 노트",
-      "title": "통신비 미환급금 조회: 스마트초이스에서 해지·번호이동 뒤 남은 돈 확인하는 법",
-      "url": "https://namikko-note.tistory.com/12",
-      "pub_date": "Sat, 26 Dec 2026 14:16:27 +0900",
-      "status": "ok"
-    },
-    {
-      "shop_number": 2,
-      "shop_title": "나미꼬의 AI 실전노트",
-      "title": null,
-      "url": null,
-      "pub_date": null,
-      "status": "empty_feed"
-    },
-    {
-      "shop_number": 3,
-      "shop_title": "나미꼬의 고정비 노트",
-      "title": "2027년 앞두고 바로 줄이는 월 고정비 5가지 — 통신비·구독·보험, 얼마 아끼는지 계산해 봤어요",
-      "url": "https://namikko-save.tistory.com/1",
-      "pub_date": "Sat, 26 Dec 2026 14:22:49 +0900",
-      "status": "ok"
-    },
-    {
-      "shop_number": 4,
-      "shop_title": "나미꼬의 은퇴 노트",
-      "title": "국민연금·기초연금 받기 전에 꼭 확인할 건강보험 피부양자 기준 — 2027년에도 소득 2,000만·재산 5.4억 그대로",
-      "url": "https://namikko-senior.tistory.com/1",
-      "pub_date": "Sat, 26 Dec 2026 14:28:57 +0900",
-      "status": "ok"
-    },
-    {
-      "shop_number": 5,
-      "shop_title": "나미꼬의 자동차 노트",
-      "title": "12월 31일 지나면 차값 오른다 — 하이브리드 100만·전기차 세제 혜택·보조금 기준 총정리",
-      "url": "https://namikko-car.tistory.com/1",
-      "pub_date": "Sat, 26 Dec 2026 14:34:34 +0900",
-      "status": "ok"
-    }
-  ]
+  "naver_blog": {
+    "blog_id": "3yearsold_cafe",
+    "name": "세살다방",
+    "url": "https://blog.naver.com/3yearsold_cafe",
+    "status": "rss",
+    "today_visitors": null,
+    "total_visitors": null,
+    "note": "학교 PC 통계 연동 전 · RSS 최신 글",
+    "posts": [
+      {
+        "title": "출조 전날 유선배·물때·윈디 4개 앱 오가다 지쳐서… 출조 통합 앱 '나미꼬 가즈아!' 만들었어요",
+        "url": "https://blog.naver.com/3yearsold_cafe/224527160553",
+        "pub_date": "12.22"
+      },
+      {
+        "title": "영목항 유선배 추적하기 총정리",
+        "url": "https://blog.naver.com/3yearsold_cafe/224526875841",
+        "pub_date": "12.22"
+      },
+      {
+        "title": "100호 봉돌에 1.5m 대를 썼더니… 열기 낚시 초보 실패담",
+        "url": "https://blog.naver.com/3yearsold_cafe/224526844752",
+        "pub_date": "12.22"
+      },
+      {
+        "title": "선박 위치 앱 다섯!! 다음날 어디서 낚시를 할지 찾아보고 갑시다",
+        "url": "https://blog.naver.com/3yearsold_cafe/224521655402",
+        "pub_date": "12.18"
+      },
+      {
+        "title": "마검포 거아도 왕낙지, 겨울 배들 모였네요",
+        "url": "https://blog.naver.com/3yearsold_cafe/224515902324",
+        "pub_date": "12.14"
+      }
+    ]
+  }
 }
