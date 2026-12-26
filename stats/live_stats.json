@@ -1,19 +1,19 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-27T01:49:31+09:00",
+  "measured_at": "2026-12-27T02:49:51+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
       "handle": "@justagewell",
       "topic": "은퇴·노후·생활",
-      "subscribers": 5,
+      "subscribers": 7,
       "status": "ok",
       "videos": [
         {
           "video_id": "sOrw7hhG0Ik",
           "title": "물건을 못 버리는 진짜 이유는 아까움이 아닙니다",
-          "views": 510,
-          "likes": 1,
+          "views": 603,
+          "likes": 2,
           "format": "shorts",
           "format_status": "ok",
           "status": "ok",
@@ -42,7 +42,7 @@
         {
           "video_id": "XK-ELyZwbZ8",
           "title": "서랍 속 양말 다 버리고, 똑같은 양말 7켤레로 통일하세요",
-          "views": 1152,
+          "views": 1150,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
@@ -70,7 +70,7 @@
         {
           "video_id": "DJA8VYnRet0",
           "title": "모르는 자동이체, 끊기 전에 이름부터 확인하세요",
-          "views": 14,
+          "views": 19,
           "likes": 0,
           "format": "shorts",
           "format_status": "ok",
@@ -148,7 +148,7 @@
         {
           "video_id": "l1RdTx0F7Ss",
           "title": "장나라, 200억 기부하고 내 집 대출은 23년 만에 갚았다",
-          "views": 1299,
+          "views": 1301,
           "likes": 44,
           "format": "shorts",
           "format_status": "ok",
@@ -158,7 +158,7 @@
         {
           "video_id": "NpDaA8ILPns",
           "title": "성심당 임신부 프리패스, 연말엔 동반 입장 중단?",
-          "views": 1275,
+          "views": 1270,
           "likes": 10,
           "format": "shorts",
           "format_status": "ok",
