@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-27T10:51:57+09:00",
+  "measured_at": "2026-12-27T11:52:08+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -22,7 +22,7 @@
         {
           "video_id": "ZiJRRHKGrwQ",
           "title": "밤에 화장실 갈 때, 불부터 켜세요",
-          "views": 253,
+          "views": 285,
           "likes": 3,
           "format": "shorts",
           "format_status": "ok",
@@ -128,7 +128,7 @@
         {
           "video_id": "Wy3c32nSHKs",
           "title": "눈도 안 오는데, 왜 제설차가 먼저 나올까요?",
-          "views": 641,
+          "views": 649,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
