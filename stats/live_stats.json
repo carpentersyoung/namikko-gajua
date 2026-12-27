@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-28T07:57:06+09:00",
+  "measured_at": "2026-12-28T08:57:18+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -70,7 +70,7 @@
         {
           "video_id": "DJA8VYnRet0",
           "title": "모르는 자동이체, 끊기 전에 이름부터 확인하세요",
-          "views": 31,
+          "views": 32,
           "likes": 0,
           "format": "shorts",
           "format_status": "ok",
