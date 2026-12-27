@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-27T18:53:46+09:00",
+  "measured_at": "2026-12-27T19:54:04+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -42,7 +42,7 @@
         {
           "video_id": "XK-ELyZwbZ8",
           "title": "서랍 속 양말 다 버리고, 똑같은 양말 7켤레로 통일하세요",
-          "views": 1196,
+          "views": 1204,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
@@ -80,7 +80,7 @@
         {
           "video_id": "ODi5iblhvYY",
           "title": "12월 31일 지나면 차값 오른다 — 하이브리드 100만·전기차 193만",
-          "views": 1201,
+          "views": 1202,
           "likes": 2,
           "format": "shorts",
           "format_status": "ok",
@@ -112,13 +112,13 @@
     {
       "handle": "@세상돌아가는꼴tv",
       "topic": "연예·사회 이슈·사건사고",
-      "subscribers": 2,
+      "subscribers": 3,
       "status": "ok",
       "videos": [
         {
           "video_id": "7VLfa359xtU",
           "title": "없던 꽃병이 '그날 봤던 것'으로 기억된다면",
-          "views": 374,
+          "views": 375,
           "likes": 0,
           "format": "shorts",
           "format_status": "ok",
@@ -148,8 +148,8 @@
         {
           "video_id": "l1RdTx0F7Ss",
           "title": "장나라, 200억 기부하고 내 집 대출은 23년 만에 갚았다",
-          "views": 1314,
-          "likes": 44,
+          "views": 1317,
+          "likes": 45,
           "format": "shorts",
           "format_status": "ok",
           "status": "ok",
