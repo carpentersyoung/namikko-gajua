@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-27T21:54:36+09:00",
+  "measured_at": "2026-12-27T22:54:55+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -12,7 +12,7 @@
         {
           "video_id": "sOrw7hhG0Ik",
           "title": "물건을 못 버리는 진짜 이유는 아까움이 아닙니다",
-          "views": 1202,
+          "views": 1213,
           "likes": 4,
           "format": "shorts",
           "format_status": "ok",
@@ -22,7 +22,7 @@
         {
           "video_id": "ZiJRRHKGrwQ",
           "title": "밤에 화장실 갈 때, 불부터 켜세요",
-          "views": 293,
+          "views": 297,
           "likes": 3,
           "format": "shorts",
           "format_status": "ok",
@@ -32,7 +32,7 @@
         {
           "video_id": "oycNiTlY1oM",
           "title": "오래된 속옷, 언제 바꿔야 할까? 6개월~1년보다 신호가 먼저",
-          "views": 42,
+          "views": 43,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
@@ -42,7 +42,7 @@
         {
           "video_id": "XK-ELyZwbZ8",
           "title": "서랍 속 양말 다 버리고, 똑같은 양말 7켤레로 통일하세요",
-          "views": 1196,
+          "views": 1204,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
@@ -70,7 +70,7 @@
         {
           "video_id": "DJA8VYnRet0",
           "title": "모르는 자동이체, 끊기 전에 이름부터 확인하세요",
-          "views": 26,
+          "views": 27,
           "likes": 0,
           "format": "shorts",
           "format_status": "ok",
@@ -128,7 +128,7 @@
         {
           "video_id": "Wy3c32nSHKs",
           "title": "눈도 안 오는데, 왜 제설차가 먼저 나올까요?",
-          "views": 657,
+          "views": 658,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
@@ -138,7 +138,7 @@
         {
           "video_id": "VBcJNtKZKJk",
           "title": "최태원→노소영 9,440억, 크리스마스 이브에 전액 완납",
-          "views": 1384,
+          "views": 1386,
           "likes": 22,
           "format": "shorts",
           "format_status": "ok",
@@ -168,7 +168,7 @@
         {
           "video_id": "TtFYqOBeG4M",
           "title": "청담 영상",
-          "views": 1245,
+          "views": 1246,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
