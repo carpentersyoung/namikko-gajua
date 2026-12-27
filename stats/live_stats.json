@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-27T22:54:55+09:00",
+  "measured_at": "2026-12-27T23:55:02+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -90,7 +90,7 @@
         {
           "video_id": "xdoQVDTGb74",
           "title": "연금저축·IRP 12월 31일 마감, 최대 148만 5천 원 환급",
-          "views": 868,
+          "views": 869,
           "likes": 3,
           "format": "shorts",
           "format_status": "ok",
