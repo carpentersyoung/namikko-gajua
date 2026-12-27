@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-27T20:54:21+09:00",
+  "measured_at": "2026-12-27T21:54:36+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -42,7 +42,7 @@
         {
           "video_id": "XK-ELyZwbZ8",
           "title": "서랍 속 양말 다 버리고, 똑같은 양말 7켤레로 통일하세요",
-          "views": 1204,
+          "views": 1196,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
@@ -80,7 +80,7 @@
         {
           "video_id": "ODi5iblhvYY",
           "title": "12월 31일 지나면 차값 오른다 — 하이브리드 100만·전기차 193만",
-          "views": 1201,
+          "views": 1202,
           "likes": 2,
           "format": "shorts",
           "format_status": "ok",
