@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-28T06:56:54+09:00",
+  "measured_at": "2026-12-28T07:57:06+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -70,7 +70,7 @@
         {
           "video_id": "DJA8VYnRet0",
           "title": "모르는 자동이체, 끊기 전에 이름부터 확인하세요",
-          "views": 29,
+          "views": 31,
           "likes": 0,
           "format": "shorts",
           "format_status": "ok",
@@ -148,7 +148,7 @@
         {
           "video_id": "l1RdTx0F7Ss",
           "title": "장나라, 200억 기부하고 내 집 대출은 23년 만에 갚았다",
-          "views": 1321,
+          "views": 1322,
           "likes": 47,
           "format": "shorts",
           "format_status": "ok",
