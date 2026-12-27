@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-27T09:51:41+09:00",
+  "measured_at": "2026-12-27T10:51:57+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -42,7 +42,7 @@
         {
           "video_id": "XK-ELyZwbZ8",
           "title": "서랍 속 양말 다 버리고, 똑같은 양말 7켤레로 통일하세요",
-          "views": 1151,
+          "views": 1156,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
@@ -70,7 +70,7 @@
         {
           "video_id": "DJA8VYnRet0",
           "title": "모르는 자동이체, 끊기 전에 이름부터 확인하세요",
-          "views": 21,
+          "views": 24,
           "likes": 0,
           "format": "shorts",
           "format_status": "ok",
@@ -90,7 +90,7 @@
         {
           "video_id": "xdoQVDTGb74",
           "title": "연금저축·IRP 12월 31일 마감, 최대 148만 5천 원 환급",
-          "views": 856,
+          "views": 864,
           "likes": 3,
           "format": "shorts",
           "format_status": "ok",
@@ -118,7 +118,7 @@
         {
           "video_id": "7VLfa359xtU",
           "title": "없던 꽃병이 '그날 봤던 것'으로 기억된다면",
-          "views": 360,
+          "views": 373,
           "likes": 0,
           "format": "shorts",
           "format_status": "ok",
@@ -168,7 +168,7 @@
         {
           "video_id": "TtFYqOBeG4M",
           "title": "청담 영상",
-          "views": 1243,
+          "views": 1245,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
