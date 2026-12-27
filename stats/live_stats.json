@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-28T03:56:04+09:00",
+  "measured_at": "2026-12-28T04:56:24+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -22,7 +22,7 @@
         {
           "video_id": "ZiJRRHKGrwQ",
           "title": "밤에 화장실 갈 때, 불부터 켜세요",
-          "views": 299,
+          "views": 308,
           "likes": 3,
           "format": "shorts",
           "format_status": "ok",
@@ -42,7 +42,7 @@
         {
           "video_id": "XK-ELyZwbZ8",
           "title": "서랍 속 양말 다 버리고, 똑같은 양말 7켤레로 통일하세요",
-          "views": 1205,
+          "views": 1204,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
@@ -118,7 +118,7 @@
         {
           "video_id": "7VLfa359xtU",
           "title": "없던 꽃병이 '그날 봤던 것'으로 기억된다면",
-          "views": 374,
+          "views": 379,
           "likes": 0,
           "format": "shorts",
           "format_status": "ok",
