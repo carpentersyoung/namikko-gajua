@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-27T08:51:21+09:00",
+  "measured_at": "2026-12-27T09:51:41+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -148,7 +148,7 @@
         {
           "video_id": "l1RdTx0F7Ss",
           "title": "장나라, 200억 기부하고 내 집 대출은 23년 만에 갚았다",
-          "views": 1301,
+          "views": 1302,
           "likes": 44,
           "format": "shorts",
           "format_status": "ok",
