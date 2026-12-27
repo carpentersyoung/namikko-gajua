@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-28T05:56:37+09:00",
+  "measured_at": "2026-12-28T06:56:54+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -80,7 +80,7 @@
         {
           "video_id": "ODi5iblhvYY",
           "title": "12월 31일 지나면 차값 오른다 — 하이브리드 100만·전기차 193만",
-          "views": 1202,
+          "views": 1203,
           "likes": 2,
           "format": "shorts",
           "format_status": "ok",
@@ -149,7 +149,7 @@
           "video_id": "l1RdTx0F7Ss",
           "title": "장나라, 200억 기부하고 내 집 대출은 23년 만에 갚았다",
           "views": 1321,
-          "likes": 46,
+          "likes": 47,
           "format": "shorts",
           "format_status": "ok",
           "status": "ok",
