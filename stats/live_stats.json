@@ -1,73 +1,53 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-27T16:52:44+09:00",
+  "measured_at": "2026-12-27T17:53:33+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
       "handle": "@justagewell",
       "topic": "은퇴·노후·생활",
       "subscribers": 8,
-      "status": "public_feed_unavailable",
+      "status": "ok",
       "videos": [
         {
           "video_id": "sOrw7hhG0Ik",
           "title": "물건을 못 버리는 진짜 이유는 아까움이 아닙니다",
-          "views": 1165,
+          "views": 1202,
           "likes": 4,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "Prior video values retained because the current public channel feed was unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "ZiJRRHKGrwQ",
           "title": "밤에 화장실 갈 때, 불부터 켜세요",
-          "views": 285,
+          "views": 293,
           "likes": 3,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "Prior video values retained because the current public channel feed was unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "oycNiTlY1oM",
           "title": "오래된 속옷, 언제 바꿔야 할까? 6개월~1년보다 신호가 먼저",
-          "views": 40,
+          "views": 42,
           "likes": 1,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "Prior video values retained because the current public channel feed was unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "XK-ELyZwbZ8",
           "title": "서랍 속 양말 다 버리고, 똑같은 양말 7켤레로 통일하세요",
-          "views": 1156,
+          "views": 1196,
           "likes": 1,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "Prior video values retained because the current public channel feed was unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "-dl_Rv4Hbfs",
@@ -75,14 +55,9 @@
           "views": 888,
           "likes": 5,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "Prior video values retained because the current public channel feed was unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         }
       ]
     },
@@ -90,22 +65,17 @@
       "handle": "@돈이닿는곳",
       "topic": "세계경제·생활비·기업·투자",
       "subscribers": 2,
-      "status": "public_feed_unavailable",
+      "status": "ok",
       "videos": [
         {
           "video_id": "DJA8VYnRet0",
           "title": "모르는 자동이체, 끊기 전에 이름부터 확인하세요",
-          "views": 24,
+          "views": 26,
           "likes": 0,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "Prior video values retained because the current public channel feed was unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "ODi5iblhvYY",
@@ -113,44 +83,29 @@
           "views": 1201,
           "likes": 1,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "Prior video values retained because the current public channel feed was unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "xdoQVDTGb74",
           "title": "연금저축·IRP 12월 31일 마감, 최대 148만 5천 원 환급",
-          "views": 864,
+          "views": 868,
           "likes": 3,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "Prior video values retained because the current public channel feed was unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "md1eiBndIBw",
           "title": "내년 코스피 전망 / 미국 반도체 통제 파장",
-          "views": 209,
+          "views": 211,
           "likes": 1,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "Prior video values retained because the current public channel feed was unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         }
       ]
     },
@@ -158,37 +113,27 @@
       "handle": "@세상돌아가는꼴tv",
       "topic": "연예·사회 이슈·사건사고",
       "subscribers": 2,
-      "status": "public_feed_unavailable",
+      "status": "ok",
       "videos": [
         {
           "video_id": "7VLfa359xtU",
           "title": "없던 꽃병이 '그날 봤던 것'으로 기억된다면",
-          "views": 373,
+          "views": 374,
           "likes": 0,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "Prior video values retained because the current public channel feed was unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "Wy3c32nSHKs",
           "title": "눈도 안 오는데, 왜 제설차가 먼저 나올까요?",
-          "views": 649,
+          "views": 657,
           "likes": 1,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "Prior video values retained because the current public channel feed was unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "VBcJNtKZKJk",
@@ -196,29 +141,19 @@
           "views": 1384,
           "likes": 22,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "Prior video values retained because the current public channel feed was unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "l1RdTx0F7Ss",
           "title": "장나라, 200억 기부하고 내 집 대출은 23년 만에 갚았다",
-          "views": 1302,
+          "views": 1314,
           "likes": 44,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "Prior video values retained because the current public channel feed was unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "NpDaA8ILPns",
@@ -226,14 +161,9 @@
           "views": 1270,
           "likes": 10,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "Prior video values retained because the current public channel feed was unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "TtFYqOBeG4M",
@@ -241,14 +171,9 @@
           "views": 1245,
           "likes": 1,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "Prior video values retained because the current public channel feed was unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         }
       ]
     }
