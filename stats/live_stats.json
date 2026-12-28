@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-28T22:00:40+09:00",
+  "measured_at": "2026-12-28T23:00:55+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -128,7 +128,7 @@
         {
           "video_id": "Wy3c32nSHKs",
           "title": "눈도 안 오는데, 왜 제설차가 먼저 나올까요?",
-          "views": 674,
+          "views": 675,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
@@ -151,9 +151,14 @@
           "views": 1331,
           "likes": 48,
           "format": "shorts",
-          "format_status": "ok",
-          "status": "ok",
-          "note": ""
+          "format_status": "previous_value_retained",
+          "status": "public_metric_unavailable",
+          "note": "Public page request failed (HTTPError). Title is from the public feed; Shorts page title unavailable.",
+          "retained_metrics": [
+            "views",
+            "likes",
+            "format"
+          ]
         },
         {
           "video_id": "NpDaA8ILPns",
@@ -161,9 +166,14 @@
           "views": 1270,
           "likes": 10,
           "format": "shorts",
-          "format_status": "ok",
-          "status": "ok",
-          "note": ""
+          "format_status": "previous_value_retained",
+          "status": "public_metric_unavailable",
+          "note": "Public page request failed (HTTPError). Title is from the public feed; Shorts page title unavailable.",
+          "retained_metrics": [
+            "views",
+            "likes",
+            "format"
+          ]
         },
         {
           "video_id": "TtFYqOBeG4M",
@@ -171,9 +181,14 @@
           "views": 1247,
           "likes": 1,
           "format": "shorts",
-          "format_status": "ok",
-          "status": "ok",
-          "note": ""
+          "format_status": "previous_value_retained",
+          "status": "public_metric_unavailable",
+          "note": "Public page request failed (HTTPError). Title is from the public feed; Shorts page title unavailable.",
+          "retained_metrics": [
+            "views",
+            "likes",
+            "format"
+          ]
         }
       ]
     }
