@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-29T07:03:01+09:00",
+  "measured_at": "2026-12-29T08:03:12+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -12,7 +12,7 @@
         {
           "video_id": "4TsFA4CwQ9A",
           "title": "욕실 수건, 자주 빨아도 냄새가 남는 이유 — 마르는 자리부터 바꾸세요",
-          "views": 314,
+          "views": 397,
           "likes": 0,
           "format": "shorts",
           "format_status": "ok",
@@ -80,8 +80,8 @@
         {
           "video_id": "ye7clZw90Tc",
           "title": "자동차세 1월 연납, 4% 남짓 깎이지만 3월·6월·9월엔 줄어듭니다",
-          "views": 119,
-          "likes": 2,
+          "views": 184,
+          "likes": 1,
           "format": "shorts",
           "format_status": "ok",
           "status": "ok",
