@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-28T11:57:43+09:00",
+  "measured_at": "2026-12-28T12:58:05+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -12,7 +12,7 @@
         {
           "video_id": "sOrw7hhG0Ik",
           "title": "물건을 못 버리는 진짜 이유는 아까움이 아닙니다",
-          "views": 1227,
+          "views": 1228,
           "likes": 4,
           "format": "shorts",
           "format_status": "ok",
@@ -65,7 +65,7 @@
       "handle": "@돈이닿는곳",
       "topic": "세계경제·생활비·기업·투자",
       "subscribers": 2,
-      "status": "public_feed_unavailable",
+      "status": "ok",
       "videos": [
         {
           "video_id": "DJA8VYnRet0",
@@ -73,14 +73,9 @@
           "views": 32,
           "likes": 0,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "ODi5iblhvYY",
@@ -88,14 +83,9 @@
           "views": 1203,
           "likes": 2,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "xdoQVDTGb74",
@@ -103,14 +93,9 @@
           "views": 868,
           "likes": 3,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "md1eiBndIBw",
@@ -118,14 +103,9 @@
           "views": 211,
           "likes": 1,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         }
       ]
     },
