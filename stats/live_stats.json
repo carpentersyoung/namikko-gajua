@@ -1,58 +1,43 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-28T16:58:49+09:00",
+  "measured_at": "2026-12-28T17:59:42+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
       "handle": "@justagewell",
       "topic": "은퇴·노후·생활",
       "subscribers": 8,
-      "status": "public_feed_unavailable",
+      "status": "ok",
       "videos": [
         {
           "video_id": "sOrw7hhG0Ik",
           "title": "물건을 못 버리는 진짜 이유는 아까움이 아닙니다",
-          "views": 1228,
-          "likes": 4,
+          "views": 1229,
+          "likes": 5,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "ZiJRRHKGrwQ",
           "title": "밤에 화장실 갈 때, 불부터 켜세요",
-          "views": 318,
+          "views": 319,
           "likes": 3,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "oycNiTlY1oM",
           "title": "오래된 속옷, 언제 바꿔야 할까? 6개월~1년보다 신호가 먼저",
-          "views": 43,
+          "views": 44,
           "likes": 1,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "XK-ELyZwbZ8",
@@ -60,14 +45,9 @@
           "views": 1204,
           "likes": 1,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "-dl_Rv4Hbfs",
@@ -75,14 +55,9 @@
           "views": 888,
           "likes": 5,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         }
       ]
     },
@@ -90,7 +65,7 @@
       "handle": "@돈이닿는곳",
       "topic": "세계경제·생활비·기업·투자",
       "subscribers": 2,
-      "status": "public_feed_unavailable",
+      "status": "ok",
       "videos": [
         {
           "video_id": "DJA8VYnRet0",
@@ -98,29 +73,19 @@
           "views": 32,
           "likes": 0,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "ODi5iblhvYY",
           "title": "12월 31일 지나면 차값 오른다 — 하이브리드 100만·전기차 193만",
-          "views": 1203,
+          "views": 1204,
           "likes": 2,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "xdoQVDTGb74",
@@ -128,14 +93,9 @@
           "views": 868,
           "likes": 3,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "md1eiBndIBw",
@@ -143,14 +103,9 @@
           "views": 211,
           "likes": 1,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         }
       ]
     },
@@ -158,7 +113,7 @@
       "handle": "@세상돌아가는꼴tv",
       "topic": "연예·사회 이슈·사건사고",
       "subscribers": 3,
-      "status": "public_feed_unavailable",
+      "status": "ok",
       "videos": [
         {
           "video_id": "7VLfa359xtU",
@@ -166,59 +121,39 @@
           "views": 379,
           "likes": 0,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "Wy3c32nSHKs",
           "title": "눈도 안 오는데, 왜 제설차가 먼저 나올까요?",
-          "views": 667,
+          "views": 674,
           "likes": 1,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "VBcJNtKZKJk",
           "title": "최태원→노소영 9,440억, 크리스마스 이브에 전액 완납",
-          "views": 1388,
+          "views": 1390,
           "likes": 22,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "l1RdTx0F7Ss",
           "title": "장나라, 200억 기부하고 내 집 대출은 23년 만에 갚았다",
-          "views": 1322,
+          "views": 1328,
           "likes": 47,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "NpDaA8ILPns",
@@ -226,29 +161,19 @@
           "views": 1270,
           "likes": 10,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "TtFYqOBeG4M",
           "title": "청담 영상",
-          "views": 1246,
+          "views": 1247,
           "likes": 1,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         }
       ]
     }
