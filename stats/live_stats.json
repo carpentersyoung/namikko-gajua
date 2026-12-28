@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-28T23:00:55+09:00",
+  "measured_at": "2026-12-29T00:01:09+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -12,7 +12,7 @@
         {
           "video_id": "sOrw7hhG0Ik",
           "title": "물건을 못 버리는 진짜 이유는 아까움이 아닙니다",
-          "views": 1229,
+          "views": 1237,
           "likes": 5,
           "format": "shorts",
           "format_status": "ok",
@@ -148,17 +148,12 @@
         {
           "video_id": "l1RdTx0F7Ss",
           "title": "장나라, 200억 기부하고 내 집 대출은 23년 만에 갚았다",
-          "views": 1331,
+          "views": 1333,
           "likes": 48,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_metric_unavailable",
-          "note": "Public page request failed (HTTPError). Title is from the public feed; Shorts page title unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "NpDaA8ILPns",
@@ -166,14 +161,9 @@
           "views": 1270,
           "likes": 10,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_metric_unavailable",
-          "note": "Public page request failed (HTTPError). Title is from the public feed; Shorts page title unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "TtFYqOBeG4M",
@@ -181,14 +171,9 @@
           "views": 1247,
           "likes": 1,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_metric_unavailable",
-          "note": "Public page request failed (HTTPError). Title is from the public feed; Shorts page title unavailable.",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         }
       ]
     }
