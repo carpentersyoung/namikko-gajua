@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-28T09:57:38+09:00",
+  "measured_at": "2026-12-28T10:57:50+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -22,7 +22,7 @@
         {
           "video_id": "ZiJRRHKGrwQ",
           "title": "밤에 화장실 갈 때, 불부터 켜세요",
-          "views": 318,
+          "views": 317,
           "likes": 3,
           "format": "shorts",
           "format_status": "ok",
