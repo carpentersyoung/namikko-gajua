@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-29T02:01:32+09:00",
+  "measured_at": "2026-12-29T03:01:53+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -70,7 +70,7 @@
         {
           "video_id": "DJA8VYnRet0",
           "title": "모르는 자동이체, 끊기 전에 이름부터 확인하세요",
-          "views": 32,
+          "views": 30,
           "likes": 0,
           "format": "shorts",
           "format_status": "ok",
@@ -128,7 +128,7 @@
         {
           "video_id": "Wy3c32nSHKs",
           "title": "눈도 안 오는데, 왜 제설차가 먼저 나올까요?",
-          "views": 675,
+          "views": 674,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
