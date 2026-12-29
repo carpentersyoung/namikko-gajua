@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-29T08:03:12+09:00",
+  "measured_at": "2026-12-29T09:03:22+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -12,7 +12,7 @@
         {
           "video_id": "4TsFA4CwQ9A",
           "title": "욕실 수건, 자주 빨아도 냄새가 남는 이유 — 마르는 자리부터 바꾸세요",
-          "views": 397,
+          "views": 453,
           "likes": 0,
           "format": "shorts",
           "format_status": "ok",
@@ -80,7 +80,7 @@
         {
           "video_id": "ye7clZw90Tc",
           "title": "자동차세 1월 연납, 4% 남짓 깎이지만 3월·6월·9월엔 줄어듭니다",
-          "views": 184,
+          "views": 253,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
@@ -138,8 +138,8 @@
         {
           "video_id": "FW-d7_9A4d4",
           "title": "성탄절 연휴 끝난 대학가, 총회는 왜 계속 열릴까",
-          "views": 530,
-          "likes": 9,
+          "views": 792,
+          "likes": 16,
           "format": "shorts",
           "format_status": "ok",
           "status": "ok",
@@ -178,7 +178,7 @@
         {
           "video_id": "l1RdTx0F7Ss",
           "title": "장나라, 200억 기부하고 내 집 대출은 23년 만에 갚았다",
-          "views": 1338,
+          "views": 1341,
           "likes": 48,
           "format": "shorts",
           "format_status": "ok",
