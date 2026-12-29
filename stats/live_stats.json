@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-29T12:04:24+09:00",
+  "measured_at": "2026-12-29T13:04:16+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
       "handle": "@justagewell",
       "topic": "은퇴·노후·생활",
       "subscribers": 8,
-      "status": "ok",
+      "status": "public_feed_unavailable",
       "videos": [
         {
           "video_id": "4TsFA4CwQ9A",
@@ -15,9 +15,14 @@
           "views": 579,
           "likes": 0,
           "format": "shorts",
-          "format_status": "ok",
-          "status": "ok",
-          "note": ""
+          "format_status": "previous_value_retained",
+          "status": "public_feed_unavailable",
+          "note": "",
+          "retained_metrics": [
+            "views",
+            "likes",
+            "format"
+          ]
         },
         {
           "video_id": "sOrw7hhG0Ik",
@@ -25,9 +30,14 @@
           "views": 1238,
           "likes": 5,
           "format": "shorts",
-          "format_status": "ok",
-          "status": "ok",
-          "note": ""
+          "format_status": "previous_value_retained",
+          "status": "public_feed_unavailable",
+          "note": "",
+          "retained_metrics": [
+            "views",
+            "likes",
+            "format"
+          ]
         },
         {
           "video_id": "ZiJRRHKGrwQ",
@@ -35,9 +45,14 @@
           "views": 313,
           "likes": 3,
           "format": "shorts",
-          "format_status": "ok",
-          "status": "ok",
-          "note": ""
+          "format_status": "previous_value_retained",
+          "status": "public_feed_unavailable",
+          "note": "",
+          "retained_metrics": [
+            "views",
+            "likes",
+            "format"
+          ]
         },
         {
           "video_id": "oycNiTlY1oM",
@@ -45,9 +60,14 @@
           "views": 44,
           "likes": 1,
           "format": "shorts",
-          "format_status": "ok",
-          "status": "ok",
-          "note": ""
+          "format_status": "previous_value_retained",
+          "status": "public_feed_unavailable",
+          "note": "",
+          "retained_metrics": [
+            "views",
+            "likes",
+            "format"
+          ]
         },
         {
           "video_id": "XK-ELyZwbZ8",
@@ -55,9 +75,14 @@
           "views": 1204,
           "likes": 1,
           "format": "shorts",
-          "format_status": "ok",
-          "status": "ok",
-          "note": ""
+          "format_status": "previous_value_retained",
+          "status": "public_feed_unavailable",
+          "note": "",
+          "retained_metrics": [
+            "views",
+            "likes",
+            "format"
+          ]
         },
         {
           "video_id": "-dl_Rv4Hbfs",
@@ -65,9 +90,14 @@
           "views": 888,
           "likes": 5,
           "format": "shorts",
-          "format_status": "ok",
-          "status": "ok",
-          "note": ""
+          "format_status": "previous_value_retained",
+          "status": "public_feed_unavailable",
+          "note": "",
+          "retained_metrics": [
+            "views",
+            "likes",
+            "format"
+          ]
         }
       ]
     },
@@ -75,7 +105,7 @@
       "handle": "@돈이닿는곳",
       "topic": "세계경제·생활비·기업·투자",
       "subscribers": 2,
-      "status": "ok",
+      "status": "public_feed_unavailable",
       "videos": [
         {
           "video_id": "ye7clZw90Tc",
@@ -83,9 +113,14 @@
           "views": 360,
           "likes": 1,
           "format": "shorts",
-          "format_status": "ok",
-          "status": "ok",
-          "note": ""
+          "format_status": "previous_value_retained",
+          "status": "public_feed_unavailable",
+          "note": "",
+          "retained_metrics": [
+            "views",
+            "likes",
+            "format"
+          ]
         },
         {
           "video_id": "DJA8VYnRet0",
@@ -93,9 +128,14 @@
           "views": 30,
           "likes": 0,
           "format": "shorts",
-          "format_status": "ok",
-          "status": "ok",
-          "note": ""
+          "format_status": "previous_value_retained",
+          "status": "public_feed_unavailable",
+          "note": "",
+          "retained_metrics": [
+            "views",
+            "likes",
+            "format"
+          ]
         },
         {
           "video_id": "ODi5iblhvYY",
@@ -103,9 +143,14 @@
           "views": 1202,
           "likes": 2,
           "format": "shorts",
-          "format_status": "ok",
-          "status": "ok",
-          "note": ""
+          "format_status": "previous_value_retained",
+          "status": "public_feed_unavailable",
+          "note": "",
+          "retained_metrics": [
+            "views",
+            "likes",
+            "format"
+          ]
         },
         {
           "video_id": "xdoQVDTGb74",
@@ -113,9 +158,14 @@
           "views": 868,
           "likes": 3,
           "format": "shorts",
-          "format_status": "ok",
-          "status": "ok",
-          "note": ""
+          "format_status": "previous_value_retained",
+          "status": "public_feed_unavailable",
+          "note": "",
+          "retained_metrics": [
+            "views",
+            "likes",
+            "format"
+          ]
         },
         {
           "video_id": "md1eiBndIBw",
@@ -123,9 +173,14 @@
           "views": 211,
           "likes": 1,
           "format": "shorts",
-          "format_status": "ok",
-          "status": "ok",
-          "note": ""
+          "format_status": "previous_value_retained",
+          "status": "public_feed_unavailable",
+          "note": "",
+          "retained_metrics": [
+            "views",
+            "likes",
+            "format"
+          ]
         }
       ]
     },
@@ -133,7 +188,7 @@
       "handle": "@세상돌아가는꼴tv",
       "topic": "연예·사회 이슈·사건사고",
       "subscribers": 5,
-      "status": "ok",
+      "status": "public_feed_unavailable",
       "videos": [
         {
           "video_id": "FW-d7_9A4d4",
@@ -141,9 +196,14 @@
           "views": 1049,
           "likes": 22,
           "format": "shorts",
-          "format_status": "ok",
-          "status": "ok",
-          "note": ""
+          "format_status": "previous_value_retained",
+          "status": "public_feed_unavailable",
+          "note": "",
+          "retained_metrics": [
+            "views",
+            "likes",
+            "format"
+          ]
         },
         {
           "video_id": "7VLfa359xtU",
@@ -151,9 +211,14 @@
           "views": 379,
           "likes": 0,
           "format": "shorts",
-          "format_status": "ok",
-          "status": "ok",
-          "note": ""
+          "format_status": "previous_value_retained",
+          "status": "public_feed_unavailable",
+          "note": "",
+          "retained_metrics": [
+            "views",
+            "likes",
+            "format"
+          ]
         },
         {
           "video_id": "Wy3c32nSHKs",
@@ -161,9 +226,14 @@
           "views": 674,
           "likes": 1,
           "format": "shorts",
-          "format_status": "ok",
-          "status": "ok",
-          "note": ""
+          "format_status": "previous_value_retained",
+          "status": "public_feed_unavailable",
+          "note": "",
+          "retained_metrics": [
+            "views",
+            "likes",
+            "format"
+          ]
         },
         {
           "video_id": "VBcJNtKZKJk",
@@ -171,9 +241,14 @@
           "views": 1395,
           "likes": 22,
           "format": "shorts",
-          "format_status": "ok",
-          "status": "ok",
-          "note": ""
+          "format_status": "previous_value_retained",
+          "status": "public_feed_unavailable",
+          "note": "",
+          "retained_metrics": [
+            "views",
+            "likes",
+            "format"
+          ]
         },
         {
           "video_id": "l1RdTx0F7Ss",
@@ -181,9 +256,14 @@
           "views": 1341,
           "likes": 48,
           "format": "shorts",
-          "format_status": "ok",
-          "status": "ok",
-          "note": ""
+          "format_status": "previous_value_retained",
+          "status": "public_feed_unavailable",
+          "note": "",
+          "retained_metrics": [
+            "views",
+            "likes",
+            "format"
+          ]
         },
         {
           "video_id": "NpDaA8ILPns",
@@ -191,9 +271,14 @@
           "views": 1270,
           "likes": 10,
           "format": "shorts",
-          "format_status": "ok",
-          "status": "ok",
-          "note": ""
+          "format_status": "previous_value_retained",
+          "status": "public_feed_unavailable",
+          "note": "",
+          "retained_metrics": [
+            "views",
+            "likes",
+            "format"
+          ]
         },
         {
           "video_id": "TtFYqOBeG4M",
@@ -201,9 +286,14 @@
           "views": 1247,
           "likes": 1,
           "format": "shorts",
-          "format_status": "ok",
-          "status": "ok",
-          "note": ""
+          "format_status": "previous_value_retained",
+          "status": "public_feed_unavailable",
+          "note": "",
+          "retained_metrics": [
+            "views",
+            "likes",
+            "format"
+          ]
         }
       ]
     },
@@ -211,14 +301,14 @@
       "handle": "@조선야사실록tv",
       "topic": "조선 역사·야사",
       "subscribers": null,
-      "status": "public_count_not_shown",
+      "status": "public_feed_unavailable",
       "videos": []
     },
     {
       "handle": "@따라하며배우는AI",
       "topic": "AI 활용·실전",
       "subscribers": null,
-      "status": "public_count_not_shown",
+      "status": "public_feed_unavailable",
       "videos": []
     }
   ],
