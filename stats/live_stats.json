@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-29T11:03:58+09:00",
+  "measured_at": "2026-12-29T12:04:24+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -80,7 +80,7 @@
         {
           "video_id": "ye7clZw90Tc",
           "title": "자동차세 1월 연납, 4% 남짓 깎이지만 3월·6월·9월엔 줄어듭니다",
-          "views": 326,
+          "views": 360,
           "likes": 1,
           "format": "shorts",
           "format_status": "ok",
@@ -206,6 +206,20 @@
           "note": ""
         }
       ]
+    },
+    {
+      "handle": "@조선야사실록tv",
+      "topic": "조선 역사·야사",
+      "subscribers": null,
+      "status": "public_count_not_shown",
+      "videos": []
+    },
+    {
+      "handle": "@따라하며배우는AI",
+      "topic": "AI 활용·실전",
+      "subscribers": null,
+      "status": "public_count_not_shown",
+      "videos": []
     }
   ],
   "tistory_shops": [
