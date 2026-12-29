@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-29T18:06:31+09:00",
+  "measured_at": "2026-12-29T19:06:16+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
@@ -17,9 +17,14 @@
           "views": 1245,
           "likes": 5,
           "format": "shorts",
-          "format_status": "ok",
-          "status": "ok",
-          "note": ""
+          "format_status": "previous_value_retained",
+          "status": "public_metric_unavailable",
+          "note": "Public page request failed (HTTPError). Title is from the public feed; Shorts page title unavailable.",
+          "retained_metrics": [
+            "views",
+            "likes",
+            "format"
+          ]
         },
         {
           "video_id": "ZiJRRHKGrwQ",
@@ -29,9 +34,14 @@
           "views": 313,
           "likes": 3,
           "format": "shorts",
-          "format_status": "ok",
-          "status": "ok",
-          "note": ""
+          "format_status": "previous_value_retained",
+          "status": "public_metric_unavailable",
+          "note": "Public page request failed (HTTPError). Title is from the public feed; Shorts page title unavailable.",
+          "retained_metrics": [
+            "views",
+            "likes",
+            "format"
+          ]
         },
         {
           "video_id": "oycNiTlY1oM",
@@ -41,9 +51,14 @@
           "views": 44,
           "likes": 1,
           "format": "shorts",
-          "format_status": "ok",
-          "status": "ok",
-          "note": ""
+          "format_status": "previous_value_retained",
+          "status": "public_metric_unavailable",
+          "note": "Public page request failed (HTTPError). Title is from the public feed; Shorts page title unavailable.",
+          "retained_metrics": [
+            "views",
+            "likes",
+            "format"
+          ]
         },
         {
           "video_id": "XK-ELyZwbZ8",
@@ -82,7 +97,7 @@
           "title": "모르는 자동이체, 끊기 전에 이름부터 확인하세요",
           "published_at": "2026-12-26T04:43:54+00:00",
           "published_at_status": "ok",
-          "views": 30,
+          "views": 34,
           "likes": 0,
           "format": "shorts",
           "format_status": "ok",
