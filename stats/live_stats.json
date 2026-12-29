@@ -1,115 +1,73 @@
 {
   "schema_version": 2,
-  "measured_at": "2026-12-29T16:06:55+09:00",
+  "measured_at": "2026-12-29T17:05:36+09:00",
   "timezone": "Asia/Seoul",
   "channels": [
     {
       "handle": "@justagewell",
       "topic": "은퇴·노후·생활",
       "subscribers": 9,
-      "status": "public_feed_unavailable",
+      "status": "ok",
       "videos": [
-        {
-          "video_id": "4TsFA4CwQ9A",
-          "title": "욕실 수건, 자주 빨아도 냄새가 남는 이유 — 마르는 자리부터 바꾸세요",
-          "views": 579,
-          "likes": 0,
-          "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "published_at": "2026-12-28T12:31:56-08:00",
-          "published_at_status": "ok",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
-        },
         {
           "video_id": "sOrw7hhG0Ik",
           "title": "물건을 못 버리는 진짜 이유는 아까움이 아닙니다",
-          "views": 1238,
+          "published_at": "2026-12-26T10:31:45+00:00",
+          "published_at_status": "ok",
+          "views": 1245,
           "likes": 5,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "published_at": "2026-12-26T02:31:45-08:00",
-          "published_at_status": "ok",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "ZiJRRHKGrwQ",
           "title": "밤에 화장실 갈 때, 불부터 켜세요",
+          "published_at": "2026-12-26T04:47:35+00:00",
+          "published_at_status": "ok",
           "views": 313,
           "likes": 3,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "published_at": "2026-12-25T20:47:35-08:00",
-          "published_at_status": "ok",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "oycNiTlY1oM",
           "title": "오래된 속옷, 언제 바꿔야 할까? 6개월~1년보다 신호가 먼저",
+          "published_at": "2026-12-25T14:45:09+00:00",
+          "published_at_status": "ok",
           "views": 44,
           "likes": 1,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "published_at": "2026-12-25T06:45:09-08:00",
-          "published_at_status": "ok",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "XK-ELyZwbZ8",
           "title": "서랍 속 양말 다 버리고, 똑같은 양말 7켤레로 통일하세요",
-          "views": 1204,
-          "likes": 1,
-          "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
           "published_at": "2026-12-25T10:12:16+00:00",
           "published_at_status": "ok",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "views": 1205,
+          "likes": 1,
+          "format": "shorts",
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "-dl_Rv4Hbfs",
           "title": "60세 넘으면 현관 매트부터 버리세요 (이유가 있습니다)",
+          "published_at": "2026-12-22T10:16:08+00:00",
+          "published_at_status": "ok",
           "views": 888,
           "likes": 5,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "published_at": "2026-12-22T10:16:08+00:00",
-          "published_at_status": "ok",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         }
       ]
     },
@@ -117,92 +75,55 @@
       "handle": "@돈이닿는곳",
       "topic": "세계경제·생활비·기업·투자",
       "subscribers": 2,
-      "status": "public_feed_unavailable",
+      "status": "ok",
       "videos": [
-        {
-          "video_id": "ye7clZw90Tc",
-          "title": "자동차세 1월 연납, 4% 남짓 깎이지만 3월·6월·9월엔 줄어듭니다",
-          "views": 360,
-          "likes": 1,
-          "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "published_at": "2026-12-28T12:50:49-08:00",
-          "published_at_status": "ok",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
-        },
         {
           "video_id": "DJA8VYnRet0",
           "title": "모르는 자동이체, 끊기 전에 이름부터 확인하세요",
+          "published_at": "2026-12-26T04:43:54+00:00",
+          "published_at_status": "ok",
           "views": 30,
           "likes": 0,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "published_at": "2026-12-25T20:43:54-08:00",
-          "published_at_status": "ok",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "ODi5iblhvYY",
           "title": "12월 31일 지나면 차값 오른다 — 하이브리드 100만·전기차 193만",
+          "published_at": "2026-12-25T15:46:38+00:00",
+          "published_at_status": "ok",
           "views": 1202,
           "likes": 2,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "published_at": "2026-12-25T07:46:38-08:00",
-          "published_at_status": "ok",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "xdoQVDTGb74",
           "title": "연금저축·IRP 12월 31일 마감, 최대 148만 5천 원 환급",
+          "published_at": "2026-12-25T12:36:51+00:00",
+          "published_at_status": "ok",
           "views": 868,
           "likes": 3,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "published_at": "2026-12-25T12:36:51+00:00",
-          "published_at_status": "ok",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "md1eiBndIBw",
           "title": "내년 코스피 전망 / 미국 반도체 통제 파장",
+          "published_at": "2026-12-23T14:23:31+00:00",
+          "published_at_status": "ok",
           "views": 211,
           "likes": 1,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "published_at": "2026-12-23T14:23:31+00:00",
-          "published_at_status": "ok",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         }
       ]
     },
@@ -210,126 +131,79 @@
       "handle": "@세상돌아가는꼴tv",
       "topic": "연예·사회 이슈·사건사고",
       "subscribers": 6,
-      "status": "public_feed_unavailable",
+      "status": "ok",
       "videos": [
-        {
-          "video_id": "FW-d7_9A4d4",
-          "title": "성탄절 연휴 끝난 대학가, 총회는 왜 계속 열릴까",
-          "views": 1049,
-          "likes": 22,
-          "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "published_at": "2026-12-28T12:54:05-08:00",
-          "published_at_status": "ok",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
-        },
         {
           "video_id": "7VLfa359xtU",
           "title": "없던 꽃병이 '그날 봤던 것'으로 기억된다면",
+          "published_at": "2026-12-26T10:44:01+00:00",
+          "published_at_status": "ok",
           "views": 379,
           "likes": 0,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "published_at": "2026-12-26T02:44:01-08:00",
-          "published_at_status": "ok",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "Wy3c32nSHKs",
           "title": "눈도 안 오는데, 왜 제설차가 먼저 나올까요?",
-          "views": 674,
+          "published_at": "2026-12-26T04:40:35+00:00",
+          "published_at_status": "ok",
+          "views": 675,
           "likes": 1,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "published_at": "2026-12-25T20:40:35-08:00",
-          "published_at_status": "ok",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "VBcJNtKZKJk",
           "title": "최태원→노소영 9,440억, 크리스마스 이브에 전액 완납",
-          "views": 1395,
+          "published_at": "2026-12-25T19:02:34+00:00",
+          "published_at_status": "ok",
+          "views": 1398,
           "likes": 22,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "published_at": "2026-12-25T11:02:34-08:00",
-          "published_at_status": "ok",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "l1RdTx0F7Ss",
           "title": "장나라, 200억 기부하고 내 집 대출은 23년 만에 갚았다",
-          "views": 1341,
+          "published_at": "2026-12-25T14:19:46+00:00",
+          "published_at_status": "ok",
+          "views": 1342,
           "likes": 48,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "published_at": "2026-12-25T06:19:46-08:00",
-          "published_at_status": "ok",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "NpDaA8ILPns",
           "title": "성심당 임신부 프리패스, 연말엔 동반 입장 중단?",
+          "published_at": "2026-12-25T09:10:43+00:00",
+          "published_at_status": "ok",
           "views": 1270,
           "likes": 10,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "published_at": "2026-12-25T09:10:43+00:00",
-          "published_at_status": "ok",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         },
         {
           "video_id": "TtFYqOBeG4M",
           "title": "청담 영상",
+          "published_at": "2026-12-23T14:27:49+00:00",
+          "published_at_status": "ok",
           "views": 1247,
           "likes": 1,
           "format": "shorts",
-          "format_status": "previous_value_retained",
-          "status": "public_feed_unavailable",
-          "note": "",
-          "published_at": "2026-12-23T14:27:49+00:00",
-          "published_at_status": "ok",
-          "retained_metrics": [
-            "views",
-            "likes",
-            "format"
-          ]
+          "format_status": "ok",
+          "status": "ok",
+          "note": ""
         }
       ]
     },
@@ -337,14 +211,14 @@
       "handle": "@조선야사실록tv",
       "topic": "조선 역사·야사",
       "subscribers": null,
-      "status": "public_feed_unavailable",
+      "status": "public_count_not_shown",
       "videos": []
     },
     {
       "handle": "@따라하며배우는AI",
       "topic": "AI 활용·실전",
       "subscribers": null,
-      "status": "public_feed_unavailable",
+      "status": "public_count_not_shown",
       "videos": []
     }
   ],
