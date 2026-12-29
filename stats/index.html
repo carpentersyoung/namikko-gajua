@@ -739,5 +739,6 @@ document.querySelectorAll(".fmt-tab[data-sort]").forEach(tab => {
 document.addEventListener("visibilitychange", () => { if (!document.hidden) loadStats(); });
 loadStats();
 </script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {})); }</script>
 </body>
 </html>
