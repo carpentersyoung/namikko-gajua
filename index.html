@@ -368,6 +368,16 @@
   .ys-dot{width:10px;height:10px;border-radius:50%;border:0;background:#c3d2e0;cursor:pointer;padding:0}
   .ys-dot[aria-current="true"]{background:var(--orange)}
 
+  /* ---------- v1.5.3 유선배 위치: 권역별 캡처 카드 ---------- */
+  .ys-view .ys-card{min-width:0}
+  .ys-areas{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;min-width:0;width:100%}
+  .ys-areas::-webkit-scrollbar{display:none}
+  .ys-area{flex:0 0 86%;min-width:0;scroll-snap-align:center;margin:0}
+  .ys-area img{width:100%;display:block;border-radius:14px;border:1px solid var(--line);background:#eef4fa}
+  .ys-area figcaption{font-size:13px;font-weight:800;color:var(--ink);margin-top:7px;line-height:1.4}
+  .ys-area figcaption span{font-weight:600;color:var(--ink-soft);margin-left:6px}
+  .ys-areas-hint{font-size:12px;font-weight:700;color:var(--ink-soft);margin:6px 2px 0}
+
   /* ---------- v1.5.2 실시간 배 위치 (VesselFinder 공식 임베드 · 영목항 고정 중심) ---------- */
   .vf-wrap{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#dceaf7;box-shadow:0 4px 16px rgba(11,42,69,.08)}
   .vf-frame{display:block;width:100%;height:450px;border:0;background:#dceaf7}
@@ -532,6 +542,16 @@
     <p class="vf-foot">선박 위치는 VesselFinder(AIS) 실시간 정보입니다. 지도·로고·출처 표기는 VesselFinder 공식 임베드 그대로 표시합니다.</p>
   </section>
 
+  <!-- 유선배 위치 (최근 촬영) — v1.5.3 수협 조업정보알리미 캡처, VesselFinder 지도 아래 별도 섹션 -->
+  <section aria-labelledby="secYuseon" style="margin-top:16px">
+    <div class="sec-head"><h2 id="secYuseon">유선배 위치 (최근 촬영)</h2><span class="badge">수협 조업정보알리미</span></div>
+    <p class="sec-desc" id="ysNote">출처: 수협 조업정보알리미 (AIS + V-PASS). 영목항~대천항 인근 해역 캡처 기준입니다.</p>
+    <div class="ys-tabs" id="ysTabs" role="tablist" aria-label="유선배 위치 날짜"></div>
+    <div class="ys-view" id="ysView" aria-label="유선배 위치 카드"></div>
+    <div class="ys-dots" id="ysDots"></div>
+    <p class="ys-areas-hint" id="ysHint">카드를 좌우로 넘겨 권역별로 보세요.</p>
+  </section>
+
   <!-- 물때·조위 (국립해양조사원 조석예보 실데이터, 포인트별 관측소 자동 전환 — v1.5.1) -->
   <section class="section" aria-labelledby="secTide" style="margin-top:16px">
     <div class="sec-head">
@@ -560,7 +580,7 @@
   <section aria-labelledby="secWx">
     <div class="sec-head">
       <h2 id="secWx">날씨 · 바람/파고</h2>
-      <span class="badge">v1.5.2</span>
+      <span class="badge">v1.5.3</span>
     </div>
     
     <p class="fc-overseas-label">해외 모델 전환 (기본: 유럽)</p>
@@ -600,7 +620,7 @@
     <p class="install-msg" id="installMsg" role="status" aria-live="polite"></p>
   </section>
 
-  <footer>나미꼬 가즈아! v1.5.2 · 출항 전 기상청 특보를 확인하세요.</footer>
+  <footer>나미꼬 가즈아! v1.5.3 · 출항 전 기상청 특보를 확인하세요.</footer>
 
 </div>
 
@@ -767,7 +787,8 @@ function namikkoSetSpot(id, scrollCenter){
   if (hp) hp.textContent = spot.heroPlace;
   var hr = document.getElementById("heroRegion");
   if (hr) hr.textContent = spot.addr;
-  /* v1.5.2: 유선배 캡처 섹션 → VesselFinder 실시간 지도(영목항 고정)로 교체, 포인트별 ysNote 갱신 없음 */
+  var yn = document.getElementById("ysNote");
+  if (yn) yn.textContent = spot.ysNote;
   var td = document.getElementById("tideSpotDesc");
   if (td) td.textContent = "조석관측소: " + spot.stationName + "(" + spot.station + ") · " + spot.fullName + "에서 약 " + spot.stationKm + "km (가장 가까운 국립해양조사원 관측소)" + (spot.tideSea === "east" ? " · 동해안은 조차가 작아 서해 7물때식은 적용하지 않습니다." : "");
   var st = document.getElementById("sumTitle");
@@ -1524,6 +1545,116 @@ document.querySelectorAll("[data-donate]").forEach(function(b){b.addEventListene
     loadDay(0, 0);
   });
   loadDay(0);
+})();
+</script>
+<script>
+/* v1.5.3 유선배 위치: 수협 조업정보알리미 캡처 (날짜 탭 × 권역 카드)
+   새 캡처가 생기면 아래 YS_DATA 에 날짜 한 줄만 추가하면 된다.
+   파일 규칙: captures/<날짜>_<권역키>.png */
+(function(){
+  var YS_LABELS=["오늘 최신","어제","그제","3일 전"];
+  var YS_ITEMS=[
+    {s:"nation",    label:"전국 어선 위치"},
+    {s:"taean-wide",label:"태안·안면 광역"},
+    {s:"yeongmok",  label:"영목항"},
+    {s:"cheollipo", label:"천리포·안흥·오봉산"},
+    {s:"doksan",    label:"독산·대천"},
+    {s:"gangneung", label:"강릉·사천진"},
+    {s:"east-wide", label:"동해 광역"},
+    {s:"legend",    label:"어업 종류 범례"}
+  ];
+  var YS_DATA={
+    "2026-12-29":{t:"10:39~10:48"},
+    "2026-12-28":{t:"17:41~17:59"}
+  };
+  var SUHYUP_PKG="kr.gmtc.suhyup.eyemobile", SUHYUP_IOS="1338696784";
+  var SUHYUP_INTENT="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=kr.gmtc.suhyup.eyemobile;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dkr.gmtc.suhyup.eyemobile;end";
+  var ua=navigator.userAgent||"";
+  var isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var isAndroid=/Android/.test(ua);
+  function suhyupHref(){
+    if(isIOS) return "https://apps.apple.com/kr/app/id"+SUHYUP_IOS;
+    if(!isAndroid) return "https://play.google.com/store/apps/details?id="+SUHYUP_PKG;
+    return SUHYUP_INTENT;
+  }
+  var view=document.getElementById("ysView"), tabsBox=document.getElementById("ysTabs"), dotsBox=document.getElementById("ysDots");
+  if(!view||!tabsBox||!dotsBox) return;
+  function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  function md(d){return (d.getMonth()+1)+"월 "+d.getDate()+"일";}
+  var today=new Date(); today.setHours(0,0,0,0);
+  YS_LABELS.forEach(function(label,i){
+    var d=new Date(today.getTime()-i*86400000), dateStr=ymd(d), data=YS_DATA[dateStr];
+    var tab=document.createElement("button"); tab.type="button"; tab.className="ys-tab"; tab.setAttribute("role","tab");
+    tab.setAttribute("aria-selected", i===0?"true":"false"); tab.textContent=label;
+    tab.addEventListener("click",function(){view.scrollTo({left:i*view.clientWidth,behavior:"smooth"});});
+    tabsBox.appendChild(tab);
+    var dot=document.createElement("button"); dot.type="button"; dot.className="ys-dot";
+    dot.setAttribute("aria-label",label+"로 이동"); dot.setAttribute("aria-current", i===0?"true":"false");
+    dot.addEventListener("click",function(){view.scrollTo({left:i*view.clientWidth,behavior:"smooth"});});
+    dotsBox.appendChild(dot);
+    var card=document.createElement("div"); card.className="ys-card";
+    var head=document.createElement("div"); head.className="ys-head";
+    var left=document.createElement("div");
+    var ti=document.createElement("span"); ti.className="ys-title"; ti.textContent=label;
+    var dt=document.createElement("span"); dt.className="ys-date"; dt.textContent=md(d)+" ("+dateStr+")";
+    left.appendChild(ti); left.appendChild(document.createTextNode(" ")); left.appendChild(dt);
+    head.appendChild(left);
+    if(data){
+      var cnt=document.createElement("span"); cnt.className="ys-count"; cnt.textContent=YS_ITEMS.length+"장 · "+data.t;
+      head.appendChild(cnt);
+    }
+    card.appendChild(head);
+    var body=document.createElement("div"); body.className="ys-body";
+    if(data){
+      var strip=document.createElement("div"); strip.className="ys-areas";
+      YS_ITEMS.forEach(function(it){
+        var fig=document.createElement("figure"); fig.className="ys-area";
+        var href="captures/"+dateStr+"_"+it.s+".png";
+        var a=document.createElement("a"); a.href=href; a.target="_blank"; a.rel="noopener";
+        var img=document.createElement("img"); img.className="ys-img"; img.loading="lazy";
+        img.alt=label+" "+it.label+" 유선배 위치 (수협 조업정보알리미)";
+        img.src=href;
+        a.appendChild(img);
+        var cap=document.createElement("figcaption"); cap.textContent=it.label;
+        var sp=document.createElement("span"); sp.textContent=data.t+" 촬영";
+        cap.appendChild(sp);
+        fig.appendChild(a); fig.appendChild(cap);
+        strip.appendChild(fig);
+      });
+      body.appendChild(strip);
+      var more=document.createElement("a"); more.className="ys-cta"; more.href=suhyupHref(); more.textContent="수협 앱에서 실시간으로 보기 →";
+      body.appendChild(more);
+    }else if(i===0){
+      body.innerHTML='<div class="ys-slot"><a class="ys-slot-link" href="'+suhyupHref()+'"><b>수협 조업정보알리미</b><span>오늘 유선배 위치 캡처 준비 전</span><span class="ys-cta">눌러블믄 연결돼유 →</span></a></div>';
+    }else{
+      body.innerHTML='<div class="ys-slot"><b>캡처 준비 중</b><span>'+dateStr+' 유선배 위치 캡처가 아직 없습니다.</span></div>';
+    }
+    card.appendChild(body);
+    view.appendChild(card);
+  });
+  /* 캡처가 있는 가장 최근 날짜 탭을 처음에 보여 준다(오늘 캡처가 아직 없을 때 빈 화면 방지) */
+  var firstIdx=0;
+  for(var k=0;k<YS_LABELS.length;k++){
+    var dk=new Date(today.getTime()-k*86400000);
+    if(YS_DATA[ymd(dk)]){ firstIdx=k; break; }
+  }
+  function markActive(i){
+    tabsBox.querySelectorAll(".ys-tab").forEach(function(t,j){t.setAttribute("aria-selected", j===i?"true":"false");});
+    dotsBox.querySelectorAll(".ys-dot").forEach(function(t,j){t.setAttribute("aria-current", j===i?"true":"false");});
+  }
+  if(firstIdx>0){
+    markActive(firstIdx);
+    requestAnimationFrame(function(){ view.scrollLeft = firstIdx*view.clientWidth; });
+  }
+  var timer=null;
+  view.addEventListener("scroll",function(){
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      var i=Math.max(0,Math.min(3,Math.round(view.scrollLeft/Math.max(1,view.clientWidth))));
+      tabsBox.querySelectorAll(".ys-tab").forEach(function(t,j){t.setAttribute("aria-selected", j===i?"true":"false");});
+      dotsBox.querySelectorAll(".ys-dot").forEach(function(t,j){t.setAttribute("aria-current", j===i?"true":"false");});
+    },80);
+  },{passive:true});
 })();
 </script>
 </body>
