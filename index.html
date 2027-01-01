@@ -531,15 +531,22 @@
   </section>
 
 
-  <!-- 실시간 배 위치 (VesselFinder 공식 임베드 — 영목항 고정 중심, v1.5.2) -->
+  <!-- 실시간 배 위치 (VesselFinder 공식 임베드 — 기본 접힘, 수협 우선) -->
   <section aria-labelledby="secVessel">
-    <div class="sec-head"><h2 id="secVessel">🚢 실시간 배 위치</h2><span class="badge">VesselFinder</span></div>
-    <p class="sec-desc" id="vfNote">VesselFinder 공식 라이브 지도 · 영목항(충남 태안 안면도) 중심 고정 · 다른 포인트를 골라도 지도 중심은 영목항 기준입니다.</p>
-    <div class="vf-wrap">
-      <iframe class="vf-frame" src="map-yeongmok.html" title="VesselFinder — 영목항 실시간 선박 위치 지도" allowfullscreen></iframe>
-    </div>
-    <a class="vf-more" href="https://www.vesselfinder.com/?zoom=12&amp;lat=36.3996&amp;lon=126.4267" target="_blank" rel="noopener">VesselFinder에서 크게 보기 <span aria-hidden="true">→</span></a>
-    <p class="vf-foot">선박 위치는 VesselFinder(AIS) 실시간 정보입니다. 지도·로고·출처 표기는 VesselFinder 공식 임베드 그대로 표시합니다.</p>
+    <details id="vfCollapse" style="margin:6px 0 0;">
+      <summary style="cursor:pointer;list-style:none;padding:12px 14px;border-radius:12px;background:rgba(15,23,42,0.75);border:1px solid rgba(148,163,184,0.28);display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:700;color:#cbd5e1;">
+        <span>🚢 보조 지도 · VesselFinder (AIS 전용 · 기본 접힘)</span>
+        <span style="font-size:12px;color:#94a3b8;">눌러서 펼치기 ▾</span>
+      </summary>
+      <div style="margin-top:10px;">
+        <p class="sec-desc" id="vfNote">VesselFinder 공식 라이브 지도 · 영목항(충남 태안 안면도) 중심 고정 · 다른 포인트를 골라도 지도 중심은 영목항 기준입니다.</p>
+        <div class="vf-wrap">
+          <iframe class="vf-frame" src="map-yeongmok.html" title="VesselFinder — 영목항 실시간 선박 위치 지도" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <a class="vf-more" href="https://www.vesselfinder.com/?zoom=12&amp;lat=36.3996&amp;lon=126.4267" target="_blank" rel="noopener">VesselFinder에서 크게 보기 <span aria-hidden="true">→</span></a>
+        <p class="vf-foot">선박 위치는 VesselFinder(AIS) 실시간 정보입니다. 지도·로고·출처 표기는 VesselFinder 공식 임베드 그대로 표시합니다.</p>
+      </div>
+    </details>
   </section>
 
   <!-- 유선배 위치 (최근 촬영) — v1.5.3 수협 조업정보알리미 캡처, VesselFinder 지도 아래 별도 섹션 -->
